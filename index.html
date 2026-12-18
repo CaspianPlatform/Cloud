@@ -262,51 +262,30 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ===== Custom Audio Player — Yandex-style ===== */
-#playerOverlay{
-  position:fixed;inset:0;z-index:30;background:#070707;
-  display:flex;align-items:center;justify-content:center;
-  padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right))
-          max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
-  overflow:auto;overscroll-behavior:contain;
-}
+#playerOverlay{position:fixed;inset:0;z-index:30;background:#070707;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain}
 html[data-theme="light"] #playerOverlay{background:#ffffff}
-
-.player-card{
-  position:relative;width:min(420px,100%);max-height:calc(100dvh - 28px);overflow:auto;
-  background:transparent;border:0;border-radius:0;padding:4px 6px 10px;
-  display:flex;flex-direction:column;gap:14px;color:#fff;
-  animation:playerIn .2s ease-out;
-  transform:translateY(0);transition:transform .18s ease-out,opacity .18s ease-out;opacity:1;
-}
+.player-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:transparent;border:0;border-radius:0;padding:4px 6px 10px;display:flex;flex-direction:column;gap:14px;color:#fff;animation:playerIn .2s ease-out;transform:translateY(0);transition:transform .18s ease-out,opacity .18s ease-out;opacity:1}
 html[data-theme="light"] .player-card{color:#111}
 @keyframes playerIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 .player-card.dragging{transition:none}
 .player-card.dismiss{opacity:0;transform:translateY(40px)}
-
 .player-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .player-head h3{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.7px;text-transform:uppercase;margin:0}
 html[data-theme="light"] .player-head h3{color:rgba(0,0,0,.55)}
 .player-head-actions{display:flex;align-items:center;gap:2px}
-
-.player-mode{
-  width:36px;height:36px;border-radius:50%;background:transparent;border:0;
-  color:rgba(255,255,255,.55);display:grid;place-items:center;padding:0;
-  transition:color .16s,background .16s,transform .1s;
-}
+.player-mode{width:36px;height:36px;border-radius:50%;background:transparent;border:0;color:rgba(255,255,255,.55);display:grid;place-items:center;padding:0;transition:color .16s,background .16s,transform .1s}
 html[data-theme="light"] .player-mode{color:rgba(0,0,0,.55)}
 .player-mode:hover{background:rgba(255,255,255,.08);color:#fff}
 html[data-theme="light"] .player-mode:hover{background:rgba(0,0,0,.06);color:#111}
 .player-mode:active{transform:scale(.92)}
 .player-mode.on{color:#ff3b30}
 .player-mode svg{width:19px;height:19px;margin:0}
-
 .player-close{width:36px;height:36px;border-radius:50%;background:transparent;border:0;color:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;transition:background .16s,transform .1s}
 html[data-theme="light"] .player-close{color:#333}
 .player-close:hover{background:rgba(255,255,255,.08)}
 html[data-theme="light"] .player-close:hover{background:rgba(0,0,0,.06)}
 .player-close:active{transform:scale(.92)}
 .player-close svg{width:20px;height:20px;margin:0}
-
 .player-cover-wrap{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#151515}
 html[data-theme="light"] .player-cover-wrap{background:#eef0f3}
 .player-cover{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .25s}
@@ -315,13 +294,11 @@ html[data-theme="light"] .player-cover-wrap{background:#eef0f3}
 html[data-theme="light"] .player-cover.placeholder{background:linear-gradient(135deg,#e5e7eb 0%,#d1d5db 100%);color:#8a8f98}
 .player-cover.placeholder svg{width:38%;height:38%;opacity:.65}
 .player-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
-
 .player-info{display:flex;align-items:flex-start;gap:12px;min-width:0}
 .player-text{min-width:0;flex:1}
 .player-title{font-size:21px;font-weight:800;color:inherit;margin:0 0 4px;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .player-artist{font-size:14px;color:rgba(255,255,255,.62);margin:0;overflow-wrap:anywhere;font-weight:500}
 html[data-theme="light"] .player-artist{color:rgba(0,0,0,.55)}
-
 .player-heart{flex:none;width:44px;height:44px;border-radius:50%;background:transparent;color:#fff;border:0;padding:0;display:grid;place-items:center;transition:transform .1s,color .16s}
 html[data-theme="light"] .player-heart{color:#111}
 .player-heart:hover{transform:scale(1.08)}
@@ -330,12 +307,10 @@ html[data-theme="light"] .player-heart{color:#111}
 .player-heart path{fill:none;stroke:currentColor;stroke-width:1.8;transition:fill .16s,stroke .16s}
 .player-heart.liked{color:#ff3b30}
 .player-heart.liked path{fill:#ff3b30;stroke:#ff3b30}
-
 .player-chips{display:flex;flex-wrap:wrap;gap:6px}
 .player-chips:empty{display:none}
 .player-chips span{font-size:11px;color:rgba(255,255,255,.6);padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
 html[data-theme="light"] .player-chips span{color:#555;background:#eef0f3;border-color:#d6d9de}
-
 .player-actions{display:flex;gap:8px;flex-wrap:wrap}
 .chip-btn{display:inline-flex;align-items:center;gap:8px;background:#1c1c1e;color:#fff;border:0;border-radius:14px;padding:11px 16px;font-size:13px;font-weight:600;transition:background .16s,transform .1s}
 html[data-theme="light"] .chip-btn{background:#eef0f3;color:#111}
@@ -343,7 +318,6 @@ html[data-theme="light"] .chip-btn{background:#eef0f3;color:#111}
 html[data-theme="light"] .chip-btn:hover{background:#e2e6ec}
 .chip-btn:active{transform:scale(.97)}
 .chip-btn svg{width:18px;height:18px;margin:0}
-
 .player-progress{padding-top:4px}
 .player-bar{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.18);cursor:pointer;touch-action:none;overflow:visible}
 html[data-theme="light"] .player-bar{background:rgba(0,0,0,.12)}
@@ -356,7 +330,6 @@ html[data-theme="light"] .player-bar i::after{background:#111}
 .player-bar:hover i::after{transform:translateY(-50%) scale(1.15)}
 .player-times{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.7);margin-top:9px;font-variant-numeric:tabular-nums;font-weight:500}
 html[data-theme="light"] .player-times{color:rgba(0,0,0,.6)}
-
 .player-controls{display:flex;align-items:center;justify-content:center;gap:34px;padding:4px 0 0}
 .player-btn{width:52px;height:52px;border-radius:50%;background:transparent;border:0;color:#fff;display:grid;place-items:center;padding:0;transition:color .16s,transform .1s,opacity .16s}
 html[data-theme="light"] .player-btn{color:#111}
@@ -372,10 +345,63 @@ html[data-theme="light"] .player-btn.primary{color:#111}
 .player-btn.primary .ui-icon svg{width:100%;height:100%;display:block}
 .player-btn.primary.is-play #playerPlayIcon path{fill:currentColor;stroke:none}
 .player-btn.primary.is-pause #playerPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-
 .player-error{font-size:12px;color:#ff4d4d;min-height:16px;text-align:center}
 #playerToast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);color:#fff;font-size:15px;font-weight:700;padding:12px 18px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
 #playerToast.show{opacity:1}
+
+/* ===== Audio Library ===== */
+.audiolist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.audiolist-section{margin-top:14px}
+.audiolist-section h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 6px;padding:0 2px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.audiolist-section h4 .cnt{font-weight:600;color:var(--muted);opacity:.7}
+.audiolist-section.collapsed .audiorow{display:none}
+.audiorow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;transition:background .16s,border-color .16s}
+.audiorow:hover{background:#191919;border-color:var(--blue)}
+html[data-theme="light"] .audiorow:hover{background:#f7f8fa}
+.audiorow.current{border-color:var(--blue);background:rgba(74,158,255,.10)}
+.audiorow-cover{width:46px;height:46px;border-radius:8px;flex:none;background:var(--panel2);color:var(--muted);display:grid;place-items:center;overflow:hidden}
+.audiorow-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.audiorow-cover .ui-icon{width:22px;height:22px}
+.audiorow-text{min-width:0;flex:1}
+.audiorow-title{font-weight:600;color:var(--text);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.audiorow.current .audiorow-title{color:var(--blue)}
+.audiorow-sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.audiorow-meta{font-size:11px;color:var(--muted);flex:none;text-align:right;white-space:nowrap}
+.audiorow-fav{flex:none;width:30px;height:30px;border-radius:50%;background:transparent;border:0;color:rgba(255,255,255,.45);display:grid;place-items:center;padding:0}
+html[data-theme="light"] .audiorow-fav{color:rgba(0,0,0,.45)}
+.audiorow-fav:hover{color:#ff3b30}
+.audiorow-fav.liked{color:#ff3b30}
+.audiorow-fav svg{width:18px;height:18px;margin:0}
+.audiorow-fav path{fill:none;stroke:currentColor;stroke-width:1.8}
+.audiorow-fav.liked path{fill:currentColor}
+.audiorow-play{flex:none;width:36px;height:36px;border-radius:50%;background:transparent;border:0;color:var(--blue);display:grid;place-items:center;padding:0}
+.audiorow-play:hover{background:rgba(74,158,255,.12)}
+.audiorow-play .ui-icon{width:20px;height:20px;margin:0}
+.audiorow-play.playing .ui-icon path{fill:currentColor;stroke:none}
+
+/* ===== Mini player ===== */
+.mini-player{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(0,0,0,.45)}
+html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
+.mini-cover{width:42px;height:42px;border-radius:8px;flex:none;overflow:hidden;background:var(--panel2);display:grid;place-items:center;color:var(--muted)}
+.mini-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-cover .ui-icon{width:20px;height:20px}
+.mini-text{min-width:0;flex:1}
+.mini-title{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-artist{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-btn{width:36px;height:36px;border-radius:50%;background:transparent;border:0;color:var(--text);display:grid;place-items:center;padding:0;flex:none}
+.mini-btn:hover{background:var(--panel2)}
+.mini-btn.primary{color:var(--blue)}
+.mini-btn .ui-icon{width:20px;height:20px;margin:0}
+.mini-btn.primary .ui-icon{width:24px;height:24px}
+.mini-btn.primary.is-play #miniPlayIcon path{fill:currentColor;stroke:none}
+.mini-btn.primary.is-pause #miniPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media(max-width:760px){
+  .mini-player{bottom:calc(70px + env(safe-area-inset-bottom))}
+  .content{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
+@media(min-width:761px){
+  .content{padding-bottom:80px}
+}
 
 @media(max-width:480px){
   .player-card{gap:12px;padding:2px 4px 8px}
@@ -399,14 +425,14 @@ html[data-theme="light"] .player-btn.primary{color:#111}
   .search{width:auto;flex:1;max-width:none}
   .search input{padding:9px 9px 9px 32px;font-size:13px}
   main{display:block;min-height:calc(100dvh - 58px)}
-  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
+  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
   html[data-theme="light"] aside{background:rgba(255,255,255,.97)}
   .nav{min-width:0;width:100%;height:48px;margin:0;padding:5px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border:0;border-radius:8px;background:transparent;color:#92939d;font-size:10px;line-height:1.2;white-space:nowrap}
   .nav .ico{width:auto;font-size:19px;line-height:1.1}
   .nav.active{background:rgba(74,158,255,.15);border-color:rgba(74,158,255,.25);color:var(--blue)}
   .nav:active{transform:scale(.97)}
   .sidebottom{display:none}
-  .content{padding:18px 13px calc(88px + env(safe-area-inset-bottom))}
+  .content{padding:18px 13px calc(128px + env(safe-area-inset-bottom))}
   .heading h1{font-size:19px}
   .actions{width:100%;margin:10px 0 0}
   .actions button{flex:1;min-height:42px}
@@ -485,6 +511,10 @@ html[data-theme="light"] .player-btn.primary{color:#111}
     <button class="nav" data-view="buckets">
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 8.5h18M8 13h8"/></svg></span>
       Бакеты
+    </button>
+    <button class="nav" data-view="player">
+      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+      Плеер
     </button>
     <button class="nav" data-view="favorites">
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></span>
@@ -646,7 +676,6 @@ html[data-theme="light"] .player-btn.primary{color:#111}
   </div>
 </div>
 
-<!-- Audio player -->
 <div class="overlay hidden" id="playerOverlay" role="dialog" aria-modal="true" aria-label="Аудиоплеер">
   <div class="player-card" id="playerCard">
     <div class="player-head" id="playerHead">
@@ -729,6 +758,32 @@ html[data-theme="light"] .player-btn.primary{color:#111}
     <div id="playerToast"></div>
     <audio id="playerAudio" preload="metadata" playsinline></audio>
   </div>
+</div>
+
+<div id="miniPlayer" class="mini-player hidden" role="region" aria-label="Мини-плеер">
+  <div class="mini-cover" id="miniCover"></div>
+  <div class="mini-text">
+    <div class="mini-title" id="miniTitle">—</div>
+    <div class="mini-artist" id="miniArtist">—</div>
+  </div>
+  <button class="mini-btn" id="miniPrev" aria-label="Предыдущий">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M19.5 5.2v13.6a1 1 0 0 1-1.6.8L8.5 12.8a1 1 0 0 1 0-1.6l9.4-6.8a1 1 0 0 1 1.6.8Z"/>
+      <path d="M13.5 5.2v13.6a1 1 0 0 1-1.6.8L2.5 12.8a1 1 0 0 1 0-1.6l9.4-6.8a1 1 0 0 1 1.6.8Z"/>
+    </svg>
+  </button>
+  <button class="mini-btn primary is-play" id="miniPlay" aria-label="Играть">
+    <span class="ui-icon" id="miniPlayIcon"><svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14l11-7z"/></svg></span>
+  </button>
+  <button class="mini-btn" id="miniNext" aria-label="Следующий">
+    <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M4.5 5.2v13.6a1 1 0 0 0 1.6.8l9.4-6.8a1 1 0 0 0 0-1.6L6.1 4.4a1 1 0 0 0-1.6.8Z"/>
+      <path d="M10.5 5.2v13.6a1 1 0 0 0 1.6.8l9.4-6.8a1 1 0 0 0 0-1.6l-9.4-6.8a1 1 0 0 0-1.6.8Z"/>
+    </svg>
+  </button>
+  <button class="mini-btn" id="miniClose" aria-label="Закрыть">
+    <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -915,7 +970,7 @@ try {
 if (S3Client) {
   const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-  const APP_VERSION = '1.6.0';
+  const APP_VERSION = '1.7.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -928,6 +983,14 @@ if (S3Client) {
   const errorLog = [];
   let autoRefreshTimer = null;
   let clientBuildKey = '';
+  let audioLibrary = [];
+  let audioLibraryLoadedFor = '';
+  let audioLibraryLoading = false;
+
+  const itunesCache = new Map();
+  const itunesQueue = [];
+  let itunesBusy = false;
+  let itunesLastAt = 0;
 
   const DEFAULTS = {
     theme: 'dark', density: 'normal', defaultLayout: 'list',
@@ -935,6 +998,7 @@ if (S3Client) {
     confirmDelete: true, autoRefresh: 0,
     parallelUploads: 2, showHidden: false, touchOpenFolders: true,
     readTags: true, showCover: true, autoNext: true, miniPlayer: true,
+    itunesFallback: true,
     requestTimeout: 30000, maxAttempts: 2, forcePathStyle: true
   };
   let settings = {...DEFAULTS};
@@ -1278,7 +1342,69 @@ if (S3Client) {
       if (!summary) { el.textContent = ''; el.classList.add('hidden'); return; }
       el.textContent = summary; el.classList.remove('hidden');
     });
+    if (tags?.coverUrl) {
+      document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .audiorow-cover`).forEach(el => {
+        el.innerHTML = `<img src="${tags.coverUrl}" alt="">`;
+      });
+    }
+    const titleEls = document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .audiorow-title`);
+    if (titleEls.length && (tags?.title || tags?.artist)) {
+      const name = fallbackName || (key.split('/').pop() || '');
+      titleEls.forEach(el => { el.textContent = tags.title || splitName(name).base; });
+      const subEls = document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .audiorow-sub`);
+      subEls.forEach(el => { el.textContent = tags.artist || el.textContent; });
+    }
   }
+
+  /* ---------- iTunes fallback ---------- */
+  function itunesEnqueue(task) {
+    return new Promise((resolve, reject) => {
+      itunesQueue.push({task, resolve, reject});
+      drainItunes();
+    });
+  }
+  async function drainItunes() {
+    if (itunesBusy) return;
+    itunesBusy = true;
+    try {
+      while (itunesQueue.length) {
+        const wait = Math.max(0, 250 - (Date.now() - itunesLastAt));
+        if (wait > 0) await new Promise(r => setTimeout(r, wait));
+        itunesLastAt = Date.now();
+        const {task, resolve, reject} = itunesQueue.shift();
+        try { resolve(await task()); } catch (e) { reject(e); }
+      }
+    } finally { itunesBusy = false; }
+  }
+  async function lookupItunes(query) {
+    if (!query) return null;
+    const key = query.toLowerCase().trim();
+    if (!key) return null;
+    if (itunesCache.has(key)) return itunesCache.get(key);
+    return itunesEnqueue(async () => {
+      try {
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(key)}&entity=song&limit=5`;
+        const res = await fetch(url);
+        if (!res.ok) { itunesCache.set(key, null); return null; }
+        const json = await res.json();
+        const results = json.results || [];
+        const hit = results.find(r => r.trackName && r.artistName) || null;
+        if (!hit) { itunesCache.set(key, null); return null; }
+        const out = {
+          title: hit.trackName || '',
+          artist: hit.artistName || '',
+          album: hit.collectionName || '',
+          year: hit.releaseDate ? hit.releaseDate.slice(0, 4) : '',
+          genre: hit.primaryGenreName || '',
+          coverUrl: (hit.artworkUrl100 || '').replace('100x100', '600x600') || '',
+          durationMs: hit.trackTimeMillis || 0
+        };
+        itunesCache.set(key, out);
+        return out;
+      } catch (e) { logError('itunes', e); return null; }
+    });
+  }
+
   async function ensureTags(o) {
     if (!settings.readTags) return;
     const name = o.key.split('/').pop();
@@ -1286,10 +1412,36 @@ if (S3Client) {
     const cacheKey = currentBucket + '/' + o.key;
     if (tagCache.has(cacheKey)) { applyTagsToDOM(o.key, tagCache.get(cacheKey), name); return; }
     if (tagLoading.has(cacheKey)) return;
-    fetchID3(o).then(tags => { if (tags) applyTagsToDOM(o.key, tags, name); });
+    tagLoading.add(cacheKey);
+    try {
+      let tags = await fetchID3(o);
+      const needFallback = settings.itunesFallback && (!tags || !tags.title || !tags.artist || !tags.coverUrl);
+      if (needFallback) {
+        const base = splitName(name).base.replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+        const q = (tags?.artist && tags?.title) ? `${tags.artist} ${tags.title}` : base;
+        const hit = await lookupItunes(q);
+        if (hit) {
+          tags = {
+            ...(tags || {}),
+            title: tags?.title || hit.title,
+            artist: tags?.artist || hit.artist,
+            album: tags?.album || hit.album,
+            year: tags?.year || hit.year,
+            genre: tags?.genre || hit.genre,
+            coverUrl: tags?.coverUrl || hit.coverUrl,
+            durationMs: hit.durationMs || 0,
+            _fromItunes: true
+          };
+        }
+      }
+      if (tags) {
+        tagCache.set(cacheKey, tags);
+        applyTagsToDOM(o.key, tags, name);
+      }
+    } catch (e) { logError('ensureTags', e); }
+    finally { tagLoading.delete(cacheKey); }
   }
-
-  /* ---------- S3 ops ---------- */
+    /* ---------- S3 ops ---------- */
   function showNeedBucket(msg) {
     $('pageTitle').textContent = 'Нужен Bucket';
     $('crumb').textContent = 'Укажите имя бакета в настройках подключения.';
@@ -1305,15 +1457,7 @@ if (S3Client) {
   }
 
   async function refreshBuckets() {
-    setStatus('Проверка подключения…');
-    if (cfg?.bucket) {
-      try { await openBucket(cfg.bucket); return; }
-      catch (err) {
-        logError('openBucket', err);
-        setStatus('Ошибка');
-        throw new Error(explainS3Error(err, 'Не удалось открыть бакет «' + cfg.bucket + '»'));
-      }
-    }
+    setStatus('Проверка списка бакетов…');
     try {
       const r = await client.send(new ListBucketsCommand({}));
       allBuckets = r.Buckets || [];
@@ -1333,7 +1477,7 @@ if (S3Client) {
       showNeedBucket('В аккаунте нет доступных бакетов. Укажите Bucket в настройках подключения.');
       return;
     }
-    // Показываем вкладку «Бакеты» с сеткой бакетов
+    setStatus('Подключено');
     activeView = 'buckets'; currentBucket = ''; prefix = '';
     renderBuckets(); setNav();
   }
@@ -1347,7 +1491,7 @@ if (S3Client) {
     $('bulkbar').classList.add('hidden');
     $('listing').innerHTML = allBuckets.length
       ? `<div class="gridfiles">${allBuckets.map(b => `
-          <div class="filecard" data-bucket="${esc(b.Name)}">
+          <div class="filecard" data-bucket="${esc(b.Name)}" style="padding-bottom:14px;min-height:auto">
             <div class="bigico">${svgIcon('archive')}</div>
             <div class="fname">${esc(b.Name)}</div>
             <div class="meta">Создан ${b.CreationDate ? new Date(b.CreationDate).toLocaleDateString() : '—'}</div>
@@ -1361,6 +1505,7 @@ if (S3Client) {
   async function openBucket(name) {
     const prevBucket = currentBucket, prevPrefix = prefix, prevView = activeView;
     currentBucket = name; prefix = ''; activeView = 'files'; selected.clear();
+    audioLibraryLoadedFor = '';
     try { await refreshObjects(); setNav(); }
     catch (e) {
       currentBucket = prevBucket; prefix = prevPrefix; activeView = prevView;
@@ -1414,7 +1559,6 @@ if (S3Client) {
     $('pageTitle').textContent = currentBucket || 'Мои файлы';
     const crumbParts = prefix ? prefix.split('/').filter(Boolean).map((p, i) =>
       `<button data-crumb="${esc(prefix.split('/').slice(0, i + 1).join('/') + '/')}">${esc(p)}</button>`).join(' / ') : '';
-    // Хлебные крошки без «Бакеты»: первым идёт имя текущего бакета (клик = корень бакета)
     $('crumb').innerHTML = `<button id="toRoot" title="В корень бакета">${esc(currentBucket)}</button>${crumbParts ? ' / ' + crumbParts : ''}`;
     $('toRoot').onclick = () => {
       if (prefix === '') return;
@@ -1567,7 +1711,191 @@ if (S3Client) {
     $('bulkbar').classList.toggle('hidden', selected.size === 0);
     $('selectedCount').textContent = `Выбрано: ${selected.size}`;
   }
-    /* ---------- Preview ---------- */
+
+  /* ---------- Audio Library (вкладка «Плеер») ---------- */
+  let audioLibObserver = null;
+
+  async function loadAudioLibrary(force = false) {
+    if (!currentBucket) return;
+    if (audioLibraryLoading) return;
+    if (!force && audioLibraryLoadedFor === currentBucket && audioLibrary.length) {
+      renderAudioLibrary();
+      return;
+    }
+    audioLibraryLoading = true;
+    setStatus('Сбор аудио…');
+    try {
+      let token, all = [];
+      do {
+        const r = await client.send(new ListObjectsV2Command({
+          Bucket: currentBucket,
+          ContinuationToken: token
+        }));
+        for (const x of (r.Contents || [])) {
+          if (typeof x?.Key !== 'string') continue;
+          if (x.Key.endsWith('/')) continue;
+          if (!isAudio(x.Key)) continue;
+          all.push({kind: 'file', key: x.Key, Size: x.Size, LastModified: x.LastModified});
+        }
+        token = r.IsTruncated ? r.NextContinuationToken : null;
+      } while (token);
+      audioLibrary = all;
+      audioLibraryLoadedFor = currentBucket;
+      setStatus('Подключено');
+      renderAudioLibrary();
+    } catch (err) {
+      setStatus('Ошибка');
+      logError('loadAudioLibrary', err);
+      throw new Error(explainS3Error(err, 'Не удалось собрать список аудио'));
+    } finally {
+      audioLibraryLoading = false;
+    }
+  }
+
+  function audioSortList() {
+    const sort = $('sortSelect')?.value || settings.defaultSortBy || 'name';
+    const dir = settings.defaultSortDir === 'desc' ? -1 : 1;
+    const q = ($('search')?.value || '').toLowerCase();
+    let a = audioLibrary.filter(o => {
+      const name = o.key.split('/').pop().toLowerCase();
+      const cached = tagCache.get(currentBucket + '/' + o.key);
+      const hay = [name, cached?.title, cached?.artist, cached?.album].filter(Boolean).join(' ').toLowerCase();
+      return !q || hay.includes(q);
+    });
+    a.sort((x, y) => {
+      if (sort === 'size') return ((y.Size || 0) - (x.Size || 0)) * dir;
+      if (sort === 'date') return (new Date(y.LastModified || 0) - new Date(x.LastModified || 0)) * dir;
+      const tx = tagCache.get(currentBucket + '/' + x.key);
+      const ty = tagCache.get(currentBucket + '/' + y.key);
+      const kx = (tx?.artist || '') + ' ' + (tx?.title || x.key);
+      const ky = (ty?.artist || '') + ' ' + (ty?.title || y.key);
+      return kx.localeCompare(ky, undefined, {numeric: true, sensitivity: 'base'}) * dir;
+    });
+    return a;
+  }
+
+  function renderAudioLibrary() {
+    $('pageTitle').textContent = 'Плеер';
+    $('crumb').textContent = currentBucket ? `Аудио в бакете ${currentBucket}` : 'Откройте бакет';
+    $('toolbar').classList.remove('hidden');
+    $('bulkbar').classList.add('hidden');
+    $('itemCount').textContent = `${audioLibrary.length} треков`;
+
+    if (!currentBucket) {
+      $('listing').innerHTML = '<div class="empty"><b>Плеер</b>Сначала откройте бакет (вкладка «Бакеты»).</div>';
+      return;
+    }
+    if (!audioLibrary.length) {
+      $('listing').innerHTML = '<div class="empty"><b>Аудио не найдено</b>В этом бакете нет аудиофайлов.</div>';
+      return;
+    }
+
+    const rows = audioSortList();
+    const groups = new Map();
+    for (const o of rows) {
+      const slash = o.key.lastIndexOf('/');
+      const folder = slash >= 0 ? o.key.slice(0, slash + 1) : '';
+      const cached = tagCache.get(currentBucket + '/' + o.key);
+      const groupKey = cached?.album || folder || '—';
+      if (!groups.has(groupKey)) groups.set(groupKey, []);
+      groups.get(groupKey).push(o);
+    }
+
+    const sectionHtml = [];
+    for (const [groupName, list] of groups) {
+      sectionHtml.push(`<div class="audiolist-section" data-group>
+        <h4><span>${esc(groupName || '—')}</span><span class="cnt">${list.length}</span></h4>
+        ${list.map(o => {
+          const name = o.key.split('/').pop();
+          const cached = tagCache.get(currentBucket + '/' + o.key);
+          const isCur = player.currentKey && player.currentKey() === o.key;
+          const favKey = currentBucket + '/' + o.key;
+          const liked = favorites.has(favKey);
+          const dur = cached?.durationMs ? fmtTime(Math.round(cached.durationMs / 1000)) : '';
+          return `<div class="audiorow ${isCur ? 'current' : ''}" data-key="${esc(o.key)}" data-idx="${audioLibrary.indexOf(o)}">
+            <div class="audiorow-cover">${cached?.coverUrl ? `<img src="${cached.coverUrl}" alt="">` : svgIcon('audio')}</div>
+            <div class="audiorow-text">
+              <div class="audiorow-title">${esc(cached?.title || splitName(name).base)}</div>
+              <div class="audiorow-sub">${esc(cached?.artist || (o.key.includes('/') ? o.key.slice(0, o.key.lastIndexOf('/')).split('/').pop() : '—'))}</div>
+            </div>
+            <div class="audiorow-meta">${dur ? dur + ' · ' : ''}${formatSize(o.Size)}</div>
+            <button class="audiorow-fav ${liked ? 'liked' : ''}" data-fav="${esc(o.key)}" aria-label="В избранное">
+              <svg viewBox="0 0 24 24"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg>
+            </button>
+            <button class="audiorow-play ${isCur ? 'playing' : ''}" data-play="${esc(o.key)}" aria-label="Играть">${svgIcon(isCur ? 'pause' : 'play')}</button>
+          </div>`;
+        }).join('')}
+      </div>`);
+    }
+
+    $('listing').innerHTML = `
+      <div class="toolbar" style="margin-bottom:8px">
+        <button class="primary" id="audioPlayAll">Играть все</button>
+        <button class="ghost" id="audioShuffleAll">Перемешать все</button>
+        <span class="spacer"></span>
+        <button class="ghost" id="audioRefresh">Обновить</button>
+      </div>
+      <div class="audiolist">${sectionHtml.join('')}</div>`;
+
+    $('audioRefresh').onclick = () => loadAudioLibrary(true).catch(e => notify('Ошибка', e.message));
+    $('audioPlayAll').onclick = () => { if (audioLibrary.length) player.open(audioLibrary[0], audioLibrary); };
+    $('audioShuffleAll').onclick = () => {
+      if (!audioLibrary.length) return;
+      const rnd = audioLibrary[Math.floor(Math.random() * audioLibrary.length)];
+      player.setShuffle(true);
+      player.open(rnd, audioLibrary);
+    };
+
+    $('listing').querySelectorAll('.audiolist-section h4').forEach(h => {
+      h.onclick = () => h.parentElement.classList.toggle('collapsed');
+    });
+
+    $('listing').querySelectorAll('.audiorow').forEach(row => {
+      row.onclick = e => {
+        if (e.target.closest('button')) return;
+        const key = row.dataset.key;
+        if (player.currentKey && player.currentKey() === key) player.toggle();
+        else {
+          const o = audioLibrary.find(x => x.key === key);
+          if (o) player.open(o, audioLibrary);
+        }
+      };
+    });
+    $('listing').querySelectorAll('[data-play]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      const key = b.dataset.play;
+      if (player.currentKey && player.currentKey() === key) player.toggle();
+      else {
+        const o = audioLibrary.find(x => x.key === key);
+        if (o) player.open(o, audioLibrary);
+      }
+    });
+    $('listing').querySelectorAll('[data-fav]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      const key = b.dataset.fav;
+      const favKey = currentBucket + '/' + key;
+      if (favorites.has(favKey)) favorites.delete(favKey); else favorites.add(favKey);
+      lsSet('cloud-favorites', JSON.stringify([...favorites]));
+      b.classList.toggle('liked', favorites.has(favKey));
+      toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
+    });
+
+    // фоновая подгрузка тегов по видимости
+    if (audioLibObserver) audioLibObserver.disconnect();
+    audioLibObserver = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const row = e.target;
+        const key = row.dataset.key;
+        const o = audioLibrary.find(x => x.key === key);
+        if (o) ensureTags(o);
+        audioLibObserver.unobserve(row);
+      }
+    }, {rootMargin: '200px'});
+    $('listing').querySelectorAll('.audiorow').forEach(r => audioLibObserver.observe(r));
+  }
+
+  /* ---------- Preview ---------- */
   async function preview(o) {
     try {
       const url = await signed(o);
@@ -1632,11 +1960,22 @@ if (S3Client) {
     const errEl = $('playerError');
     const toastEl = $('playerToast');
 
+    const mini = $('miniPlayer');
+    const miniCover = $('miniCover');
+    const miniTitle = $('miniTitle');
+    const miniArtist = $('miniArtist');
+    const miniPlay = $('miniPlay');
+    const miniPlayIcon = $('miniPlayIcon');
+    const miniPrev = $('miniPrev');
+    const miniNext = $('miniNext');
+    const miniClose = $('miniClose');
+
     let queue = [], index = -1, currentObject = null, currentUrl = null;
     let dragging = false, lastPosUpdate = 0, retrying = false;
     let shuffle = false, repeatMode = 'off';
     let fadeTimer = null;
     let targetVolume = 1;
+    let miniVisible = false;
 
     const ICON_PLAY = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14l11-7z"/></svg>';
     const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14M16 5v14"/></svg>';
@@ -1656,6 +1995,9 @@ if (S3Client) {
       playBtn.classList.toggle('is-play', !playing);
       playBtn.classList.toggle('is-pause', playing);
       playBtn.setAttribute('aria-label', playing ? 'Пауза' : 'Играть');
+      miniPlayIcon.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+      miniPlay.classList.toggle('is-play', !playing);
+      miniPlay.classList.toggle('is-pause', playing);
       if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
     }
 
@@ -1749,13 +2091,20 @@ if (S3Client) {
       artist = artist || '—';
       titleEl.textContent = title;
       artistEl.textContent = artist;
+      miniTitle.textContent = title;
+      miniArtist.textContent = artist;
       const chips = [];
       if (tags?.album) chips.push(tags.album);
       if (tags?.year) chips.push(tags.year);
       if (tags?.genre) chips.push(tags.genre);
       extraEl.innerHTML = chips.map(c => `<span>${esc(c)}</span>`).join('');
-      if (tags?.coverUrl && settings.showCover) setCover(tags.coverUrl);
-      else showPlaceholder();
+      if (tags?.coverUrl && settings.showCover) {
+        setCover(tags.coverUrl);
+        miniCover.innerHTML = `<img src="${tags.coverUrl}" alt="">`;
+      } else {
+        showPlaceholder();
+        miniCover.innerHTML = svgIcon('audio');
+      }
       return {title, artist, album: tags?.album || '', coverUrl: tags?.coverUrl || null};
     }
 
@@ -1828,14 +2177,49 @@ if (S3Client) {
       return -1;
     }
 
+    function updateMiniVisibility() {
+      const hasTrack = !!currentObject && !audio.paused;
+      if (hasTrack && ov.classList.contains('hidden')) {
+        mini.classList.remove('hidden');
+        miniVisible = true;
+      } else if (ov.classList.contains('hidden') === false) {
+        mini.classList.add('hidden');
+        miniVisible = false;
+      }
+    }
+
     async function load(o, tags, autoplay = true) {
       setError('');
       retrying = false;
       currentObject = o;
       const fullName = o.key.split('/').pop();
-      if (!tags && settings.readTags && isAudio(fullName)) {
-        try { tags = await fetchID3(o); } catch {}
+      const cacheKey = currentBucket + '/' + o.key;
+      if (!tags) {
+        if (tagCache.has(cacheKey)) tags = tagCache.get(cacheKey);
+        else if (settings.readTags && isAudio(fullName)) {
+          try { tags = await fetchID3(o); } catch {}
+        }
       }
+      if (settings.readTags && settings.itunesFallback &&
+          (!tags || !tags.title || !tags.artist || !tags.coverUrl)) {
+        const base = splitName(fullName).base.replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+        const q = (tags?.artist && tags?.title) ? `${tags.artist} ${tags.title}` : base;
+        const hit = await lookupItunes(q);
+        if (hit) {
+          tags = {
+            ...(tags || {}),
+            title: tags?.title || hit.title,
+            artist: tags?.artist || hit.artist,
+            album: tags?.album || hit.album,
+            year: tags?.year || hit.year,
+            genre: tags?.genre || hit.genre,
+            coverUrl: tags?.coverUrl || hit.coverUrl,
+            durationMs: hit.durationMs || 0,
+            _fromItunes: true
+          };
+        }
+      }
+      if (tags) tagCache.set(cacheKey, tags);
       const meta = setMeta(o, tags);
       updateLike();
       await updateMediaSession(meta);
@@ -1863,9 +2247,11 @@ if (S3Client) {
       ov.classList.remove('hidden');
       card.classList.remove('dismiss');
       card.style.transform = '';
+      mini.classList.add('hidden');
       lock();
       bindMediaSessionActions();
       await load(o, null, true);
+      renderAudioLibrary();
     }
 
     function close() {
@@ -1876,6 +2262,9 @@ if (S3Client) {
         card.classList.remove('dismiss');
         card.style.transform = '';
         unlock();
+        if (currentObject && !audio.paused) {
+          mini.classList.remove('hidden');
+        }
       }, 180);
       if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'none'; } catch {} }
     }
@@ -1891,6 +2280,7 @@ if (S3Client) {
       if (n < 0) return;
       index = n;
       await load(queue[index], null, true);
+      renderAudioLibrary();
     }
     async function prev() {
       if (!queue.length) return;
@@ -1899,6 +2289,7 @@ if (S3Client) {
       if (n < 0) return;
       index = n;
       await load(queue[index], null, true);
+      renderAudioLibrary();
     }
 
     function updateBuffer() {
@@ -1962,7 +2353,7 @@ if (S3Client) {
       if (favorites.has(favKey)) favorites.delete(favKey); else favorites.add(favKey);
       lsSet('cloud-favorites', JSON.stringify([...favorites]));
       updateLike();
-      renderObjects();
+      renderAudioLibrary();
       buzz(8);
       toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
     }
@@ -1978,6 +2369,24 @@ if (S3Client) {
     };
 
     ov.onclick = e => { if (e.target === ov) close(); };
+
+    // mini player
+    miniPlay.onclick = playPause;
+    miniNext.onclick = () => { buzz(6); next(); };
+    miniPrev.onclick = () => { buzz(6); prev(); };
+    miniClose.onclick = () => {
+      try { audio.pause(); } catch {}
+      setPlayIcon(false);
+      mini.classList.add('hidden');
+    };
+    mini.onclick = e => {
+      if (e.target.closest('button')) return;
+      if (currentObject) {
+        ov.classList.remove('hidden');
+        mini.classList.add('hidden');
+        lock();
+      }
+    };
 
     let swipe = null;
     function canStartSwipe(e) {
@@ -2038,8 +2447,8 @@ if (S3Client) {
     audio.addEventListener('timeupdate', updateBar);
     audio.addEventListener('progress', updateBuffer);
     audio.addEventListener('loadedmetadata', () => { updateBar(); updateBuffer(); updatePositionState(); });
-    audio.addEventListener('play', () => setPlayIcon(true));
-    audio.addEventListener('pause', () => setPlayIcon(false));
+    audio.addEventListener('play', () => { setPlayIcon(true); });
+    audio.addEventListener('pause', () => { setPlayIcon(false); });
     audio.addEventListener('ended', () => {
       setPlayIcon(false);
       if (repeatMode === 'one') { audio.currentTime = 0; audio.play().catch(() => {}); return; }
@@ -2063,7 +2472,12 @@ if (S3Client) {
       } finally { retrying = false; }
     });
 
-    return {open, close};
+    return {
+      open, close,
+      toggle: playPause,
+      currentKey: () => currentObject ? currentObject.key : null,
+      setShuffle: v => { shuffle = !!v; updateModeUI(); }
+    };
   })();
 
   /* ---------- Actions ---------- */
@@ -2115,6 +2529,7 @@ if (S3Client) {
           favorites.has(favKey) ? favorites.delete(favKey) : favorites.add(favKey);
           lsSet('cloud-favorites', JSON.stringify([...favorites]));
           renderObjects();
+          if (activeView === 'player') renderAudioLibrary();
           toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
         }
         if (act === 'link') await createLink(o);
@@ -2183,6 +2598,7 @@ if (S3Client) {
       await client.send(new DeleteObjectCommand({Bucket: currentBucket, Key: o.key}));
       invalidateTag(o.key);
     }
+    audioLibraryLoadedFor = '';
     await refreshObjects();
   }
   async function deleteKeys(keys) {
@@ -2207,6 +2623,7 @@ if (S3Client) {
       } while (token);
       await deleteKeys(keys);
     } else await deleteKeys([o.key]);
+    audioLibraryLoadedFor = '';
     await refreshObjects();
   }
   async function createFolder() {
@@ -2273,7 +2690,9 @@ if (S3Client) {
       })());
     }
     await Promise.all(workers);
+    audioLibraryLoadedFor = '';
     await refreshObjects();
+    if (activeView === 'player') loadAudioLibrary(true).catch(() => {});
   }
 
   /* ---------- Providers ---------- */
@@ -2341,9 +2760,28 @@ if (S3Client) {
         catch (err) { throw new Error(explainS3Error(err, 'Не удалось открыть бакет «' + cfg.bucket + '»')); }
         hideConnect();
       } else {
-        await refreshBuckets();
-        if (currentBucket || activeView === 'buckets') hideConnect();
-        else setError('Укажите Bucket в поле «Bucket» или проверьте права ключа на список бакетов.');
+        try {
+          const r = await client.send(new ListBucketsCommand({}));
+          allBuckets = r.Buckets || [];
+        } catch (err) {
+          logError('connect.listBuckets', err);
+          const is403 = err?.$metadata?.httpStatusCode === 403 || err?.Code === 'AccessDenied' || err?.name === 'AccessDenied';
+          if (is403) {
+            setError('Ключ не имеет права s3:ListAllMyBuckets. Укажите Bucket в поле «Bucket» и нажмите «Подключиться» ещё раз.');
+            setStatus('Нужен Bucket');
+            return;
+          }
+          throw new Error(explainS3Error(err, 'Не удалось получить список бакетов'));
+        }
+        if (!allBuckets.length) {
+          setError('В аккаунте нет доступных бакетов. Укажите Bucket в поле «Bucket».');
+          setStatus('Нет бакетов');
+          return;
+        }
+        setStatus('Подключено');
+        activeView = 'buckets'; currentBucket = ''; prefix = '';
+        renderBuckets(); setNav();
+        hideConnect();
       }
     } catch (err) {
       logError('connect', err);
@@ -2479,6 +2917,9 @@ if (S3Client) {
           <div class="settings-row"><div>Показывать обложку<div class="desc">Из ID3 APIC</div></div>
             <input type="checkbox" id="setShowCover" ${settings.showCover ? 'checked' : ''}>
           </div>
+          <div class="settings-row"><div>Искать в iTunes, если тегов нет<div class="desc">Публичный iTunes Search API</div></div>
+            <input type="checkbox" id="setItunes" ${settings.itunesFallback ? 'checked' : ''}>
+          </div>
           <div class="settings-row"><div>Автопереход к следующему треку</div>
             <input type="checkbox" id="setAutoNext" ${settings.autoNext ? 'checked' : ''}>
           </div>
@@ -2521,6 +2962,7 @@ if (S3Client) {
     bindNum('Parallel', 'parallelUploads', 1, 4); bindNum('Timeout', 'requestTimeout', 5000, 120000);
     bindNum('Attempts', 'maxAttempts', 1, 5);
     bindCheck('ReadTags', 'readTags'); bindCheck('ShowCover', 'showCover');
+    bindCheck('Itunes', 'itunesFallback');
     bindCheck('AutoNext', 'autoNext'); bindCheck('Mini', 'miniPlayer');
 
     const pingBtn = $('setPing');
@@ -2541,6 +2983,7 @@ if (S3Client) {
     if (discBtn) discBtn.onclick = async () => {
       if (!await modal({title: 'Отключиться?', body: '<p>Параметры подключения будут сброшены. Ключи в LocalStorage останутся, если не нажать «Забыть ключи».</p>', confirmText: 'Отключиться', danger: true})) return;
       client = null; cfg = null; currentBucket = ''; prefix = ''; objects = [];
+      audioLibrary = []; audioLibraryLoadedFor = '';
       setStatus('Не подключено');
       $('settingsOverlay').classList.add('hidden'); unlock(); showConnect();
     };
@@ -2620,9 +3063,17 @@ if (S3Client) {
   let searchTimer = null;
   $('search').oninput = () => {
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => { if (currentBucket && activeView !== 'buckets') renderObjects(); }, 120);
+    searchTimer = setTimeout(() => {
+      if (!currentBucket) return;
+      if (activeView === 'player') renderAudioLibrary();
+      else if (activeView !== 'buckets') renderObjects();
+    }, 120);
   };
-  $('sortSelect').onchange = () => { if (currentBucket && activeView !== 'buckets') renderObjects(); };
+  $('sortSelect').onchange = () => {
+    if (!currentBucket) return;
+    if (activeView === 'player') renderAudioLibrary();
+    else if (activeView !== 'buckets') renderObjects();
+  };
 
   function updateSortDirLabel() {
     const el = $('sortDirLabel');
@@ -2631,7 +3082,9 @@ if (S3Client) {
   $('sortDirToggle').onclick = () => {
     saveSettings({defaultSortDir: settings.defaultSortDir === 'desc' ? 'asc' : 'desc'});
     updateSortDirLabel();
-    if (currentBucket && activeView !== 'buckets') renderObjects();
+    if (!currentBucket) return;
+    if (activeView === 'player') renderAudioLibrary();
+    else if (activeView !== 'buckets') renderObjects();
   };
 
   function updateViewToggleLabel() {
@@ -2643,7 +3096,7 @@ if (S3Client) {
     layout = layout === 'list' ? 'grid' : 'list';
     saveSettings({defaultLayout: layout});
     updateViewToggleLabel();
-    if (currentBucket && activeView !== 'buckets') renderObjects();
+    if (currentBucket && activeView !== 'buckets' && activeView !== 'player') renderObjects();
   };
 
   $('bulkDownload').onclick = async () => {
@@ -2670,6 +3123,7 @@ if (S3Client) {
         } else keys.push(k);
       }
       await deleteKeys([...new Set(keys)]);
+      audioLibraryLoadedFor = '';
       await refreshObjects();
     } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось удалить выбранное')); }
   };
@@ -2679,13 +3133,20 @@ if (S3Client) {
     if (!client) return showConnect();
     activeView = b.dataset.view; setNav();
     try {
-      if (activeView === 'buckets') await refreshBuckets();
-      else if (activeView === 'files') { if (currentBucket) await refreshObjects(); else await refreshBuckets(); }
-      else {
+      if (activeView === 'buckets') {
+        await refreshBuckets();
+      } else if (activeView === 'files') {
+        if (currentBucket) await refreshObjects();
+        else await refreshBuckets();
+      } else if (activeView === 'player') {
+        if (!currentBucket) await refreshBuckets();
+        if (currentBucket) await loadAudioLibrary(false);
+      } else if (activeView === 'favorites') {
         if (!currentBucket) {
           await refreshBuckets();
-          if (currentBucket) { activeView = 'favorites'; setNav(); renderObjects(); }
-        } else renderObjects();
+          if (!currentBucket) return;
+        }
+        activeView = 'favorites'; setNav(); renderObjects();
       }
       setupAutoRefresh();
     } catch (e) { await notify('Ошибка', e.message); }
@@ -2709,6 +3170,37 @@ if (S3Client) {
     if (anyModalOpen()) return;
     if (e.dataTransfer?.files?.length) await uploadFiles([...e.dataTransfer.files]);
   });
+
+  /* ---------- Continue from last place ---------- */
+  const LAST_KEY = 'cloud-last-track';
+  function saveLastPlace() {
+    const key = player.currentKey();
+    if (!key) return;
+    const a = $('playerAudio');
+    lsSet(LAST_KEY, JSON.stringify({
+      bucket: currentBucket,
+      key,
+      time: a.currentTime || 0,
+      ts: Date.now()
+    }));
+  }
+  setInterval(saveLastPlace, 5000);
+  window.addEventListener('beforeunload', saveLastPlace);
+
+  function resumeLastPlace() {
+    try {
+      const x = JSON.parse(lsGet(LAST_KEY, 'null'));
+      if (!x || !x.key || x.bucket !== currentBucket) return false;
+      if (Date.now() - (x.ts || 0) > 7 * 24 * 3600 * 1000) return false;
+      const o = audioLibrary.find(t => t.key === x.key);
+      if (!o) return false;
+      player.open(o, audioLibrary).then(() => {
+        const a = $('playerAudio');
+        if (x.time > 0 && a.duration > x.time) a.currentTime = x.time;
+      });
+      return true;
+    } catch { return false; }
+  }
 
   applySettings();
   $('sortSelect').value = settings.defaultSortBy;
