@@ -47,7 +47,6 @@ html[data-theme="light"] .previewbox{background:#f0f2f5}
 html[data-theme="light"] .previewbox pre{color:#1a1c1f}
 html[data-theme="light"] .tag-info{background:#f7f8fa}
 html[data-theme="light"] .tag-info .tag-cover{background:#eef0f3}
-html[data-theme="light"] .player-like.liked{color:#e11d48}
 html[data-theme="light"] #playerOverlay{background:#ffffff}
 
 html[data-density="compact"]{--pad-cell:8px 8px;--card-pad:10px}
@@ -273,14 +272,38 @@ html[data-theme="light"] #playerOverlay{background:#ffffff}
   display:flex;flex-direction:column;gap:14px;
   color:#fff;
   animation:playerIn .2s ease-out;
+  transform:translateY(0);
+  transition:transform .18s ease-out,opacity .18s ease-out;
+  opacity:1;
 }
 html[data-theme="light"] .player-card{color:#111}
 @keyframes playerIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.player-card.dragging{transition:none}
+.player-card.dismiss{opacity:0;transform:translateY(40px)}
 
 .player-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .player-head h3{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.7px;text-transform:uppercase;margin:0}
 html[data-theme="light"] .player-head h3{color:rgba(0,0,0,.55)}
-.player-close{width:36px;height:36px;border-radius:50%;background:transparent;border:0;color:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;transition:background .16s,transform .1s}
+.player-head-actions{display:flex;align-items:center;gap:2px}
+
+.player-mode{
+  width:36px;height:36px;border-radius:50%;
+  background:transparent;border:0;color:rgba(255,255,255,.55);
+  display:grid;place-items:center;padding:0;
+  transition:color .16s,background .16s,transform .1s;
+}
+html[data-theme="light"] .player-mode{color:rgba(0,0,0,.55)}
+.player-mode:hover{background:rgba(255,255,255,.08);color:#fff}
+html[data-theme="light"] .player-mode:hover{background:rgba(0,0,0,.06);color:#111}
+.player-mode:active{transform:scale(.92)}
+.player-mode.on{color:#ff3b30}
+.player-mode svg{width:19px;height:19px;margin:0}
+
+.player-close{
+  width:36px;height:36px;border-radius:50%;background:transparent;border:0;
+  color:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;
+  transition:background .16s,transform .1s;
+}
 html[data-theme="light"] .player-close{color:#333}
 .player-close:hover{background:rgba(255,255,255,.08)}
 html[data-theme="light"] .player-close:hover{background:rgba(0,0,0,.06)}
@@ -312,19 +335,21 @@ html[data-theme="light"] .player-cover.placeholder{
 }
 .player-artist{font-size:14px;color:rgba(255,255,255,.62);margin:0;overflow-wrap:anywhere;font-weight:500}
 html[data-theme="light"] .player-artist{color:rgba(0,0,0,.55)}
-.player-check{
-  flex:none;width:46px;height:46px;border-radius:50%;
-  background:#fff;color:#0a0a0a;border:0;padding:0;
+
+/* Сердечко */
+.player-heart{
+  flex:none;width:44px;height:44px;border-radius:50%;
+  background:transparent;color:#fff;border:0;padding:0;
   display:grid;place-items:center;
-  transition:transform .1s,background .16s,color .16s;
-  box-shadow:0 4px 14px rgba(0,0,0,.35);
+  transition:transform .1s,color .16s;
 }
-html[data-theme="light"] .player-check{background:#111;color:#fff}
-.player-check:hover{transform:scale(1.05)}
-.player-check:active{transform:scale(.94)}
-.player-check svg{width:22px;height:22px;margin:0}
-.player-check.liked{background:#ff3b30;color:#fff}
-.player-check.liked svg{opacity:1}
+html[data-theme="light"] .player-heart{color:#111}
+.player-heart:hover{transform:scale(1.08)}
+.player-heart:active{transform:scale(.94)}
+.player-heart svg{display:block;margin:0}
+.player-heart path{fill:none;stroke:currentColor;stroke-width:1.8;transition:fill .16s,stroke .16s}
+.player-heart.liked{color:#ff3b30}
+.player-heart.liked path{fill:#ff3b30;stroke:#ff3b30}
 
 .player-chips{display:flex;flex-wrap:wrap;gap:6px}
 .player-chips:empty{display:none}
@@ -349,9 +374,22 @@ html[data-theme="light"] .chip-btn:hover{background:#e2e6ec}
 .chip-btn svg{width:18px;height:18px;margin:0}
 
 .player-progress{padding-top:4px}
-.player-bar{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.18);cursor:pointer;touch-action:none}
+.player-bar{
+  position:relative;height:4px;border-radius:4px;
+  background:rgba(255,255,255,.18);cursor:pointer;touch-action:none;
+  overflow:visible;
+}
 html[data-theme="light"] .player-bar{background:rgba(0,0,0,.12)}
-.player-bar i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:4px;background:#fff;transition:width .08s linear}
+.player-buffer{
+  position:absolute;left:0;top:0;height:100%;width:0;border-radius:4px;
+  background:rgba(255,255,255,.22);pointer-events:none;transition:width .15s linear;
+}
+html[data-theme="light"] .player-buffer{background:rgba(0,0,0,.15)}
+.player-bar i{
+  position:absolute;left:0;top:0;height:100%;width:0;
+  border-radius:4px;background:#fff;
+  transition:width .08s linear;
+}
 html[data-theme="light"] .player-bar i{background:#111}
 .player-bar i::after{
   content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);
@@ -377,11 +415,16 @@ html[data-theme="light"] .player-times{color:rgba(0,0,0,.6)}
 html[data-theme="light"] .player-btn{color:#111}
 .player-btn:hover{opacity:.85}
 .player-btn:active{transform:scale(.92)}
+.player-btn .ui-icon{width:30px;height:30px}
 .player-btn svg{width:28px;height:28px;margin:0}
-.player-btn.primary{width:64px;height:64px;background:transparent;color:#fff;border-radius:0}
+
+.player-btn.primary{
+  width:64px;height:64px;
+  background:transparent;border:0;color:#fff;border-radius:0;
+}
 html[data-theme="light"] .player-btn.primary{color:#111}
-.player-btn.primary:hover{opacity:.9;transform:scale(1.04)}
-.player-btn.primary:active{transform:scale(.95)}
+.player-btn.primary:hover{background:transparent;opacity:.9;transform:scale(1.04)}
+.player-btn.primary:active{background:transparent;transform:scale(.95)}
 .player-btn.primary .ui-icon{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}
 .player-btn.primary .ui-icon svg{width:100%;height:100%;display:block}
 .player-btn.primary.is-play #playerPlayIcon path{fill:currentColor;stroke:none}
@@ -389,18 +432,28 @@ html[data-theme="light"] .player-btn.primary{color:#111}
 
 .player-error{font-size:12px;color:#ff4d4d;min-height:16px;text-align:center}
 
+#playerToast{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:rgba(0,0,0,.7);color:#fff;font-size:15px;font-weight:700;
+  padding:12px 18px;border-radius:14px;pointer-events:none;
+  opacity:0;transition:opacity .2s;z-index:5;
+}
+#playerToast.show{opacity:1}
+
 @media(max-width:480px){
   .player-card{gap:12px;padding:2px 4px 8px}
   .player-title{font-size:19px}
   .player-artist{font-size:13px}
-  .player-check{width:42px;height:42px}
-  .player-check svg{width:20px;height:20px}
+  .player-heart{width:42px;height:42px}
   .player-btn{width:48px;height:48px}
+  .player-btn .ui-icon{width:26px;height:26px}
   .player-btn svg{width:26px;height:26px}
   .player-btn.primary{width:58px;height:58px}
   .player-btn.primary .ui-icon{width:36px;height:36px}
   .player-controls{gap:26px}
   .chip-btn{padding:9px 13px;font-size:12px;border-radius:12px}
+  .player-mode{width:32px;height:32px}
+  .player-mode svg{width:17px;height:17px}
 }
 
 @media(max-width:760px){
@@ -659,14 +712,26 @@ html[data-theme="light"] .player-btn.primary{color:#111}
 <!-- Audio player -->
 <div class="overlay hidden" id="playerOverlay" role="dialog" aria-modal="true" aria-label="Аудиоплеер">
   <div class="player-card" id="playerCard">
-    <div class="player-head">
+    <div class="player-head" id="playerHead">
       <h3>Сейчас играет</h3>
-      <button class="player-close" id="playerClose" aria-label="Закрыть">
-        <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
-      </button>
+      <div class="player-head-actions">
+        <button class="player-mode" id="playerShuffle" aria-label="Перемешать" title="Перемешать">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/>
+          </svg>
+        </button>
+        <button class="player-mode" id="playerRepeat" aria-label="Повтор" title="Повтор">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+          </svg>
+        </button>
+        <button class="player-close" id="playerClose" aria-label="Закрыть">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
     </div>
 
-    <div class="player-cover-wrap">
+    <div class="player-cover-wrap" id="playerCoverWrap">
       <div id="playerCover" class="player-cover placeholder"></div>
     </div>
 
@@ -675,8 +740,11 @@ html[data-theme="light"] .player-btn.primary{color:#111}
         <p class="player-title" id="playerTitle">—</p>
         <p class="player-artist" id="playerArtist">—</p>
       </div>
-      <button class="player-check" id="playerLike" aria-label="В избранное" title="В избранное">
-        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      <button class="player-heart" id="playerLike" aria-label="В избранное" title="В избранное">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"
+                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
       </button>
     </div>
 
@@ -687,14 +755,13 @@ html[data-theme="light"] .player-btn.primary{color:#111}
         <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4"/><path d="M5 20h14"/></svg>
         <span>Скачать</span>
       </button>
-      <button class="chip-btn" id="playerFavBtn" aria-label="В плейлист">
-        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 7h11M4 12h8M4 17h6"/><path d="M17 13v6m-3-3h6"/></svg>
-        <span>В плейлист</span>
-      </button>
     </div>
 
     <div class="player-progress">
-      <div class="player-bar" id="playerBar"><i id="playerBarFill"></i></div>
+      <div class="player-bar" id="playerBar">
+        <span class="player-buffer" id="playerBuffer"></span>
+        <i id="playerBarFill"></i>
+      </div>
       <div class="player-times">
         <span id="playerCurrent">0:00</span>
         <span id="playerRemain">-0:00</span>
@@ -703,7 +770,10 @@ html[data-theme="light"] .player-btn.primary{color:#111}
 
     <div class="player-controls">
       <button class="player-btn" id="playerPrev" aria-label="Предыдущий">
-        <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 5a1 1 0 0 1 1 1v12a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1Zm11.5 1.2v11.6a1 1 0 0 1-1.5.86l-9.2-5.8a1 1 0 0 1 0-1.72l9.2-5.8a1 1 0 0 1 1.5.86Z"/></svg>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+          <path d="M19.5 5.2v13.6a1 1 0 0 1-1.6.8L8.5 12.8a1 1 0 0 1 0-1.6l9.4-6.8a1 1 0 0 1 1.6.8Z"/>
+          <path d="M13.5 5.2v13.6a1 1 0 0 1-1.6.8L2.5 12.8a1 1 0 0 1 0-1.6l9.4-6.8a1 1 0 0 1 1.6.8Z"/>
+        </svg>
       </button>
       <button class="player-btn primary is-play" id="playerPlay" aria-label="Играть">
         <span class="ui-icon" id="playerPlayIcon">
@@ -711,11 +781,15 @@ html[data-theme="light"] .player-btn.primary{color:#111}
         </span>
       </button>
       <button class="player-btn" id="playerNext" aria-label="Следующий">
-        <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17 5a1 1 0 0 1 1 1v12a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1ZM5.5 6.2a1 1 0 0 1 1.5-.86l9.2 5.8a1 1 0 0 1 0 1.72l-9.2 5.8a1 1 0 0 1-1.5-.86V6.2Z"/></svg>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+          <path d="M4.5 5.2v13.6a1 1 0 0 0 1.6.8l9.4-6.8a1 1 0 0 0 0-1.6L6.1 4.4a1 1 0 0 0-1.6.8Z"/>
+          <path d="M10.5 5.2v13.6a1 1 0 0 0 1.6.8l9.4-6.8a1 1 0 0 0 0-1.6l-9.4-6.8a1 1 0 0 0-1.6.8Z"/>
+        </svg>
       </button>
     </div>
 
     <div class="player-error" id="playerError"></div>
+    <div id="playerToast"></div>
     <audio id="playerAudio" preload="metadata" playsinline></audio>
   </div>
 </div>
@@ -1565,16 +1639,18 @@ if (S3Client) {
     }
   }
 
-  /* ---------- Custom Audio Player (Yandex-style) ---------- */
+  /* ---------- Custom Audio Player ---------- */
   const player = (() => {
     const ov = $('playerOverlay');
     const audio = $('playerAudio');
     const cover = $('playerCover');
+    const card = $('playerCard');
     const titleEl = $('playerTitle');
     const artistEl = $('playerArtist');
     const extraEl = $('playerExtra');
     const bar = $('playerBar');
     const fill = $('playerBarFill');
+    const bufferEl = $('playerBuffer');
     const curEl = $('playerCurrent');
     const remainEl = $('playerRemain');
     const playBtn = $('playerPlay');
@@ -1583,17 +1659,30 @@ if (S3Client) {
     const nextBtn = $('playerNext');
     const closeBtn = $('playerClose');
     const likeBtn = $('playerLike');
-    const favBtn = $('playerFavBtn');
     const downloadBtn = $('playerDownload');
+    const shuffleBtn = $('playerShuffle');
+    const repeatBtn = $('playerRepeat');
     const errEl = $('playerError');
+    const toastEl = $('playerToast');
 
     let queue = [], index = -1, currentObject = null, currentUrl = null;
     let dragging = false, lastPosUpdate = 0, retrying = false;
+    let shuffle = false, repeatMode = 'off'; // off | all | one
+    let fadeTimer = null;
+    let targetVolume = 1;
 
     const ICON_PLAY = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14l11-7z"/></svg>';
-    const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="100%"><path d="M8 5v14M16 5v14"/></svg>';
+    const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14M16 5v14"/></svg>';
+    const FADE_MS = 250;
 
     function setError(msg) { errEl.textContent = msg || ''; }
+    function buzz(ms = 8) { if (navigator.vibrate) try { navigator.vibrate(ms); } catch {} }
+    function showToast(txt, ms = 700) {
+      toastEl.textContent = txt;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), ms);
+    }
 
     function setPlayIcon(playing) {
       playIcon.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
@@ -1608,7 +1697,6 @@ if (S3Client) {
       cover.classList.remove('loaded');
       cover.innerHTML = svgIcon('audio');
     }
-
     function setCover(url) {
       if (url && settings.showCover) {
         cover.classList.remove('placeholder');
@@ -1623,9 +1711,7 @@ if (S3Client) {
         img.onerror = () => showPlaceholder();
         img.alt = '';
         img.src = url;
-      } else {
-        showPlaceholder();
-      }
+      } else showPlaceholder();
     }
 
     function updateLike() {
@@ -1636,8 +1722,38 @@ if (S3Client) {
       const label = liked ? 'Убрать из избранного' : 'В избранное';
       likeBtn.setAttribute('aria-label', label);
       likeBtn.title = label;
-      const favBtnLabel = favBtn.querySelector('span');
-      if (favBtnLabel) favBtnLabel.textContent = liked ? 'В избранном' : 'В плейлист';
+    }
+
+    function updateModeUI() {
+      shuffleBtn.classList.toggle('on', shuffle);
+      repeatBtn.classList.toggle('on', repeatMode !== 'off');
+      repeatBtn.title = repeatMode === 'off' ? 'Повтор: выкл' : repeatMode === 'all' ? 'Повтор: все' : 'Повтор: один трек';
+      repeatBtn.setAttribute('aria-label', repeatBtn.title);
+    }
+
+    function applyVolume() {
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+      audio.volume = targetVolume;
+    }
+    function fadeIn() {
+      if (fadeTimer) clearInterval(fadeTimer);
+      const start = performance.now();
+      audio.volume = 0;
+      fadeTimer = setInterval(() => {
+        const t = Math.min(1, (performance.now() - start) / FADE_MS);
+        audio.volume = t * targetVolume;
+        if (t >= 1) { clearInterval(fadeTimer); fadeTimer = null; }
+      }, 25);
+    }
+    function fadeOutThen(fn) {
+      if (fadeTimer) clearInterval(fadeTimer);
+      const start = performance.now();
+      const startVol = audio.volume;
+      fadeTimer = setInterval(() => {
+        const t = Math.min(1, (performance.now() - start) / FADE_MS);
+        audio.volume = startVol * (1 - t);
+        if (t >= 1) { clearInterval(fadeTimer); fadeTimer = null; fn?.(); }
+      }, 25);
     }
 
     async function makePlaceholderArtwork() {
@@ -1721,6 +1837,30 @@ if (S3Client) {
       safe('seekto', d => { if (d?.seekTime != null) audio.currentTime = d.seekTime; });
     }
 
+    function pickNextIndex() {
+      if (!queue.length) return -1;
+      if (repeatMode === 'one') return index;
+      if (shuffle && queue.length > 1) {
+        let n = index;
+        while (n === index) n = Math.floor(Math.random() * queue.length);
+        return n;
+      }
+      if (index + 1 < queue.length) return index + 1;
+      if (repeatMode === 'all') return 0;
+      return -1;
+    }
+    function pickPrevIndex() {
+      if (!queue.length) return -1;
+      if (shuffle && queue.length > 1) {
+        let n = index;
+        while (n === index) n = Math.floor(Math.random() * queue.length);
+        return n;
+      }
+      if (index - 1 >= 0) return index - 1;
+      if (repeatMode === 'all') return queue.length - 1;
+      return -1;
+    }
+
     async function load(o, tags, autoplay = true) {
       setError('');
       retrying = false;
@@ -1737,10 +1877,12 @@ if (S3Client) {
         audio.src = currentUrl;
         audio.load();
         fill.style.width = '0%';
+        bufferEl.style.width = '0%';
         curEl.textContent = '0:00';
         remainEl.textContent = '-0:00';
-        if (autoplay) { try { await audio.play(); setPlayIcon(true); } catch { setPlayIcon(false); } }
-        else setPlayIcon(false);
+        if (autoplay) {
+          try { await audio.play(); setPlayIcon(true); fadeIn(); } catch { setPlayIcon(false); }
+        } else setPlayIcon(false);
       } catch (e) {
         logError('player.load', e);
         setError(explainS3Error(e, 'Не удалось получить ссылку на аудио'));
@@ -1752,34 +1894,54 @@ if (S3Client) {
       index = queue.findIndex(x => x.key === o.key);
       if (index < 0) { queue = [o]; index = 0; }
       ov.classList.remove('hidden');
+      card.classList.remove('dismiss');
+      card.style.transform = '';
       lock();
       bindMediaSessionActions();
       await load(o, null, true);
     }
 
     function close() {
-      try { audio.pause(); } catch {}
-      ov.classList.add('hidden');
-      unlock();
+      try { fadeOutThen(() => audio.pause()); } catch { try { audio.pause(); } catch {} }
+      card.classList.add('dismiss');
+      setTimeout(() => {
+        ov.classList.add('hidden');
+        card.classList.remove('dismiss');
+        card.style.transform = '';
+        unlock();
+      }, 180);
       if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'none'; } catch {} }
     }
 
     function playPause() {
-      if (audio.paused) audio.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
-      else { audio.pause(); setPlayIcon(false); }
+      buzz(8);
+      if (audio.paused) audio.play().then(() => { setPlayIcon(true); fadeIn(); }).catch(() => setPlayIcon(false));
+      else { fadeOutThen(() => { audio.pause(); setPlayIcon(false); }); }
     }
 
     async function next() {
-      if (queue.length < 2) return;
-      index = (index + 1) % queue.length;
+      const n = pickNextIndex();
+      if (n < 0) return;
+      index = n;
+      await load(queue[index], null, true);
+    }
+    async function prev() {
+      if (!queue.length) return;
+      if (audio.currentTime > 3) { audio.currentTime = 0; return; }
+      const n = pickPrevIndex();
+      if (n < 0) return;
+      index = n;
       await load(queue[index], null, true);
     }
 
-    async function prev() {
-      if (queue.length < 2) return;
-      if (audio.currentTime > 3) { audio.currentTime = 0; return; }
-      index = (index - 1 + queue.length) % queue.length;
-      await load(queue[index], null, true);
+    function updateBuffer() {
+      const d = audio.duration || 0;
+      if (!d || !audio.buffered || !audio.buffered.length) { bufferEl.style.width = '0%'; return; }
+      let end = 0;
+      for (let i = 0; i < audio.buffered.length; i++) {
+        if (audio.buffered.start(i) <= (audio.currentTime || 0) && audio.buffered.end(i) > end) end = audio.buffered.end(i);
+      }
+      bufferEl.style.width = Math.min(100, end / d * 100) + '%';
     }
 
     function updateBar() {
@@ -1787,6 +1949,7 @@ if (S3Client) {
       if (!dragging && d > 0) fill.style.width = Math.min(100, c / d * 100) + '%';
       curEl.textContent = fmtTime(c);
       remainEl.textContent = fmtRemain(d, c);
+      updateBuffer();
       updatePositionState();
     }
 
@@ -1816,9 +1979,15 @@ if (S3Client) {
     bar.addEventListener('pointercancel', () => { dragging = false; });
 
     playBtn.onclick = playPause;
-    nextBtn.onclick = () => next();
-    prevBtn.onclick = () => prev();
+    nextBtn.onclick = () => { buzz(6); next(); };
+    prevBtn.onclick = () => { buzz(6); prev(); };
     closeBtn.onclick = close;
+    shuffleBtn.onclick = () => { shuffle = !shuffle; updateModeUI(); buzz(6); showToast(shuffle ? 'Перемешивание' : 'Без перемешивания'); };
+    repeatBtn.onclick = () => {
+      repeatMode = repeatMode === 'off' ? 'all' : repeatMode === 'all' ? 'one' : 'off';
+      updateModeUI(); buzz(6);
+      showToast(repeatMode === 'off' ? 'Повтор выкл' : repeatMode === 'all' ? 'Повтор всех' : 'Повтор одного');
+    };
 
     function toggleFavorite() {
       if (!currentObject) return;
@@ -1827,10 +1996,10 @@ if (S3Client) {
       lsSet('cloud-favorites', JSON.stringify([...favorites]));
       updateLike();
       renderObjects();
+      buzz(8);
       toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
     }
     likeBtn.onclick = toggleFavorite;
-    favBtn.onclick = toggleFavorite;
 
     downloadBtn.onclick = async () => {
       if (!currentObject) return;
@@ -1838,18 +2007,84 @@ if (S3Client) {
         const url = await signed(currentObject);
         const a = document.createElement('a');
         a.href = url; a.download = currentObject.key.split('/').pop(); a.rel = 'noopener'; a.click();
-      } catch (e) { toast('Ошибка скачивания'); }
+      } catch { toast('Ошибка скачивания'); }
     };
 
     ov.onclick = e => { if (e.target === ov) close(); };
 
+    /* ===== Swipe: down close, left/right track ===== */
+    let swipe = null;
+    function canStartSwipe(e) {
+      if (e.target.closest('button,input,.player-bar')) return false;
+      if (e.target.closest('.player-head')) return true;
+      if (e.target.closest('.player-cover-wrap')) return true;
+      return false;
+    }
+    card.addEventListener('pointerdown', e => {
+      if (!canStartSwipe(e)) return;
+      swipe = {x: e.clientX, y: e.clientY, t: performance.now(), dy: 0, dx: 0, locked: null};
+      card.classList.add('dragging');
+      try { card.setPointerCapture(e.pointerId); } catch {}
+    });
+    card.addEventListener('pointermove', e => {
+      if (!swipe) return;
+      const dx = e.clientX - swipe.x;
+      const dy = e.clientY - swipe.y;
+      swipe.dx = dx; swipe.dy = dy;
+      if (!swipe.locked) {
+        if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) swipe.locked = 'x';
+        else if (Math.abs(dy) > 12) swipe.locked = 'y';
+      }
+      if (swipe.locked === 'y' && dy > 0) card.style.transform = `translateY(${Math.min(dy, 120)}px)`;
+      if (swipe.locked === 'y' && dy < 0) card.style.transform = `translateY(${Math.max(dy, -60)}px)`;
+    });
+    card.addEventListener('pointerup', e => {
+      if (!swipe) return;
+      const {dx, dy, t} = swipe;
+      const dt = performance.now() - t;
+      card.classList.remove('dragging');
+      card.style.transform = '';
+      const fast = dt < 350;
+      if (swipe.locked === 'y' && (dy > 80 || (fast && dy > 40))) { close(); }
+      else if (swipe.locked === 'x' && Math.abs(dx) > 60) {
+        if (dx < 0) next(); else prev();
+        buzz(8);
+      }
+      swipe = null;
+      try { card.releasePointerCapture(e.pointerId); } catch {}
+    });
+    card.addEventListener('pointercancel', () => {
+      if (!swipe) return;
+      card.classList.remove('dragging'); card.style.transform = '';
+      swipe = null;
+    });
+
+    /* ===== Keyboard shortcuts (while player open) ===== */
+    function isPlayerOpen() { return !ov.classList.contains('hidden'); }
+    document.addEventListener('keydown', e => {
+      if (!isPlayerOpen()) return;
+      if (e.target.closest('input,textarea,select')) return;
+      const k = e.key;
+      if (k === ' ' || k === 'Spacebar') { e.preventDefault(); playPause(); return; }
+      if (k === 'ArrowLeft') { e.preventDefault(); audio.currentTime = Math.max(0, audio.currentTime - 5); showToast('−5 сек'); return; }
+      if (k === 'ArrowRight') { e.preventDefault(); audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5); showToast('+5 сек'); return; }
+      if (k === 'ArrowUp') { e.preventDefault(); targetVolume = Math.min(1, targetVolume + 0.05); applyVolume(); showToast(Math.round(targetVolume * 100) + '%'); return; }
+      if (k === 'ArrowDown') { e.preventDefault(); targetVolume = Math.max(0, targetVolume - 0.05); applyVolume(); showToast(Math.round(targetVolume * 100) + '%'); return; }
+      if (k === 'm' || k === 'M') { e.preventDefault(); targetVolume = targetVolume > 0 ? 0 : 1; applyVolume(); showToast(targetVolume === 0 ? 'Без звука' : 'Звук вкл'); return; }
+      if (k === 's' || k === 'S') { shuffleBtn.click(); return; }
+      if (k === 'r' || k === 'R') { repeatBtn.click(); return; }
+      if (k === 'Escape') { e.preventDefault(); close(); return; }
+    });
+
     audio.addEventListener('timeupdate', updateBar);
-    audio.addEventListener('loadedmetadata', () => { updateBar(); updatePositionState(); });
+    audio.addEventListener('progress', updateBuffer);
+    audio.addEventListener('loadedmetadata', () => { updateBar(); updateBuffer(); updatePositionState(); });
     audio.addEventListener('play', () => setPlayIcon(true));
     audio.addEventListener('pause', () => setPlayIcon(false));
     audio.addEventListener('ended', () => {
       setPlayIcon(false);
-      if (settings.autoNext && queue.length > 1) next();
+      if (repeatMode === 'one') { audio.currentTime = 0; audio.play().catch(() => {}); return; }
+      if (settings.autoNext || repeatMode === 'all' || shuffle) next();
     });
     audio.addEventListener('error', async () => {
       if (!currentObject || retrying) return;
@@ -2068,7 +2303,6 @@ if (S3Client) {
               xhrRef.x = xhr;
               xhr.open('PUT', url);
               xhr.setRequestHeader('Content-Type', contentType);
-              // таймаут масштабируется от размера (мин. 30 сек, макс. 30 мин)
               xhr.timeout = Math.max(settings.requestTimeout, Math.min(30 * 60 * 1000, Math.ceil(f.size / (1024 * 1024)) * 15000 + settings.requestTimeout));
               xhr.upload.onprogress = e => { if (e.lengthComputable) update(Math.round(e.loaded / e.total * 100)); };
               xhr.onload = () => xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`HTTP ${xhr.status}${xhr.statusText ? ' ' + xhr.statusText : ''}: ${(xhr.responseText || '').slice(0, 160)}`));
