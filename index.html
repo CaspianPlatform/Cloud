@@ -353,30 +353,48 @@ html[data-theme="light"] .player-btn{color:#111}
 #playerToast.show{opacity:1}
 
 /* Очередь в плеере */
-.queue-panel{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;display:none;flex-direction:column;background:rgba(10,10,10,.96);backdrop-filter:blur(10px);border-radius:18px;padding:10px 6px 6px;overflow:hidden}
+.queue-panel{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;display:none;flex-direction:column;background:rgba(10,10,10,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px;padding:10px 8px 8px;overflow:hidden}
 html[data-theme="light"] .queue-panel{background:rgba(255,255,255,.97)}
 .queue-panel.show{display:flex}
-.queue-head{display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px}
-.queue-head h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.queue-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px;touch-action:pan-y}
-.queue-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;color:inherit}
-.queue-row:hover{background:rgba(255,255,255,.06)}
-.queue-row.current{background:rgba(74,158,255,.14);color:var(--blue)}
-.queue-row .q-num{width:22px;font-size:11px;color:var(--muted);text-align:right;flex:none}
-.queue-row .q-name{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.queue-row .q-del{flex:none;width:28px;height:28px;border-radius:50%;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0}
+.queue-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 8px 10px;flex:none}
+.queue-head h4{margin:0;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.queue-head h4 .q-count{font-size:11px;font-weight:600;color:var(--muted);opacity:.7;text-transform:none;letter-spacing:0}
+.queue-head-actions{display:flex;align-items:center;gap:4px}
+.queue-clear{background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px}
+.queue-clear:hover{background:var(--panel2);color:var(--text)}
+.queue-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:4px;touch-action:pan-y;overscroll-behavior:contain;padding-right:2px}
+.queue-row{display:grid;grid-template-columns:24px 44px minmax(0,1fr) auto 32px;align-items:center;gap:10px;padding:8px 8px;border-radius:10px;cursor:pointer;color:inherit;position:relative;transition:background .16s}
+.queue-row:hover{background:rgba(255,255,255,.05)}
+html[data-theme="light"] .queue-row:hover{background:rgba(0,0,0,.04)}
+.queue-row.current{background:rgba(74,158,255,.12)}
+.queue-row.current::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--blue)}
+.queue-row .q-num{font-size:11px;color:var(--muted);text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.queue-row.current .q-num{color:var(--blue)}
+.queue-row .q-cover{width:44px;height:44px;border-radius:8px;overflow:hidden;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#3a3a3a,#1f1f1f);color:rgba(255,255,255,.75)}
+html[data-theme="light"] .queue-row .q-cover{background:linear-gradient(135deg,#d6d9de,#eef0f3);color:rgba(0,0,0,.55)}
+.queue-row .q-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.queue-row .q-cover .ui-icon{width:20px;height:20px;margin:0}
+.queue-row .q-text{min-width:0}
+.queue-row .q-name{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue-row.current .q-name{color:var(--blue)}
+.queue-row .q-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue-row .q-dur{font-size:11px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums;padding:0 4px}
+.queue-row .q-del{flex:none;width:32px;height:32px;border-radius:50%;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0}
 .queue-row .q-del:hover{background:var(--panel2);color:var(--text)}
+.queue-row .q-del .ui-icon{width:16px;height:16px;margin:0}
+.queue-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);text-align:center;padding:24px}
+.queue-empty .ui-icon{width:36px;height:36px;opacity:.5}
+.queue-empty b{color:var(--text);font-size:15px}
+.queue-empty span{font-size:12px;max-width:240px;line-height:1.4}
 
 /* ===== Audio Library ===== */
 .player-header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .player-header h1{font-size:24px;font-weight:800;margin:0;color:var(--text)}
 .player-header .sub{font-size:12px;color:var(--muted)}
-
 .player-search{position:relative;margin:0 0 14px}
 .player-search input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px 12px 42px;outline:none;font-size:14px}
 .player-search input:focus{border-color:var(--blue)}
 .player-search .ps-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;width:18px;height:18px}
-
 .player-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:0 2px}
 .player-toolbar .pt-left,.player-toolbar .pt-right{display:flex;align-items:center;gap:4px}
 .pt-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;color:var(--blue);font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px;transition:background .16s,color .16s}
@@ -390,7 +408,6 @@ html[data-theme="light"] .queue-panel{background:rgba(255,255,255,.97)}
 .pt-sort-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-radius:8px;padding:10px 12px;font-size:13px;font-weight:500}
 .pt-sort-menu button:hover{background:var(--panel2)}
 .pt-sort-menu button.on{color:var(--blue);font-weight:700}
-
 .audiolist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
 .audiorow{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 10px;border:0;border-radius:12px;background:transparent;cursor:pointer;position:relative;transition:background .16s}
 .audiorow:hover{background:rgba(255,255,255,.04)}
@@ -414,18 +431,8 @@ html[data-theme="light"] .audiorow-cover{color:rgba(0,0,0,.55);background:linear
 .audiolist-empty{text-align:center;padding:64px 20px;color:var(--muted)}
 .audiolist-empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}
 
-/* Mini player — опущен на 3px (было 84/82) */
-.mini-player{
-  position:fixed;left:10px;right:10px;
-  bottom:calc(87px + env(safe-area-inset-bottom));
-  z-index:16;display:flex;align-items:center;gap:10px;
-  padding:8px 10px 8px 8px;
-  border:1px solid var(--line);border-radius:16px;
-  background:rgba(22,22,22,.97);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  box-shadow:0 12px 32px rgba(0,0,0,.5);
-  overflow:hidden;
-}
+/* Mini player — опущен на 3px (87/85) */
+.mini-player{position:fixed;left:10px;right:10px;bottom:calc(87px + env(safe-area-inset-bottom));z-index:16;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:16px;background:rgba(22,22,22,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.5);overflow:hidden}
 html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
 .mini-cover{width:44px;height:44px;border-radius:10px;flex:none;overflow:hidden;background:var(--panel2);display:grid;place-items:center;color:var(--muted)}
 .mini-cover img{width:100%;height:100%;object-fit:cover;display:block}
@@ -437,10 +444,7 @@ html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
 .mini-btn:hover{background:var(--panel2)}
 .mini-btn:active{transform:scale(.92)}
 .mini-btn .ui-icon{width:20px;height:20px;margin:0}
-/* Play/Pause: без синего, currentColor, мягкие скругления */
-.mini-btn.primary,
-.mini-btn.primary:hover,
-.mini-btn.primary:active{background:transparent!important;box-shadow:none;color:currentColor;width:44px;height:44px;border-radius:50%!important;overflow:hidden}
+.mini-btn.primary,.mini-btn.primary:hover,.mini-btn.primary:active{background:transparent!important;box-shadow:none;color:currentColor;width:44px;height:44px;border-radius:50%!important;overflow:hidden}
 .mini-btn.primary .ui-icon{width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
 .mini-btn.primary svg{width:100%;height:100%;display:block;border-radius:50%}
 .mini-btn.primary.is-play #miniPlayIcon path{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -810,7 +814,7 @@ body[data-view="player"] .content{padding-top:18px}
       </button>
       <button class="player-btn primary is-play" id="playerPlay" aria-label="Играть">
         <span class="ui-icon" id="playerPlayIcon">
-          <svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14l11-7z"/></svg>
+          <svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8.5 5.5v13a1.5 1.5 0 0 0 2.3 1.25l9.5-6.5a1.5 1.5 0 0 0 0-2.5l-9.5-6.5A1.5 1.5 0 0 0 8.5 5.5Z"/></svg>
         </span>
       </button>
       <button class="player-btn" id="playerNext" aria-label="Следующий">
@@ -826,10 +830,13 @@ body[data-view="player"] .content{padding-top:18px}
 
     <div class="queue-panel" id="queuePanel">
       <div class="queue-head">
-        <h4>Очередь</h4>
-        <button class="player-close" id="queueClose" aria-label="Закрыть очередь">
-          <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
+        <h4>Очередь <span class="q-count" id="queueCount"></span></h4>
+        <div class="queue-head-actions">
+          <button class="queue-clear" id="queueClear" type="button">Очистить</button>
+          <button class="player-close" id="queueClose" aria-label="Закрыть очередь">
+            <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
       </div>
       <div class="queue-list" id="queueList"></div>
     </div>
@@ -851,7 +858,7 @@ body[data-view="player"] .content{padding-top:18px}
     </svg>
   </button>
   <button class="mini-btn primary is-play" id="miniPlay" aria-label="Играть">
-    <span class="ui-icon" id="miniPlayIcon"><svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14l11-7z"/></svg></span>
+    <span class="ui-icon" id="miniPlayIcon"><svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8.5 5.5v13a1.5 1.5 0 0 0 2.3 1.25l9.5-6.5a1.5 1.5 0 0 0 0-2.5l-9.5-6.5A1.5 1.5 0 0 0 8.5 5.5Z"/></svg></span>
   </button>
   <button class="mini-btn" id="miniNext" aria-label="Следующий">
     <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
@@ -1054,7 +1061,7 @@ try {
 if (S3Client) {
   const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-  const APP_VERSION = '2.1.0';
+  const APP_VERSION = '2.2.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -2168,6 +2175,8 @@ if (S3Client) {
     const queuePanel = $('queuePanel');
     const queueList = $('queueList');
     const queueClose = $('queueClose');
+    const queueClear = $('queueClear');
+    const queueCount = $('queueCount');
     const errEl = $('playerError');
     const toastEl = $('playerToast');
 
@@ -2227,6 +2236,7 @@ if (S3Client) {
           img.className = 'player-cover-img';
           cover.appendChild(img);
           cover.classList.add('loaded');
+          updateAccentFromCover();
         };
         img.onerror = () => showPlaceholder();
         img.alt = '';
@@ -2301,19 +2311,22 @@ if (S3Client) {
     }
 
     async function makePlaceholderArtwork() {
+      const S = 512;
       const c = document.createElement('canvas');
-      c.width = c.height = 256;
+      c.width = c.height = S;
       const ctx = c.getContext('2d');
-      const g = ctx.createLinearGradient(0, 0, 256, 256);
+      const g = ctx.createLinearGradient(0, 0, S, S);
       g.addColorStop(0, '#2a2a2a');
       g.addColorStop(1, '#1a1a1a');
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillRect(0, 0, S, S);
+      const noteSize = S * 0.34;
+      const offset = (S - noteSize) / 2;
+      const s = v => offset + v / 24 * noteSize;
       ctx.strokeStyle = '#7a7a7a';
-      ctx.lineWidth = 9;
+      ctx.lineWidth = Math.max(6, noteSize * 0.05);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      const s = v => v / 24 * 256;
       ctx.beginPath();
       ctx.moveTo(s(9), s(18));
       ctx.lineTo(s(9), s(5));
@@ -2367,7 +2380,7 @@ if (S3Client) {
         }
         if (!artwork.length) {
           const dataUrl = await makePlaceholderArtwork();
-          if (dataUrl) artwork = [{src: dataUrl, sizes: '256x256', type: 'image/png'}];
+          if (dataUrl) artwork = [{src: dataUrl, sizes: '512x512', type: 'image/png'}];
         }
         navigator.mediaSession.metadata = new MediaMetadata({
           title: meta.title || '',
@@ -2433,17 +2446,32 @@ if (S3Client) {
     }
 
     function renderQueue() {
+      if (queueCount) queueCount.textContent = queue.length ? `${queue.length} треков` : '';
       if (!queue.length) {
-        queueList.innerHTML = '<div class="audiolist-empty"><b>Очередь пуста</b></div>';
+        queueList.innerHTML = `<div class="queue-empty">
+          ${svgIcon('queue')}
+          <b>Очередь пуста</b>
+          <span>Нажмите на трек в списке, чтобы начать воспроизведение.</span>
+        </div>`;
         return;
       }
       queueList.innerHTML = queue.map((o, i) => {
         const name = o.key.split('/').pop();
         const cached = tagCache.get(currentBucket + '/' + o.key);
         const title = cached?.title || splitName(name).base;
+        const artist = cached?.artist || '';
+        const dur = cached?.durationMs ? fmtTime(Math.round(cached.durationMs / 1000)) : '';
+        const cover = cached?.coverUrl
+          ? `<img src="${cached.coverUrl}" alt="">`
+          : `<span style="display:block;width:100%;height:100%;background:${hashGradient(o.key)};display:grid;place-items:center">${svgIcon('audio')}</span>`;
         return `<div class="queue-row ${i === index ? 'current' : ''}" data-qidx="${i}">
           <span class="q-num">${i + 1}</span>
-          <span class="q-name">${esc(title)}</span>
+          <div class="q-cover">${cover}</div>
+          <div class="q-text">
+            <div class="q-name">${esc(title)}</div>
+            ${artist ? `<div class="q-sub">${esc(artist)}</div>` : ''}
+          </div>
+          <span class="q-dur">${dur}</span>
           <button class="q-del" data-qdel="${i}" aria-label="Удалить из очереди">${svgIcon('x')}</button>
         </div>`;
       }).join('');
@@ -2659,6 +2687,14 @@ if (S3Client) {
     };
     queueBtn.onclick = () => { queuePanel.classList.toggle('show'); renderQueue(); };
     queueClose.onclick = () => queuePanel.classList.remove('show');
+    if (queueClear) queueClear.onclick = () => {
+      if (!queue.length) return;
+      const cur = currentObject;
+      queue = cur ? [cur] : [];
+      index = cur ? 0 : -1;
+      renderQueue();
+      showToast('Очередь очищена');
+    };
 
     function toggleFavorite() {
       if (!currentObject) return;
