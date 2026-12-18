@@ -1,128 +1,200 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
-<title>Storage — S3 Client</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0a0a0a">
+<title>Cloud — S3 File Manager</title>
 <style>
-:root{color-scheme:dark;--bg:#000;--panel:#0b0b0d;--panel2:#121215;--line:#252529;--text:#f1f3f4;--muted:#9aa0a6;--blue:#8ab4f8;--blue2:#1a73e8;--red:#f28b82;--green:#81c995}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,Roboto,Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:10px 16px}button:hover{background:#202124}button.primary{background:var(--blue);color:#07111f;border-color:transparent;font-weight:600}button.ghost{background:transparent}button.danger{color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
-.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 22px;position:sticky;top:0;background:#000e;backdrop-filter:blur(16px);z-index:3}
-.brand{font-size:19px;font-weight:650;letter-spacing:-.4px;white-space:nowrap}.brand span{color:var(--blue)}
-.search{margin-left:auto;max-width:560px;width:42%;position:relative}.search input{width:100%;border:1px solid transparent;background:#171719;border-radius:24px;padding:12px 18px 12px 42px;color:var(--text);outline:none}.search:before{content:"⌕";position:absolute;left:16px;top:7px;font-size:23px;color:var(--muted)}
-main{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 68px)}aside{border-right:1px solid var(--line);padding:22px 14px}.nav{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:12px 15px;color:var(--muted)}.nav.active{background:#172337;color:var(--blue)}.nav .ico{width:20px;text-align:center;font-size:17px}
-.content{padding:28px clamp(18px,4vw,54px);min-width:0}.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading h1{font-size:25px;font-weight:500;margin:0}.crumb{color:var(--muted);margin:14px 0 22px}.crumb button{border:0;background:none;padding:0;color:var(--blue);border-radius:0}.actions{display:flex;gap:9px;margin-left:auto;flex-wrap:wrap}
-.notice{color:var(--muted);font-size:12px;margin-top:18px}.table{width:100%;border-collapse:collapse;margin-top:14px}.table th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;border-bottom:1px solid var(--line);padding:13px 10px}.table td{border-bottom:1px solid #19191c;padding:13px 10px}.table tr:hover td{background:#0b0b0d}.name{display:flex;align-items:center;gap:12px;min-width:0}.fileico{font-size:20px;width:25px}.filename{overflow-wrap:anywhere}.muted{color:var(--muted)}.right{text-align:right}.empty{text-align:center;padding:70px 20px;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}.status{font-size:12px;color:var(--muted);margin-left:8px}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:11px;color:var(--muted)}
-.overlay{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:18px;z-index:10}.dialog{width:min(490px,100%);background:#101012;border:1px solid #303036;border-radius:24px;padding:26px;box-shadow:0 22px 80px #000}.dialog h2{font-size:22px;font-weight:550;margin:0 0 7px}.dialog p{color:var(--muted);margin:0 0 22px}.field{display:block;margin:14px 0}.field span{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}.field input{width:100%;background:#050505;border:1px solid #303036;border-radius:11px;padding:12px;color:var(--text);outline:none}.field input:focus{border-color:var(--blue)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.check{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:12px;margin:15px 0}.dialogfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}.hidden{display:none!important}.mobilemenu{display:none}
-@media(max-width:720px){main{grid-template-columns:1fr}aside{display:flex;gap:5px;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}.nav{white-space:nowrap;width:auto;padding:9px 12px}.nav .ico{width:auto}.content{padding:22px 15px}.top{padding:0 14px}.search{width:auto;flex:1}.search input{padding:10px 12px 10px 35px}.brand{font-size:17px}.table th:nth-child(3),.table td:nth-child(3){display:none}.table th:last-child,.table td:last-child{display:none}.heading h1{font-size:22px}.actions{width:100%;margin:12px 0 0}.formgrid{grid-template-columns:1fr}}
+:root{color-scheme:dark;--bg:#050506;--panel:#0d0d10;--panel2:#151519;--line:#29292f;--text:#f2f3f5;--muted:#92939d;--blue:#8ab4f8;--blue2:#263d5e;--red:#ff8c86;--green:#81c995;--radius:17px}
+*{box-sizing:border-box}html,body{min-height:100%;margin:0;touch-action:manipulation}body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}body.modal-open{overflow:hidden!important;overscroll-behavior:none}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:9px 13px;transition:.16s}button:hover{background:#222229;border-color:#42424b}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--blue);color:#07111d;border-color:transparent;font-weight:650}button.primary:hover{background:#a5c7ff}button.ghost{background:transparent}button.danger{color:var(--red)}button.iconbtn{width:36px;height:36px;padding:0;display:inline-grid;place-items:center;font-size:18px}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;background:#08080beF;backdrop-filter:blur(16px);z-index:4}.brand{font-size:20px;font-weight:750;letter-spacing:-.7px;white-space:nowrap}.brand span{color:var(--blue)}.search{margin-left:auto;max-width:560px;width:42%;position:relative}.search input{width:100%;border:1px solid var(--line);background:#151519;border-radius:12px;padding:10px 14px 10px 39px;color:var(--text);outline:none}.search:before{content:'⌕';position:absolute;left:14px;top:5px;font-size:22px;color:var(--muted)}main{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 68px)}aside{border-right:1px solid var(--line);padding:22px 13px}.nav{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;border-radius:11px;padding:12px 14px;color:var(--muted);margin:3px 0}.nav.active{background:#172337;color:var(--blue)}.nav .ico{width:20px;text-align:center;font-size:17px}.sidebottom{margin-top:24px;padding:12px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.content{padding:30px clamp(16px,4vw,54px);min-width:0}.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading h1{font-size:25px;font-weight:600;letter-spacing:-.5px;margin:0}.status{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}.crumb{color:var(--muted);margin:15px 0 20px}.crumb button{border:0;background:none;padding:0;color:var(--blue);border-radius:0}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.toolbar .spacer{flex:1}.toolbar select,.field input,.field select{background:#08080a;border:1px solid #33333b;border-radius:10px;padding:9px 11px;color:var(--text);width:100%;outline:none}.toolbar select{width:auto}.muted{color:var(--muted)}.table{width:100%;border-collapse:collapse;margin-top:8px}.table th{text-align:left;color:var(--muted);font-weight:550;font-size:12px;border-bottom:1px solid var(--line);padding:12px 10px}.table td{border-bottom:1px solid #1b1b20;padding:12px 10px}.table tr:hover td{background:#0d0d11}.name{display:flex;align-items:center;gap:11px;min-width:0}.fileico{font-size:20px;width:26px;flex:none}.filename{overflow-wrap:anywhere}.right{text-align:right}.empty{text-align:center;padding:72px 20px;color:var(--muted);border:1px dashed #303038;border-radius:16px;margin-top:12px}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:11px;color:var(--muted)}.gridfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}.filecard{border:1px solid var(--line);border-radius:14px;background:#0d0d10;padding:14px;min-width:0;position:relative;cursor:pointer}.filecard:hover{border-color:#526b8b;background:#11151c}.filecard .bigico{font-size:34px;margin:10px 0 12px}.filecard .fname{overflow-wrap:anywhere;font-weight:550}.filecard .meta{font-size:11px;color:var(--muted);margin-top:5px}.filecard .pick{position:absolute;top:10px;right:10px}.filecard.selected{border-color:var(--blue);background:#111b2b}.notice{color:var(--muted);font-size:11px;margin-top:22px}.dropzone{border:1px dashed #46546a;border-radius:14px;padding:22px;text-align:center;color:var(--muted);margin:12px 0;display:none}.dropzone.show{display:block}.progresslist{display:grid;gap:8px;margin-top:12px}.progressitem{background:#111115;border:1px solid var(--line);border-radius:11px;padding:10px}.progresshead{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:7px}.progressbar{height:5px;background:#292930;border-radius:9px;overflow:hidden}.progressbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .1s}.overlay{position:fixed;inset:0;background:#000c;backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20;overflow:auto;overscroll-behavior:contain}.overlay.hidden{display:none!important}.dialog{width:min(500px,100%);max-height:min(90dvh,850px);overflow:auto;background:#101014;border:1px solid #35353d;border-radius:19px;padding:22px;box-shadow:0 24px 90px #000b;overscroll-behavior:contain;animation:pop .16s ease-out}.dialog.wide{width:min(850px,100%)}@keyframes pop{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:none}}.dialog h2{font-size:19px;font-weight:650;margin:0 0 5px}.dialog p{color:var(--muted);margin:0 0 16px}.field{display:block;margin:10px 0}.field span{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}.field input:focus,.field select:focus{border-color:var(--blue)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.check{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:12px;margin:12px 0}.dialogfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;flex-wrap:wrap}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}.modalbody{color:var(--text)}.previewbox{background:#070709;border:1px solid var(--line);border-radius:12px;min-height:180px;max-height:65vh;display:grid;place-items:center;overflow:auto;padding:8px}.previewbox img,.previewbox video,.previewbox iframe{max-width:100%;max-height:62vh;border:0}.previewbox pre{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;max-height:60vh;overflow:auto;color:#ddd}.mobileonly{display:none}#fileInput{display:none}
+@media(max-width:760px){.top{padding:0 13px;gap:9px}.brand{font-size:18px}.search{width:auto;flex:1}.search input{padding:9px 9px 9px 32px}.top #settingsBtn{padding:8px 10px}main{grid-template-columns:1fr}aside{display:flex;gap:4px;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:7px 10px}.nav{white-space:nowrap;width:auto;padding:9px 11px;margin:0}.nav .ico{width:auto}.sidebottom{display:none}.content{padding:22px 14px}.heading h1{font-size:22px}.actions{width:100%;margin:10px 0 0}.actions button{flex:1}.table th:nth-child(3),.table td:nth-child(3){display:none}.table th:last-child,.table td:last-child{display:none}.formgrid{grid-template-columns:1fr}.dialog{padding:17px;border-radius:17px;max-height:calc(100dvh - 18px)}.overlay{padding:9px;align-items:flex-start}.gridfiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}.filecard{padding:11px}.toolbar select{max-width:130px}}
+@media(max-height:700px){.overlay{align-items:flex-start;padding:8px}.dialog{padding:15px;max-height:calc(100dvh - 16px)}.dialog p{margin-bottom:10px}.field{margin:7px 0}.dialogfoot{margin-top:12px}}
+
+/* xAdmin visual language — login / S3 connection window only */
+#connectOverlay{
+  background:rgba(0,0,0,.76);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+  padding:20px;
+}
+#connectOverlay .dialog{
+  position:relative;
+  width:min(460px,100%);
+  max-height:min(90dvh,820px);
+  overflow:auto;
+  padding:28px 26px 23px;
+  border:1px solid #383838;
+  border-radius:14px;
+  background:#141414;
+  box-shadow:0 24px 70px rgba(0,0,0,.72);
+  animation:connectAppear .2s ease-out;
+}
+@keyframes connectAppear{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+#connectOverlay .dialog:before{
+  content:"";
+  display:block;
+  width:38px;height:38px;
+  margin:0 0 18px;
+  border:1px solid #3b3b3b;
+  border-radius:11px;
+  background:#1f1f1f center/21px 21px no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a9eff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9a4.8 4.8 0 0 0 1 9.5Z'/%3E%3Cpath d='m9 13 3-3 3 3m-3-3v8'/%3E%3C/svg%3E");
+}
+#connectOverlay .dialog h2{
+  color:#fff;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:-.25px;
+  margin:0 0 7px;
+}
+#connectOverlay .dialog p{color:#999;font-size:13px;margin:0 0 20px}
+#connectOverlay .field{margin:13px 0}
+#connectOverlay .field span{color:#aaa;font-size:12px;font-weight:600;margin-bottom:7px}
+#connectOverlay .field input{
+  min-height:42px;
+  padding:10px 12px;
+  border:1px solid #393939;
+  border-radius:8px;
+  background:#1f1f1f;
+  color:#f4f4f4;
+  transition:border-color .16s,box-shadow .16s;
+}
+#connectOverlay .field input::placeholder{color:#707070}
+#connectOverlay .field input:focus{border-color:#4a9eff;box-shadow:0 0 0 2px rgba(74,158,255,.13)}
+#connectOverlay .check{color:#aaa;line-height:1.45;margin:15px 0;font-size:12px}
+#connectOverlay .check input{accent-color:#4a9eff;margin-top:2px}
+#connectOverlay .dialogfoot{gap:9px;margin-top:18px}
+#connectOverlay .dialogfoot button{min-height:40px;border-radius:8px;padding:9px 15px;font-weight:600}
+#connectOverlay .dialogfoot button.primary{background:#fff;color:#111;border-color:#fff}
+#connectOverlay .dialogfoot button.primary:hover{background:#e8e8e8}
+#connectOverlay .dialogfoot button.ghost{background:#1f1f1f;border-color:#393939;color:#ddd}
+#connectOverlay .dialogfoot button.ghost:hover{background:#292929}
+#connectOverlay .notice{
+  border-top:1px solid #303030;
+  padding-top:13px;
+  margin-top:17px;
+  color:#858585;
+  font-size:11px;
+  line-height:1.55;
+}
+#connectOverlay .error{color:#ff6b65}
+@media(max-width:520px){
+  #connectOverlay{padding:10px;align-items:center}
+  #connectOverlay .dialog{padding:23px 18px 18px;border-radius:12px;max-height:calc(100dvh - 20px)}
+  #connectOverlay .dialog:before{width:34px;height:34px;margin-bottom:15px}
+  #connectOverlay .field{margin:11px 0}
+}
+
+
+/* Fixed, non-scrolling S3 login screen */
+html:has(#connectOverlay:not(.hidden)),
+body:has(#connectOverlay:not(.hidden)){
+  width:100%;height:100%;min-height:0;overflow:hidden!important;
+  overscroll-behavior:none;position:fixed;inset:0;
+}
+#connectOverlay{
+  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
+  min-height:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  overflow:hidden;overscroll-behavior:none;align-items:center;justify-content:center;
+}
+#connectOverlay .dialog{
+  width:min(520px,100%);max-height:100%;height:auto;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  column-gap:12px;row-gap:0;align-content:center;
+}
+#connectOverlay .dialog:before,
+#connectOverlay .dialog h2,
+#connectOverlay .dialog p,
+#connectOverlay .dialog .error,
+#connectOverlay .dialog .dialogfoot,
+#connectOverlay .dialog .notice{grid-column:1/-1}
+#connectOverlay .dialog:before{margin-bottom:12px}
+#connectOverlay .dialog p{margin-bottom:10px}
+#connectOverlay .dialog .formgrid{display:contents}
+#connectOverlay .dialog .field{min-width:0;margin:7px 0}
+#connectOverlay .dialog .field input{width:100%;min-width:0;min-height:40px;padding:8px 10px}
+#connectOverlay .dialog .check{grid-column:1/-1;margin:9px 0}
+#connectOverlay .dialog .dialogfoot{margin-top:10px}
+#connectOverlay .dialog .notice{margin-top:10px;padding-top:9px;font-size:10px}
+@media(max-width:520px){
+  #connectOverlay{padding:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));}
+  #connectOverlay .dialog{padding:18px 16px 15px;row-gap:0}
+  #connectOverlay .dialog:before{width:32px;height:32px;margin-bottom:9px}
+  #connectOverlay .dialog h2{font-size:18px}
+  #connectOverlay .dialog p{font-size:12px;margin-bottom:7px}
+  #connectOverlay .dialog .field{margin:5px 0}
+  #connectOverlay .dialog .field span{font-size:11px;margin-bottom:4px}
+  #connectOverlay .dialog .field input{min-height:37px;padding:7px 9px;font-size:13px}
+  #connectOverlay .dialog .check{font-size:11px;margin:7px 0}
+  #connectOverlay .dialog .notice{font-size:9px;line-height:1.35;margin-top:8px;padding-top:7px}
+}
+@media(max-height:620px){
+  #connectOverlay .dialog{padding:12px 15px;}
+  #connectOverlay .dialog:before{display:none}
+  #connectOverlay .dialog p{margin-bottom:5px}
+  #connectOverlay .dialog .field{margin:3px 0}
+  #connectOverlay .dialog .field input{min-height:34px}
+  #connectOverlay .dialog .check{margin:5px 0}
+  #connectOverlay .dialog .notice{display:none}
+  #connectOverlay .dialog .dialogfoot{margin-top:6px}
+}
+
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="brand">◈ <span>Storage</span></div>
-  <div class="search"><input id="search" type="search" placeholder="Поиск в текущем бакете…" aria-label="Поиск файлов"></div>
-  <button class="ghost" id="settingsBtn" title="Настройки подключения">⚙</button>
-</header>
-<main>
-  <aside>
-    <button class="nav active" data-view="files"><span class="ico">▦</span> Файлы</button>
-    <button class="nav" data-view="buckets"><span class="ico">▣</span> Бакеты</button>
-    <button class="nav" data-view="favorites"><span class="ico">☆</span> Избранное</button>
-  </aside>
-  <section class="content">
-    <div class="heading"><h1 id="pageTitle">Мои файлы</h1><span class="status" id="connStatus">Не подключено</span><div class="actions">
-      <button id="newFolder">＋ Папка</button><button id="uploadBtn" class="primary">↑ Загрузить</button><input id="fileInput" type="file" multiple hidden>
-    </div></div>
-    <div class="crumb" id="crumb">Подключитесь к S3, чтобы увидеть содержимое.</div>
-    <div id="listing"><div class="empty"><b>Ваше хранилище</b>Подключитесь к Timeweb S3 через настройки.</div></div>
-    <div class="notice">S3-compatible client · данные передаются напрямую между браузером и S3 endpoint.</div>
-  </section>
-</main>
-<div class="overlay" id="connectOverlay">
-  <form class="dialog" id="connectForm">
-    <h2>Подключение к S3</h2>
-    <p>Введите параметры вашего S3-хранилища Timeweb Cloud.</p>
-    <label class="field"><span>S3 Endpoint</span><input id="endpoint" placeholder="https://s3.twcstorage.ru" required></label>
-    <div class="formgrid">
-      <label class="field"><span>Region</span><input id="region" placeholder="ru-1" required></label>
-      <label class="field"><span>Bucket (необязательно)</span><input id="bucket" placeholder="Имя бакета"></label>
-    </div>
-    <label class="field"><span>Access Key ID</span><input id="access" autocomplete="username" required></label>
-    <label class="field"><span>Secret Access Key</span><input id="secret" type="password" autocomplete="current-password" required></label>
-    <label class="check"><input id="remember" type="checkbox"> Сохранить параметры в этом браузере (включая Secret Key)</label>
-    <div class="error" id="formError"></div>
-    <div class="dialogfoot"><button type="button" class="ghost" id="cancelConnect">Отмена</button><button class="primary" id="connectSubmit">Подключиться</button></div>
-    <div class="notice">Внимание: это клиент без Backend. Ключи используются в браузере. Не используйте постоянные ключи с широкими правами и не публикуйте их.</div>
-  </form>
-</div>
+<header class="top"><div class="brand">◈ <span>Cloud</span></div><div class="search"><input id="search" type="search" placeholder="Поиск файлов…" aria-label="Поиск файлов"></div><button class="iconbtn ghost" id="settingsBtn" title="Настройки подключения">⚙</button></header>
+<main><aside><button class="nav active" data-view="files"><span class="ico">▦</span> Файлы</button><button class="nav" data-view="buckets"><span class="ico">▣</span> Бакеты</button><button class="nav" data-view="favorites"><span class="ico">☆</span> Избранное</button><div class="sidebottom">S3-compatible storage manager<br>Ваши данные остаются в вашем хранилище.</div></aside>
+<section class="content"><div class="heading"><h1 id="pageTitle">Мои файлы</h1><span class="status" id="connStatus">Не подключено</span><div class="actions"><button id="newFolder">＋ Папка</button><button id="uploadBtn" class="primary">↑ Загрузить</button><input id="fileInput" type="file" multiple></div></div><div class="crumb" id="crumb">Подключитесь к S3, чтобы увидеть содержимое.</div><div class="toolbar" id="toolbar"><span class="muted" id="itemCount"></span><span class="spacer"></span><button id="viewToggle" class="ghost" title="Вид">▤ Список</button><select id="sortSelect" aria-label="Сортировка"><option value="name">По имени</option><option value="size">По размеру</option><option value="date">По дате</option></select></div><div id="bulkbar" class="toolbar hidden"><span id="selectedCount" class="muted"></span><span class="spacer"></span><button id="bulkDownload">Скачать</button><button id="bulkDelete" class="danger">Удалить</button><button id="clearSelection" class="ghost">Снять выделение</button></div><div class="dropzone" id="dropzone">Отпустите файлы, чтобы загрузить их в текущую папку</div><div id="listing"><div class="empty"><b>Ваше хранилище</b>Подключитесь к S3 через настройки.</div></div><div id="progresslist" class="progresslist"></div><div class="notice">Cloud · файлы передаются напрямую между браузером и S3 endpoint.</div></section></main>
+<div class="overlay" id="connectOverlay"><form class="dialog" id="connectForm"><h2>Подключение к S3</h2><p>Введите параметры вашего S3-хранилища.</p><label class="field"><span>S3 Endpoint</span><input id="endpoint" placeholder="https://s3.example.com" required></label><div class="formgrid"><label class="field"><span>Region</span><input id="region" placeholder="us-east-1" required></label><label class="field"><span>Bucket (необязательно)</span><input id="bucket" placeholder="Имя бакета"></label></div><label class="field"><span>Access Key ID</span><input id="access" autocomplete="username" required></label><label class="field"><span>Secret Access Key</span><input id="secret" type="password" autocomplete="current-password" required></label><label class="check"><input id="remember" type="checkbox"> Сохранить параметры в LocalStorage (включая Secret Key)</label><div class="error" id="formError"></div><div class="dialogfoot"><button type="button" class="ghost" id="cancelConnect">Отмена</button><button class="primary" id="connectSubmit">Подключиться</button></div><div class="notice">Ключи хранятся в LocalStorage этого браузера в открытом виде. Используйте отдельные S3-ключи с минимальными правами и не работайте с недоверенных устройств.</div></form></div>
+<div class="overlay hidden" id="modalOverlay"><div class="dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialoghead"><h2 id="modalTitle"></h2><button class="iconbtn ghost" id="modalX" aria-label="Закрыть">×</button></div><div id="modalBody" class="modalbody"></div><div class="dialogfoot" id="modalFoot"></div></div></div>
 <script type="module">
-import { S3Client, ListBucketsCommand, ListObjectsV2Command, PutObjectCommand, DeleteObjectCommand, CopyObjectCommand, GetObjectCommand } from "https://esm.sh/@aws-sdk/client-s3@3.750.0";
-import { getSignedUrl } from "https://esm.sh/@aws-sdk/s3-request-presigner@3.750.0";
+import {S3Client,ListBucketsCommand,ListObjectsV2Command,PutObjectCommand,DeleteObjectCommand,DeleteObjectsCommand,CopyObjectCommand,GetObjectCommand} from 'https://cdn.jsdelivr.net/npm/@aws-sdk/client-s3@3.750.0/+esm';
+import {getSignedUrl} from 'https://cdn.jsdelivr.net/npm/@aws-sdk/s3-request-presigner@3.750.0/+esm';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let client=null,cfg=null,currentBucket='',prefix='',objects=[],allBuckets=[],activeView='files',layout='list',selected=new Set(),favorites=new Set(JSON.parse(localStorage.getItem('cloud-favorites')||'[]'));
+const lock=()=>document.body.classList.add('modal-open'),unlock=()=>{if($('connectOverlay').classList.contains('hidden')&&$('modalOverlay').classList.contains('hidden'))document.body.classList.remove('modal-open')};
+function showConnect(){ $('connectOverlay').classList.remove('hidden');lock();$('cancelConnect').classList.toggle('hidden',!client); }
+function hideConnect(){ $('connectOverlay').classList.add('hidden');unlock(); }
+function loadSaved(){try{const x=JSON.parse(localStorage.getItem('tw-s3-config')||'null');if(x){$('endpoint').value=x.endpoint||'';$('region').value=x.region||'';$('bucket').value=x.bucket||'';$('access').value=x.access||'';$('secret').value=x.secret||'';$('remember').checked=true;}}catch{}}
+function makeClient(){const endpoint=$('endpoint').value.trim(),region=$('region').value.trim(),accessKeyId=$('access').value.trim(),secretAccessKey=$('secret').value,bucket=$('bucket').value.trim();if(!endpoint||!region||!accessKeyId||!secretAccessKey)throw Error('Заполните Endpoint, Region, Access Key и Secret Key.');let u;try{u=new URL(endpoint)}catch{throw Error('Укажите корректный Endpoint с https://')}if(!['https:','http:'].includes(u.protocol))throw Error('Endpoint должен начинаться с https:// или http://');cfg={endpoint:u.origin,region,accessKeyId,secretAccessKey,bucket};client=new S3Client({region,endpoint:cfg.endpoint,forcePathStyle:true,credentials:{accessKeyId,secretAccessKey}});}
+function setError(s){$('formError').textContent=s||''}
+function setStatus(s){$('connStatus').textContent=s}
+function modal({title,body='',fields=[],confirmText='Сохранить',danger=false,wide=false}){return new Promise(resolve=>{const ov=$('modalOverlay'),dlg=$('modalDialog');$('modalTitle').textContent=title;dlg.classList.toggle('wide',wide);$('modalBody').innerHTML=body;for(const f of fields){const wrap=document.createElement('label');wrap.className='field';wrap.innerHTML=`<span>${esc(f.label)}</span><input id="modalField${fields.indexOf(f)}" type="${f.type||'text'}" value="${esc(f.value||'')}" placeholder="${esc(f.placeholder||'')}" ${f.required?'required':''}>`;$('modalBody').append(wrap)}$('modalFoot').innerHTML=`<button type="button" class="ghost" data-close>Отмена</button><button type="button" class="${danger?'danger':'primary'}" id="modalConfirm">${esc(confirmText)}</button>`;ov.classList.remove('hidden');lock();const close=v=>{ov.classList.add('hidden');unlock();ov.onclick=null;$('modalX').onclick=null;$('modalFoot').innerHTML='';resolve(v)};ov.onclick=e=>{if(e.target===ov)close(null)};$('modalX').onclick=()=>close(null);$('modalFoot').querySelector('[data-close]').onclick=()=>close(null);$('modalConfirm').onclick=()=>{const vals=fields.map((f,i)=>$(`modalField${i}`).value);if(fields.some((f,i)=>f.required&&!vals[i].trim()))return;close(fields.length?vals:true)};if(fields.length)$('modalField0').focus();});}
+async function notify(title,message){await modal({title,body:`<p>${esc(message)}</p>`,confirmText:'Понятно'});}
+async function askDelete(title,message){return await modal({title,body:`<p>${esc(message)}</p>`,confirmText:'Удалить',danger:true})===true}
+async function refreshBuckets(){setStatus('Загрузка…');const r=await client.send(new ListBucketsCommand({}));allBuckets=r.Buckets||[];setStatus('Подключено');activeView='buckets';currentBucket='';prefix='';renderBuckets();setNav();}
+function setNav(){document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===activeView));}
+function renderBuckets(){ $('pageTitle').textContent='Бакеты';$('crumb').textContent='Все доступные бакеты';$('toolbar').classList.add('hidden');$('bulkbar').classList.add('hidden');$('listing').innerHTML=allBuckets.length?`<div class="gridfiles">${allBuckets.map(b=>`<div class="filecard" data-bucket="${esc(b.Name)}"><div class="bigico">▣</div><div class="fname">${esc(b.Name)}</div><div class="meta">Создан ${b.CreationDate?new Date(b.CreationDate).toLocaleDateString():'—'}</div></div>`).join('')}</div>`:'<div class="empty"><b>Бакеты не найдены</b>В аккаунте нет доступных бакетов.</div>'; $('listing').querySelectorAll('[data-bucket]').forEach(el=>el.onclick=()=>openBucket(el.dataset.bucket));}
+async function openBucket(name){currentBucket=name;prefix='';activeView='files';selected.clear();await refreshObjects();setNav();}
+async function refreshObjects(){if(!currentBucket)return;setStatus('Загрузка…');let token,rows=[];do{const r=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:prefix,Delimiter:'/',ContinuationToken:token}));rows.push(...(r.CommonPrefixes||[]).map(x=>({kind:'folder',key:x.Prefix})),...(r.Contents||[]).filter(x=>x.Key!==prefix).map(x=>({kind:'file',...x})));token=r.IsTruncated?r.NextContinuationToken:null;}while(token);objects=rows;selected.clear();setStatus('Подключено');renderObjects();}
+function fileIcon(n){const x=n.split('.').pop().toLowerCase();return ({jpg:'🖼',jpeg:'🖼',png:'🖼',gif:'🖼',webp:'🖼',svg:'🖼',pdf:'📕',zip:'🗜',rar:'🗜',mp4:'🎬',webm:'🎬',mov:'🎬',mp3:'🎵',wav:'🎵',txt:'📄',md:'📄',doc:'📄',docx:'📄',json:'{ }',js:'📜',html:'🌐',csv:'▤'})[x]||'📄'}
+function formatSize(n){if(n==null)return '—';if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB'}
+function visibleRows(){const q=$('search').value.toLowerCase(),sort=$('sortSelect').value;let a=objects.filter(o=>(o.kind==='folder'?o.key.slice(prefix.length).replace(/\/$/,''):o.key.slice(prefix.length)).toLowerCase().includes(q));if(activeView==='favorites')a=a.filter(o=>favorites.has(currentBucket+'/'+o.key));a.sort((x,y)=>{if(x.kind!==y.kind)return x.kind==='folder'?-1:1;if(sort==='size')return (y.Size||0)-(x.Size||0);if(sort==='date')return new Date(y.LastModified||0)-new Date(x.LastModified||0);return x.key.localeCompare(y.key,undefined,{numeric:true,sensitivity:'base'});});return a;}
+function renderObjects(){ $('pageTitle').textContent=currentBucket||'Мои файлы';$('crumb').innerHTML=`<button id="toBuckets">Бакеты</button> / ${esc(currentBucket)}${prefix?` / ${prefix.split('/').filter(Boolean).map((p,i)=>`<button data-crumb="${esc(prefix.split('/').slice(0,i+1).join('/')+'/')}">${esc(p)}</button>`).join(' / ')}`:''}`;$('toBuckets').onclick=refreshBuckets;$('crumb').querySelectorAll('[data-crumb]').forEach(b=>b.onclick=()=>{prefix=b.dataset.crumb;refreshObjects()});$('toolbar').classList.remove('hidden');const rows=visibleRows();$('itemCount').textContent=`${rows.length} объектов`;$('bulkbar').classList.toggle('hidden',selected.size===0);$('selectedCount').textContent=`Выбрано: ${selected.size}`;if(!rows.length){$('listing').innerHTML=`<div class="empty"><b>${activeView==='favorites'?'Избранное пока пусто':'Здесь пока пусто'}</b>${activeView==='favorites'?'Добавляйте файлы в избранное через меню действий.':'Загрузите файл или создайте папку.'}</div>`;return;}if(layout==='grid'){$('listing').innerHTML=`<div class="gridfiles">${rows.map((o,i)=>{const key=o.key,name=o.kind==='folder'?key.slice(prefix.length).replace(/\/$/,''):key.slice(prefix.length),id=esc(key),fav=favorites.has(currentBucket+'/'+key);return `<div class="filecard ${selected.has(key)?'selected':''}" data-card="${i}" data-key="${id}"><input class="pick" type="checkbox" data-select="${id}" ${selected.has(key)?'checked':''} aria-label="Выбрать"><div class="bigico">${o.kind==='folder'?'📁':fileIcon(name)}</div><div class="fname">${esc(name)}</div><div class="meta">${o.kind==='folder'?'Папка':formatSize(o.Size)}</div><div class="meta">${fav?'★ В избранном':' '}</div><button class="iconbtn ghost" data-menu="${id}" title="Действия">⋯</button></div>`}).join('')}</div>`;}else{$('listing').innerHTML=`<table class="table"><thead><tr><th><input type="checkbox" id="selectAll" aria-label="Выбрать всё"></th><th>Имя</th><th>Размер</th><th>Изменён</th><th></th></tr></thead><tbody>${rows.map((o,i)=>{const name=o.kind==='folder'?o.key.slice(prefix.length).replace(/\/$/,''):o.key.slice(prefix.length),key=esc(o.key);return `<tr><td><input type="checkbox" data-select="${key}" ${selected.has(o.key)?'checked':''}></td><td><div class="name"><span class="fileico">${o.kind==='folder'?'📁':fileIcon(name)}</span>${o.kind==='folder'?`<button class="ghost filename" data-open="${i}">${esc(name)}</button>`:`<button class="ghost filename" data-preview="${i}">${esc(name)}</button>`}${favorites.has(currentBucket+'/'+o.key)?'<span class="muted">★</span>':''}</div></td><td class="muted">${o.kind==='folder'?'—':formatSize(o.Size)}</td><td class="muted">${o.LastModified?new Date(o.LastModified).toLocaleString():'—'}</td><td class="right"><button class="iconbtn ghost" data-menu="${key}" aria-label="Действия">⋯</button></td></tr>`}).join('')}</tbody></table>`;const all=$('selectAll');if(all)all.onchange=()=>{selected=all.checked?new Set(rows.map(o=>o.key)):new Set();renderObjects();};$('listing').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{prefix=rows[+b.dataset.open].key;activeView='files';refreshObjects()});$('listing').querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>preview(rows[+b.dataset.preview]));}
+$('listing').querySelectorAll('[data-select]').forEach(c=>c.onchange=()=>{const k=c.dataset.select;c.checked?selected.add(k):selected.delete(k);renderObjects()});$('listing').querySelectorAll('[data-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();itemMenu(rows.find(o=>o.key===b.dataset.menu))});$('listing').querySelectorAll('[data-card]').forEach(c=>c.ondblclick=()=>{const o=rows[+c.dataset.card];if(o.kind==='folder'){prefix=o.key;activeView='files';refreshObjects()}else preview(o)});$('listing').querySelectorAll('[data-card]').forEach(c=>c.onclick=e=>{if(e.target.closest('button,input'))return;const o=rows[+c.dataset.card];if(selected.has(o.key))selected.delete(o.key);else selected.add(o.key);renderObjects()});}
+async function signed(o,expires=3600){return getSignedUrl(client,new GetObjectCommand({Bucket:currentBucket,Key:o.key}),{expiresIn:expires});}
+async function preview(o){const url=await signed(o),name=o.key.split('/').pop(),ext=name.split('.').pop().toLowerCase();let body='';if(['png','jpg','jpeg','gif','webp','svg','avif'].includes(ext))body=`<div class="previewbox"><img src="${url}" alt="${esc(name)}"></div>`;else if(['mp4','webm','mov'].includes(ext))body=`<div class="previewbox"><video src="${url}" controls autoplay></video></div>`;else if(['mp3','wav','ogg','m4a'].includes(ext))body=`<div class="previewbox"><audio src="${url}" controls></audio></div>`;else if(ext==='pdf')body=`<div class="previewbox"><iframe src="${url}" title="${esc(name)}" style="width:100%;height:62vh"></iframe></div>`;else if(['txt','md','json','csv','xml','html','css','js','log'].includes(ext)){body='<div class="previewbox">Загрузка текста…</div>';const res=await fetch(url);const txt=await res.text();body=`<div class="previewbox"><pre>${esc(txt.slice(0,500000))}${txt.length>500000?'\n… Файл обрезан для предпросмотра':''}</pre></div>`;}else body='<p>Предпросмотр для этого формата недоступен. Можно скачать файл.</p>';const action=await modal({title:name,body,wide:true,confirmText:'Скачать'});if(action){const a=document.createElement('a');a.href=url;a.download=name;a.target='_blank';a.click();}}
 
-const $ = id => document.getElementById(id);
-let client = null, cfg = null, currentBucket = "", prefix = "", objects = [], view = "files";
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function setError(s){$("formError").textContent=s||""}
-function loadSaved(){
- try{const x=JSON.parse(localStorage.getItem("tw-s3-config")||"null");if(x){$("endpoint").value=x.endpoint||"";$("region").value=x.region||"";$("bucket").value=x.bucket||"";$("access").value=x.access||"";$("secret").value=x.secret||"";$("remember").checked=true;}}catch{}
+// Action sheet with custom modal buttons (no browser-native prompt/alert/confirm).
+async function showActions(o){
+ const key=o.key,name=key.split('/').filter(Boolean).pop(),folder=o.kind==='folder',favKey=currentBucket+'/'+key;
+ const ov=$('modalOverlay');$('modalTitle').textContent=name;$('modalDialog').classList.remove('wide');
+ $('modalBody').innerHTML=`<p>${folder?'Папка':'Файл'} · ${folder?'':formatSize(o.Size)}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button data-action="${folder?'open':'preview'}">${folder?'Открыть':'Предпросмотр'}</button><button data-action="download">Скачать</button><button data-action="rename">Переименовать</button><button data-action="favorite">${favorites.has(favKey)?'Убрать из избранного':'В избранное'}</button><button data-action="link">Копировать ссылку</button><button class="danger" data-action="delete">Удалить</button></div>`;
+ $('modalFoot').innerHTML='<button type="button" class="ghost" id="actionDone">Закрыть</button>';ov.classList.remove('hidden');lock();
+ const close=()=>{ov.classList.add('hidden');unlock();};$('modalX').onclick=close;$('actionDone').onclick=close;ov.onclick=e=>{if(e.target===ov)close();};
+ $('modalBody').querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{const act=b.dataset.action;close();if(act==='open'&&folder){prefix=key;activeView='files';await refreshObjects();}if(act==='preview'&&!folder)await preview(o);if(act==='download')await downloadObject(o);if(act==='rename')await renameObject(o);if(act==='favorite'){favorites.has(favKey)?favorites.delete(favKey):favorites.add(favKey);localStorage.setItem('cloud-favorites',JSON.stringify([...favorites]));renderObjects();}if(act==='link')await createLink(o);if(act==='delete')await deleteObject(o);});
 }
-function connect(){
- const endpoint=$("endpoint").value.trim(),region=$("region").value.trim(),accessKeyId=$("access").value.trim(),secretAccessKey=$("secret").value,bucket=$("bucket").value.trim();
- if(!endpoint||!region||!accessKeyId||!secretAccessKey)throw Error("Заполните Endpoint, Region, Access Key и Secret Key.");
- let url;try{url=new URL(endpoint)}catch{throw Error("Проверьте формат Endpoint. Нужен полный URL с https://")}
- if(!["https:","http:"].includes(url.protocol))throw Error("Endpoint должен начинаться с https:// или http://");
- cfg={endpoint:url.origin,region,accessKeyId,secretAccessKey,bucket};client=new S3Client({region,endpoint:cfg.endpoint,forcePathStyle:true,credentials:{accessKeyId,secretAccessKey}});
-}
-async function refreshBuckets(){
- $("connStatus").textContent="Проверка…";
- const result=await client.send(new ListBucketsCommand({}));
- $("connStatus").textContent="Подключено";view="buckets";currentBucket="";prefix="";renderBuckets(result.Buckets||[]);
-}
-function renderBuckets(buckets){
- $("pageTitle").textContent="Бакеты";$("crumb").textContent="Все доступные бакеты";
- $("listing").innerHTML=buckets.length?`<table class="table"><thead><tr><th>Название</th><th>Дата создания</th><th></th></tr></thead><tbody>${buckets.map(b=>`<tr><td><button class="ghost" data-bucket="${esc(b.Name)}">▣ ${esc(b.Name)}</button></td><td class="muted">${b.CreationDate?new Date(b.CreationDate).toLocaleString():"—"}</td><td class="right"><span class="pill">BUCKET</span></td></tr>`).join("")}</tbody></table>`:`<div class="empty"><b>Бакеты не найдены</b>В этом аккаунте пока нет доступных бакетов.</div>`;
- $("listing").querySelectorAll("[data-bucket]").forEach(b=>b.onclick=()=>openBucket(b.dataset.bucket));
-}
-async function openBucket(name){currentBucket=name;prefix="";view="files";await refreshObjects()}
-async function refreshObjects(){
- if(!currentBucket)return;
- $("connStatus").textContent="Загрузка…";
- const res=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:prefix,Delimiter:"/"}));
- objects=[...(res.CommonPrefixes||[]).map(x=>({kind:"folder",key:x.Prefix})),...(res.Contents||[]).filter(x=>x.Key!==prefix).map(x=>({kind:"file",...x}))];
- $("connStatus").textContent="Подключено";renderObjects();
-}
-function renderObjects(){
- $("pageTitle").textContent=currentBucket;
- $("crumb").innerHTML=`<button id="toBuckets">Бакеты</button> / ${esc(currentBucket)}${prefix? " / "+esc(prefix):""}`;
- $("toBuckets").onclick=()=>refreshBuckets();
- const q=$("search").value.toLowerCase(), filtered=objects.filter(o=>(o.kind==="folder"?o.key.slice(prefix.length).replace(/\/$/,""):o.key.slice(prefix.length)).toLowerCase().includes(q));
- if(!filtered.length){$("listing").innerHTML='<div class="empty"><b>Здесь пока пусто</b>Загрузите файл или создайте папку.</div>';return}
- $("listing").innerHTML=`<table class="table"><thead><tr><th>Имя</th><th>Размер</th><th>Изменён</th><th></th></tr></thead><tbody>${filtered.map((o,i)=>{const name=o.kind==="folder"?o.key.slice(prefix.length).replace(/\/$/,""):o.key.slice(prefix.length);return `<tr><td><div class="name"><span class="fileico">${o.kind==="folder"?"📁":fileIcon(name)}</span>${o.kind==="folder"?`<button class="ghost filename" data-open="${i}">${esc(name)}</button>`:`<span class="filename">${esc(name)}</span>`}</div></td><td class="muted">${o.kind==="folder"?"—":formatSize(o.Size)}</td><td class="muted">${o.LastModified?new Date(o.LastModified).toLocaleString():"—"}</td><td class="right"><button class="ghost" data-action="${i}" aria-label="Действия">⋮</button></td></tr>`}).join("")}</tbody></table>`;
- $("listing").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const o=filtered[+b.dataset.open];prefix=o.key;refreshObjects()});
- $("listing").querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>itemMenu(filtered[+b.dataset.action]));
-}
-function fileIcon(n){const x=n.split(".").pop().toLowerCase();return ({jpg:"🖼",jpeg:"🖼",png:"🖼",gif:"🖼",webp:"🖼",pdf:"📕",zip:"🗜",rar:"🗜",mp4:"🎬",mp3:"🎵",txt:"📄",doc:"📄",docx:"📄",json:"{ }"})[x]||"📄"}
-function formatSize(n){if(n==null)return "—";if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";if(n<1073741824)return (n/1048576).toFixed(1)+" MB";return (n/1073741824).toFixed(2)+" GB"}
-async function itemMenu(o){
- if(o.kind==="folder"){const name=o.key.slice(prefix.length).replace(/\/$/,"");const act=prompt(`Папка: ${name}\nВведите действие: open / delete`,"open");if(act==="delete"){if(confirm("Удалить все объекты внутри папки?")){await deletePrefix(o.key);await refreshObjects()}}else if(act==="open"){prefix=o.key;await refreshObjects()}return}
- const name=o.key.split("/").pop(),act=prompt(`Файл: ${name}\nДействие: download / link / rename / delete`,"download");
- if(act==="download"){const url=await getSignedUrl(client,new GetObjectCommand({Bucket:currentBucket,Key:o.key}),{expiresIn:3600});window.open(url,"_blank","noopener")}
- if(act==="link"){const url=await getSignedUrl(client,new GetObjectCommand({Bucket:currentBucket,Key:o.key}),{expiresIn:3600});await navigator.clipboard.writeText(url);alert("Временная ссылка скопирована (действует 1 час).")}
- if(act==="delete"&&confirm("Удалить файл?")){await client.send(new DeleteObjectCommand({Bucket:currentBucket,Key:o.key}));await refreshObjects()}
- if(act==="rename"){const next=prompt("Новое имя файла:",name);if(next&&next!==name){const key=prefix+next;await client.send(new CopyObjectCommand({Bucket:currentBucket,Key:key,CopySource:encodeURIComponent(currentBucket+"/"+o.key).replace(/%2F/g,"/")}));await client.send(new DeleteObjectCommand({Bucket:currentBucket,Key:o.key}));await refreshObjects()}}
-}
-async function deletePrefix(p){const res=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:p}));for(const x of res.Contents||[])await client.send(new DeleteObjectCommand({Bucket:currentBucket,Key:x.Key}))}
-$("connectForm").addEventListener("submit",async e=>{e.preventDefault();setError("");$("connectSubmit").disabled=true;$("connectSubmit").textContent="Подключение…";try{connect();if($("remember").checked)localStorage.setItem("tw-s3-config",JSON.stringify({endpoint:cfg.endpoint,region:cfg.region,bucket:cfg.bucket,access:cfg.accessKeyId,secret:cfg.secretAccessKey}));else localStorage.removeItem("tw-s3-config");await refreshBuckets();$("connectOverlay").classList.add("hidden");if(cfg.bucket)await openBucket(cfg.bucket)}catch(err){client=null;$("connStatus").textContent="Ошибка";setError(err.message||String(err))}finally{$("connectSubmit").disabled=false;$("connectSubmit").textContent="Подключиться"}});
-$("settingsBtn").onclick=()=>$("connectOverlay").classList.remove("hidden");
-$("cancelConnect").onclick=()=>$("connectOverlay").classList.add("hidden");
-$("uploadBtn").onclick=()=>{if(!currentBucket){alert("Сначала откройте бакет.");return}$("fileInput").click()};
-$("fileInput").onchange=async e=>{const files=[...e.target.files];for(const f of files){try{await client.send(new PutObjectCommand({Bucket:currentBucket,Key:prefix+f.name,Body:f,ContentType:f.type||"application/octet-stream"}))}catch(err){alert("Ошибка загрузки "+f.name+": "+err.message)}}e.target.value="";await refreshObjects()};
-$("newFolder").onclick=async()=>{if(!currentBucket){alert("Сначала откройте бакет.");return}const name=prompt("Название папки:");if(name){await client.send(new PutObjectCommand({Bucket:currentBucket,Key:prefix+name.replace(/^\/+|\/+$/g,"")+"/",Body:""}));await refreshObjects()}};
-$("search").oninput=()=>{if(currentBucket)renderObjects()};
-document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x===b));if(b.dataset.view==="buckets"){if(client)refreshBuckets()}else if(b.dataset.view==="files"){if(currentBucket)refreshObjects()}else alert("Избранное пока не реализовано.")});
-loadSaved();
-</script>
-</body>
-</html>
+async function downloadObject(o){const url=await signed(o),a=document.createElement('a');a.href=url;a.download=o.key.split('/').pop();a.target='_blank';a.click();}
+async function createLink(o){const v=await modal({title:'Временная ссылка',body:'<p>Ссылка будет действовать выбранное количество времени.</p>',fields:[{label:'Срок действия (секунд)',value:'3600',type:'number',required:true}],confirmText:'Создать'});if(!v)return;const sec=Math.max(60,Math.min(604800,Number(v[0])||3600));const url=await signed(o,sec);try{await navigator.clipboard.writeText(url);await notify('Ссылка скопирована',`Ссылка действует ${sec} секунд.`)}catch{await modal({title:'Временная ссылка',body:`<label class="field"><span>Скопируйте ссылку</span><input id="copyUrl" value="${esc(url)}"></label>`,confirmText:'Закрыть'});}}
+async function renameObject(o){const old=o.key.split('/').filter(Boolean).pop(),v=await modal({title:'Переименовать',fields:[{label:'Новое имя',value:old,required:true}],confirmText:'Переименовать'});if(!v||!v[0].trim()||v[0].trim()===old)return;const next=v[0].trim().replace(/[\\/]/g,'');const dest=prefix+next+(o.kind==='folder'?'/':'');if(o.kind==='folder'){let token,items=[];do{const res=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:o.key,ContinuationToken:token}));items.push(...(res.Contents||[]));token=res.IsTruncated?res.NextContinuationToken:null;}while(token);for(const x of items){const newKey=dest+x.Key.slice(o.key.length);await client.send(new CopyObjectCommand({Bucket:currentBucket,Key:newKey,CopySource:encodeURIComponent(currentBucket+'/'+x.Key).replace(/%2F/g,'/')}));}await deleteKeys(items.map(x=>x.Key));}else{await client.send(new CopyObjectCommand({Bucket:currentBucket,Key:dest,CopySource:encodeURIComponent(currentBucket+'/'+o.key).replace(/%2F/g,'/')}));await client.send(new DeleteObjectCommand({Bucket:currentBucket,Key:o.key}));}await refreshObjects();}
+async function deleteKeys(keys){for(let i=0;i<keys.length;i+=1000){await client.send(new DeleteObjectsCommand({Bucket:currentBucket,Delete:{Objects:keys.slice(i,i+1000).map(Key=>({Key})),Quiet:true}}));}}
+async function deleteObject(o){if(!await askDelete('Удалить объект?',o.kind==='folder'?'Будут удалены все объекты внутри папки. Это действие необратимо.':'Файл будет безвозвратно удалён.'))return;if(o.kind==='folder'){let token,keys=[];do{const r=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:o.key,ContinuationToken:token}));keys.push(...(r.Contents||[]).map(x=>x.Key));token=r.IsTruncated?r.NextContinuationToken:null;}while(token);await deleteKeys(keys);}else await deleteKeys([o.key]);await refreshObjects();}
+async function createFolder(){if(!currentBucket)return notify('Нет бакета','Сначала откройте бакет.');const v=await modal({title:'Новая папка',fields:[{label:'Название папки',placeholder:'Новая папка',required:true}],confirmText:'Создать'});if(v&&v[0].trim()){const n=v[0].trim().replace(/^\/+|\/+$/g,'');await client.send(new PutObjectCommand({Bucket:currentBucket,Key:prefix+n+'/',Body:''}));await refreshObjects();}}
+function progressItem(name){const el=document.createElement('div');el.className='progressitem';el.innerHTML=`<div class="progresshead"><span>${esc(name)}</span><span class="pct">Подготовка…</span></div><div class="progressbar"><i></i></div>`;$('progresslist').prepend(el);return(p,t)=>{el.querySelector('i').style.width=p+'%';el.querySelector('.pct').textContent=t||p+'%';};}
+async function uploadFiles(files){if(!currentBucket)return notify('Нет бакета','Сначала откройте бакет.');for(const f of files){const update=progressItem(f.name);try{const cmd=new PutObjectCommand({Bucket:currentBucket,Key:prefix+f.name,ContentType:f.type||'application/octet-stream',Body:f});const url=await getSignedUrl(client,cmd,{expiresIn:900});await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open('PUT',url);if(f.type)xhr.setRequestHeader('Content-Type',f.type);xhr.upload.onprogress=e=>{if(e.lengthComputable)update(Math.round(e.loaded/e.total*100));};xhr.onload=()=>xhr.status>=200&&xhr.status<300?resolve():reject(new Error(`HTTP ${xhr.status}: ${xhr.responseText.slice(0,160)}`));xhr.onerror=()=>reject(new Error('Ошибка сети или CORS'));xhr.onabort=()=>reject(new Error('Загрузка отменена'));xhr.send(f);});update(100,'Готово');}catch(e){update(0,'Ошибка: '+(e.message||e));}}await refreshObjects();}
+$('connectForm').addEventListener('submit',async e=>{e.preventDefault();setError('');$('connectSubmit').disabled=true;$('connectSubmit').textContent='Подключение…';try{makeClient();if($('remember').checked)localStorage.setItem('tw-s3-config',JSON.stringify({endpoint:cfg.endpoint,region:cfg.region,bucket:cfg.bucket,access:cfg.accessKeyId,secret:cfg.secretAccessKey}));else localStorage.removeItem('tw-s3-config');await refreshBuckets();hideConnect();if(cfg.bucket)await openBucket(cfg.bucket);}catch(err){client=null;setStatus('Ошибка');setError(err?.message||err?.name||String(err));}finally{$('connectSubmit').disabled=false;$('connectSubmit').textContent='Подключиться';}});
+$('settingsBtn').onclick=showConnect;$('cancelConnect').onclick=hideConnect;$('uploadBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{await uploadFiles([...e.target.files]);e.target.value='';};$('newFolder').onclick=createFolder;$('search').oninput=()=>{if(currentBucket)renderObjects()};$('sortSelect').onchange=()=>{if(currentBucket)renderObjects()};$('viewToggle').onclick=()=>{layout=layout==='list'?'grid':'list';$('viewToggle').textContent=layout==='list'?'▦ Сетка':'▤ Список';if(currentBucket)renderObjects()};$('bulkDownload').onclick=async()=>{for(const key of selected){const o=objects.find(x=>x.key===key);if(o&&o.kind==='file')await downloadObject(o);}};$('bulkDelete').onclick=async()=>{if(!selected.size)return;if(!await askDelete('Удалить выбранное?',`Будет удалено объектов: ${selected.size}. Папки удаляются вместе с содержимым.`))return;let keys=[];for(const k of selected){const o=objects.find(x=>x.key===k);if(o?.kind==='folder'){let token;do{const r=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:k,ContinuationToken:token}));keys.push(...(r.Contents||[]).map(x=>x.Key));token=r.IsTruncated?r.NextContinuationToken:null;}while(token);}else keys.push(k);}await deleteKeys([...new Set(keys)]);await refreshObjects();};$('clearSelection').onclick=()=>{selected.clear();renderObjects()};
+document.querySelectorAll('.nav').forEach(b=>b.onclick=async()=>{if(!client)return showConnect();activeView=b.dataset.view;setNav();if(activeView==='buckets')await refreshBuckets();else if(activeView==='files'){if(currentBucket)await refreshObjects();else await refreshBuckets();}else{if(!currentBucket){await refreshBuckets();return;}renderObjects();}});
+const dz=$('dropzone');document.addEventListener('dragover',e=>{e.preventDefault();if(currentBucket)dz.classList.add('show')});document.addEventListener('dragleave',e=>{if(e.relatedTarget===null)dz.classList.remove('show')});document.addEventListener('drop',async e=>{e.preventDefault();dz.classList.remove('show');if(e.dataTransfer?.files?.length)await uploadFiles([...e.dataTransfer.files]);});
+$('modalOverlay').addEventListener('keydown',e=>{if(e.key==='Escape')$('modalX').click()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modalOverlay').classList.contains('hidden'))$('modalX').click()});
+loadSaved();if($('remember').checked&&$('endpoint').value&&$('region').value&&$('access').value&&$('secret').value){showConnect();$('connectForm').requestSubmit();}else showConnect();
+</script></body></html>
