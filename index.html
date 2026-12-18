@@ -106,29 +106,35 @@ aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12
 .table tr:last-child td{border-bottom:0}
 .table tr:hover td{background:#1b1b1b}
 .name{display:flex;align-items:center;gap:11px;min-width:0}
-.name-wrap{display:flex;flex-direction:column;min-width:0;gap:2px}
+.name-wrap{display:flex;flex-direction:column;min-width:0;gap:2px;max-width:100%}
 .fileico{font-size:20px;width:26px;flex:none;display:inline-flex;color:var(--muted)}
 .filename{overflow-wrap:anywhere;background:transparent;border:0;color:var(--text);padding:0;text-align:left;font-weight:600;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .filename:hover{color:var(--blue)}
+.filename:focus,.filename:active{background:transparent;outline:none}
 .right{text-align:right}
 
 .ext-badge{display:inline-block;padding:1px 5px;border:1px solid var(--line);border-radius:5px;font-size:9px;font-weight:700;letter-spacing:.3px;color:var(--muted);background:var(--panel2);line-height:1.5;vertical-align:middle;flex:none}
-.tag-line{font-size:10px;color:var(--blue);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tag-line{font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-width:0;background:transparent}
 .tag-line.table-tag{color:var(--muted)}
 
 .empty{text-align:center;padding:72px 20px;color:var(--muted);border:1px dashed #444;border-radius:10px;margin-top:12px;background:var(--panel)}
 .empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}
 .pill{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11px;color:var(--muted)}
 
-.gridfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
-.filecard{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px;min-width:0;position:relative;cursor:pointer;touch-action:manipulation}
+.gridfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px;align-items:stretch}
+.filecard{
+  border:1px solid var(--line);border-radius:10px;background:var(--panel);
+  padding:14px 14px 54px;min-width:0;position:relative;cursor:pointer;
+  touch-action:manipulation;display:flex;flex-direction:column;gap:4px;min-height:170px;
+}
 .filecard:hover{background:#191919;border-color:var(--blue)}
-.filecard .bigico{font-size:34px;margin:10px 0 12px;display:inline-flex;color:var(--blue)}
-.filecard .fname{overflow-wrap:anywhere;font-weight:550}
-.filecard .meta{font-size:11px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.filecard .bigico{font-size:34px;margin:10px 0 8px;display:inline-flex;color:var(--blue)}
+.filecard .fname{overflow-wrap:anywhere;font-weight:550;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.filecard .meta{font-size:11px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.filecard .tag-line{font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .filecard .pick{position:absolute;top:10px;right:10px}
 .filecard.selected{background:rgba(74,158,255,.10);border-color:var(--blue)}
-.filecard .card-actions{position:absolute;bottom:10px;right:10px;display:flex;gap:6px;align-items:center}
+.filecard .card-actions{position:absolute;bottom:10px;right:10px;display:flex;gap:6px;align-items:center;z-index:2}
 .filecard .menu-btn,.filecard .play-btn{position:static;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;padding:0;flex:none}
 .filecard .play-btn{background:var(--blue);border:1px solid var(--blue);color:#fff}
 .filecard .play-btn:hover{background:#3b8edb}
@@ -136,6 +142,8 @@ aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12
 .filecard .menu-btn:hover{background:#2a2a2a;border-color:var(--blue)}
 .filecard .play-btn .ui-icon,.filecard .menu-btn .ui-icon{width:18px;height:18px;margin:0}
 .filecard .play-btn .ui-icon path{fill:currentColor;stroke:none}
+.filecard .fav-mark{position:absolute;top:42px;right:12px;color:#f5c542;display:inline-flex}
+.filecard .fav-mark .ui-icon{width:16px;height:16px;fill:currentColor;stroke:none}
 .table td.right{white-space:nowrap}
 .table td.right .iconbtn{width:34px;height:34px;vertical-align:middle}
 .table td.right .iconbtn + .iconbtn{margin-left:6px}
@@ -170,7 +178,7 @@ aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12
 .dialogfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;flex-wrap:wrap}
 .dialogfoot button{border-radius:8px;font-weight:600}
 .dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}
+.error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px;white-space:pre-wrap}
 .modalbody{color:var(--text)}
 .previewbox{background:#070709;border:1px solid var(--line);border-radius:12px;min-height:180px;max-height:65vh;display:grid;place-items:center;overflow:auto;padding:8px}
 .previewbox img,.previewbox video,.previewbox iframe{max-width:100%;max-height:62vh;border:0}
@@ -255,8 +263,7 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
 
 /* ===== Custom Audio Player — Yandex-style ===== */
 #playerOverlay{
-  position:fixed;inset:0;z-index:30;
-  background:#070707;
+  position:fixed;inset:0;z-index:30;background:#070707;
   display:flex;align-items:center;justify-content:center;
   padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right))
           max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
@@ -265,16 +272,11 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
 html[data-theme="light"] #playerOverlay{background:#ffffff}
 
 .player-card{
-  position:relative;width:min(420px,100%);
-  max-height:calc(100dvh - 28px);overflow:auto;
-  background:transparent;border:0;border-radius:0;
-  padding:4px 6px 10px;
-  display:flex;flex-direction:column;gap:14px;
-  color:#fff;
+  position:relative;width:min(420px,100%);max-height:calc(100dvh - 28px);overflow:auto;
+  background:transparent;border:0;border-radius:0;padding:4px 6px 10px;
+  display:flex;flex-direction:column;gap:14px;color:#fff;
   animation:playerIn .2s ease-out;
-  transform:translateY(0);
-  transition:transform .18s ease-out,opacity .18s ease-out;
-  opacity:1;
+  transform:translateY(0);transition:transform .18s ease-out,opacity .18s ease-out;opacity:1;
 }
 html[data-theme="light"] .player-card{color:#111}
 @keyframes playerIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
@@ -287,9 +289,8 @@ html[data-theme="light"] .player-head h3{color:rgba(0,0,0,.55)}
 .player-head-actions{display:flex;align-items:center;gap:2px}
 
 .player-mode{
-  width:36px;height:36px;border-radius:50%;
-  background:transparent;border:0;color:rgba(255,255,255,.55);
-  display:grid;place-items:center;padding:0;
+  width:36px;height:36px;border-radius:50%;background:transparent;border:0;
+  color:rgba(255,255,255,.55);display:grid;place-items:center;padding:0;
   transition:color .16s,background .16s,transform .1s;
 }
 html[data-theme="light"] .player-mode{color:rgba(0,0,0,.55)}
@@ -299,11 +300,7 @@ html[data-theme="light"] .player-mode:hover{background:rgba(0,0,0,.06);color:#11
 .player-mode.on{color:#ff3b30}
 .player-mode svg{width:19px;height:19px;margin:0}
 
-.player-close{
-  width:36px;height:36px;border-radius:50%;background:transparent;border:0;
-  color:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;
-  transition:background .16s,transform .1s;
-}
+.player-close{width:36px;height:36px;border-radius:50%;background:transparent;border:0;color:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;transition:background .16s,transform .1s}
 html[data-theme="light"] .player-close{color:#333}
 .player-close:hover{background:rgba(255,255,255,.08)}
 html[data-theme="light"] .player-close:hover{background:rgba(0,0,0,.06)}
@@ -314,35 +311,18 @@ html[data-theme="light"] .player-close:hover{background:rgba(0,0,0,.06)}
 html[data-theme="light"] .player-cover-wrap{background:#eef0f3}
 .player-cover{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .25s}
 .player-cover.loaded{opacity:1}
-.player-cover.placeholder{
-  display:grid;place-items:center;opacity:1;
-  background:linear-gradient(135deg,#2a2a2a 0%,#1a1a1a 100%);
-  color:#7a7a7a;
-}
-html[data-theme="light"] .player-cover.placeholder{
-  background:linear-gradient(135deg,#e5e7eb 0%,#d1d5db 100%);
-  color:#8a8f98;
-}
+.player-cover.placeholder{display:grid;place-items:center;opacity:1;background:linear-gradient(135deg,#2a2a2a 0%,#1a1a1a 100%);color:#7a7a7a}
+html[data-theme="light"] .player-cover.placeholder{background:linear-gradient(135deg,#e5e7eb 0%,#d1d5db 100%);color:#8a8f98}
 .player-cover.placeholder svg{width:38%;height:38%;opacity:.65}
 .player-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 
 .player-info{display:flex;align-items:flex-start;gap:12px;min-width:0}
 .player-text{min-width:0;flex:1}
-.player-title{
-  font-size:21px;font-weight:800;color:inherit;
-  margin:0 0 4px;line-height:1.2;overflow-wrap:anywhere;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-}
+.player-title{font-size:21px;font-weight:800;color:inherit;margin:0 0 4px;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .player-artist{font-size:14px;color:rgba(255,255,255,.62);margin:0;overflow-wrap:anywhere;font-weight:500}
 html[data-theme="light"] .player-artist{color:rgba(0,0,0,.55)}
 
-/* Сердечко */
-.player-heart{
-  flex:none;width:44px;height:44px;border-radius:50%;
-  background:transparent;color:#fff;border:0;padding:0;
-  display:grid;place-items:center;
-  transition:transform .1s,color .16s;
-}
+.player-heart{flex:none;width:44px;height:44px;border-radius:50%;background:transparent;color:#fff;border:0;padding:0;display:grid;place-items:center;transition:transform .1s,color .16s}
 html[data-theme="light"] .player-heart{color:#111}
 .player-heart:hover{transform:scale(1.08)}
 .player-heart:active{transform:scale(.94)}
@@ -353,20 +333,11 @@ html[data-theme="light"] .player-heart{color:#111}
 
 .player-chips{display:flex;flex-wrap:wrap;gap:6px}
 .player-chips:empty{display:none}
-.player-chips span{
-  font-size:11px;color:rgba(255,255,255,.6);
-  padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.08);
-}
+.player-chips span{font-size:11px;color:rgba(255,255,255,.6);padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
 html[data-theme="light"] .player-chips span{color:#555;background:#eef0f3;border-color:#d6d9de}
 
 .player-actions{display:flex;gap:8px;flex-wrap:wrap}
-.chip-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  background:#1c1c1e;color:#fff;border:0;
-  border-radius:14px;padding:11px 16px;font-size:13px;font-weight:600;
-  transition:background .16s,transform .1s;
-}
+.chip-btn{display:inline-flex;align-items:center;gap:8px;background:#1c1c1e;color:#fff;border:0;border-radius:14px;padding:11px 16px;font-size:13px;font-weight:600;transition:background .16s,transform .1s}
 html[data-theme="light"] .chip-btn{background:#eef0f3;color:#111}
 .chip-btn:hover{background:#26262a}
 html[data-theme="light"] .chip-btn:hover{background:#e2e6ec}
@@ -374,54 +345,26 @@ html[data-theme="light"] .chip-btn:hover{background:#e2e6ec}
 .chip-btn svg{width:18px;height:18px;margin:0}
 
 .player-progress{padding-top:4px}
-.player-bar{
-  position:relative;height:4px;border-radius:4px;
-  background:rgba(255,255,255,.18);cursor:pointer;touch-action:none;
-  overflow:visible;
-}
+.player-bar{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.18);cursor:pointer;touch-action:none;overflow:visible}
 html[data-theme="light"] .player-bar{background:rgba(0,0,0,.12)}
-.player-buffer{
-  position:absolute;left:0;top:0;height:100%;width:0;border-radius:4px;
-  background:rgba(255,255,255,.22);pointer-events:none;transition:width .15s linear;
-}
+.player-buffer{position:absolute;left:0;top:0;height:100%;width:0;border-radius:4px;background:rgba(255,255,255,.22);pointer-events:none;transition:width .15s linear}
 html[data-theme="light"] .player-buffer{background:rgba(0,0,0,.15)}
-.player-bar i{
-  position:absolute;left:0;top:0;height:100%;width:0;
-  border-radius:4px;background:#fff;
-  transition:width .08s linear;
-}
+.player-bar i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:4px;background:#fff;transition:width .08s linear}
 html[data-theme="light"] .player-bar i{background:#111}
-.player-bar i::after{
-  content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);
-  width:14px;height:14px;border-radius:50%;background:#fff;
-  box-shadow:0 1px 4px rgba(0,0,0,.5);
-  pointer-events:none;transition:transform .12s;
-}
+.player-bar i::after{content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none;transition:transform .12s}
 html[data-theme="light"] .player-bar i::after{background:#111}
 .player-bar:hover i::after{transform:translateY(-50%) scale(1.15)}
-.player-times{
-  display:flex;justify-content:space-between;font-size:12px;
-  color:rgba(255,255,255,.7);margin-top:9px;font-variant-numeric:tabular-nums;font-weight:500;
-}
+.player-times{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.7);margin-top:9px;font-variant-numeric:tabular-nums;font-weight:500}
 html[data-theme="light"] .player-times{color:rgba(0,0,0,.6)}
 
 .player-controls{display:flex;align-items:center;justify-content:center;gap:34px;padding:4px 0 0}
-.player-btn{
-  width:52px;height:52px;border-radius:50%;
-  background:transparent;border:0;color:#fff;
-  display:grid;place-items:center;padding:0;
-  transition:color .16s,transform .1s,opacity .16s;
-}
+.player-btn{width:52px;height:52px;border-radius:50%;background:transparent;border:0;color:#fff;display:grid;place-items:center;padding:0;transition:color .16s,transform .1s,opacity .16s}
 html[data-theme="light"] .player-btn{color:#111}
 .player-btn:hover{opacity:.85}
 .player-btn:active{transform:scale(.92)}
 .player-btn .ui-icon{width:30px;height:30px}
 .player-btn svg{width:28px;height:28px;margin:0}
-
-.player-btn.primary{
-  width:64px;height:64px;
-  background:transparent;border:0;color:#fff;border-radius:0;
-}
+.player-btn.primary{width:64px;height:64px;background:transparent;border:0;color:#fff;border-radius:0}
 html[data-theme="light"] .player-btn.primary{color:#111}
 .player-btn.primary:hover{background:transparent;opacity:.9;transform:scale(1.04)}
 .player-btn.primary:active{background:transparent;transform:scale(.95)}
@@ -431,13 +374,7 @@ html[data-theme="light"] .player-btn.primary{color:#111}
 .player-btn.primary.is-pause #playerPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 
 .player-error{font-size:12px;color:#ff4d4d;min-height:16px;text-align:center}
-
-#playerToast{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  background:rgba(0,0,0,.7);color:#fff;font-size:15px;font-weight:700;
-  padding:12px 18px;border-radius:14px;pointer-events:none;
-  opacity:0;transition:opacity .2s;z-index:5;
-}
+#playerToast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);color:#fff;font-size:15px;font-weight:700;padding:12px 18px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
 #playerToast.show{opacity:1}
 
 @media(max-width:480px){
@@ -478,7 +415,7 @@ html[data-theme="light"] .player-btn.primary{color:#111}
   .dialog{padding:17px;border-radius:14px;max-height:calc(100dvh - 18px)}
   .overlay{padding:9px;align-items:flex-start}
   .gridfiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
-  .filecard{padding:11px}
+  .filecard{padding:11px 11px 48px;min-height:160px}
   .filecard .play-btn,.filecard .menu-btn{width:32px;height:32px}
   .table td.right .iconbtn{width:32px;height:32px}
   .toolbar select{max-width:130px}
@@ -833,7 +770,6 @@ function toast(msg, ms = 2000) {
   toast._t = setTimeout(() => el.classList.remove('show'), ms);
 }
 
-/* safe localStorage */
 function lsGet(key, fallback = null) {
   try { const v = localStorage.getItem(key); return v == null ? fallback : v; }
   catch { return fallback; }
@@ -845,13 +781,12 @@ function lsRemove(key) {
   try { localStorage.removeItem(key); } catch {}
 }
 
-/* ---------- Guide modal ---------- */
 const corsGuide = `[
   {
     "AllowedOrigins": ["https://wwwdigital.github.io"],
-    "AllowedMethods": ["GET", "PUT", "POST", "DELETE", "HEAD"],
+    "AllowedMethods": ["GET", "HEAD", "PUT", "POST", "DELETE"],
     "AllowedHeaders": ["*"],
-    "ExposeHeaders": ["ETag", "x-amz-request-id"],
+    "ExposeHeaders": ["ETag", "x-amz-request-id", "Content-Length", "Accept-Ranges", "Content-Range"],
     "MaxAgeSeconds": 3600
   }
 ]`;
@@ -899,11 +834,7 @@ async function openGuide() {
     lock();
 
     const close = () => {
-      ov.classList.add('hidden');
-      unlock();
-      ov.onclick = null;
-      $('modalX').onclick = null;
-      $('modalFoot').innerHTML = '';
+      ov.classList.add('hidden'); unlock(); ov.onclick = null; $('modalX').onclick = null; $('modalFoot').innerHTML = '';
       if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch {}
     };
     ov.onclick = e => { if (e.target === ov) close(); };
@@ -921,23 +852,19 @@ async function openGuide() {
         } catch {
           const t = document.createElement('textarea');
           t.value = corsGuide;
-          document.body.append(t);
-          t.select();
-          document.execCommand('copy');
-          t.remove();
+          document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
           copyBtn.textContent = 'Скопировано';
           toast('CORS JSON скопирован');
         }
       };
     }
-  } finally {
-    helpBusy = false;
-  }
+  } finally { helpBusy = false; }
 }
 
 $('connectionHelp').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openGuide(); });
 $('connectionHelp').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGuide(); } });
 $('cancelConnect').addEventListener('click', hideConnect);
+
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('playerOverlay').classList.contains('hidden') && typeof player !== 'undefined') { player.close(); return; }
@@ -988,7 +915,7 @@ try {
 if (S3Client) {
   const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-  const APP_VERSION = '1.5.0';
+  const APP_VERSION = '1.6.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -1032,8 +959,7 @@ if (S3Client) {
     if (key === clientBuildKey) return;
     clientBuildKey = key;
     client = new S3Client({
-      region: cfg.region,
-      endpoint: cfg.endpoint,
+      region: cfg.region, endpoint: cfg.endpoint,
       forcePathStyle: settings.forcePathStyle,
       credentials: {accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey},
       maxAttempts: settings.maxAttempts
@@ -1086,8 +1012,17 @@ if (S3Client) {
     const status = err?.$metadata?.httpStatusCode || err?.statusCode;
     const requestId = err?.$metadata?.requestId;
     const raw = String(err?.message || err || 'Неизвестная ошибка');
-    if (/Failed to fetch|Load failed|NetworkError|NetworkError when attempting to fetch resource|fetch failed/i.test(raw))
-      return 'Браузер не смог получить ответ от S3 Endpoint (Load failed). Проверьте Endpoint и CORS. Деталь: ' + raw;
+    const isNet = /Failed to fetch|Load failed|NetworkError|NetworkError when attempting to fetch resource|fetch failed/i.test(raw);
+    if (isNet) {
+      return context + ':\n' +
+        '• Браузер не смог получить ответ от S3 Endpoint (CORS или сеть).\n' +
+        '• В CORS бакета: AllowedOrigins ["https://wwwdigital.github.io"] (без / в конце).\n' +
+        '• AllowedMethods: ["GET","HEAD","PUT","POST","DELETE"].\n' +
+        '• AllowedHeaders: ["*"] (или явно x-amz-*, authorization, content-type, range).\n' +
+        '• Endpoint должен быть HTTPS; самоподписанный сертификат Safari отклоняет.\n' +
+        '• Проверьте endpoint напрямую в Safari: https://<endpoint>/<bucket>/.\n' +
+        'Деталь: ' + raw;
+    }
     if (code === 'NotFound' || code === 'NoSuchBucket' || status === 404)
       return context + ': ресурс не найден (404). Проверьте имя бакета и ключ.';
     if (code === 'SignatureDoesNotMatch' || /SignatureDoesNotMatch/i.test(raw))
@@ -1132,16 +1067,11 @@ if (S3Client) {
         $('modalBody').append(wrap);
       }
       $('modalFoot').innerHTML = `<button type="button" class="ghost" data-close>Отмена</button><button type="button" class="${danger ? 'danger' : 'primary'}" id="modalConfirm">${esc(confirmText)}</button>`;
-      ov.classList.remove('hidden');
-      lock();
+      ov.classList.remove('hidden'); lock();
       const release = trapFocus(dlg);
       const close = v => {
-        release();
-        ov.classList.add('hidden');
-        unlock();
-        ov.onclick = null;
-        $('modalX').onclick = null;
-        $('modalFoot').innerHTML = '';
+        release(); ov.classList.add('hidden'); unlock();
+        ov.onclick = null; $('modalX').onclick = null; $('modalFoot').innerHTML = '';
         if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch {}
         resolve(v);
       };
@@ -1157,9 +1087,7 @@ if (S3Client) {
     });
   }
 
-  async function notify(title, message) {
-    await modal({title, body: `<p>${esc(message)}</p>`, confirmText: 'Понятно'});
-  }
+  async function notify(title, message) { await modal({title, body: `<p>${esc(message)}</p>`, confirmText: 'Понятно'}); }
   async function askDelete(title, message) {
     if (!settings.confirmDelete) return true;
     return await modal({title, body: `<p>${esc(message)}</p>`, confirmText: 'Удалить', danger: true}) === true;
@@ -1339,20 +1267,17 @@ if (S3Client) {
   }
   function tagSummary(tags, fallbackName) {
     if (!tags) return '';
-    const a = tags.artist || '', t = tags.title || '';
+    const a = (tags.artist || '').trim();
+    const t = (tags.title || '').trim();
     if (a && t) return `${a} — ${t}`;
-    return a || t || fallbackName;
+    return a || t || '';
   }
   function applyTagsToDOM(key, tags, fallbackName) {
     const summary = tagSummary(tags, fallbackName);
     document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .tag-line`).forEach(el => {
+      if (!summary) { el.textContent = ''; el.classList.add('hidden'); return; }
       el.textContent = summary; el.classList.remove('hidden');
     });
-    if (tags.coverUrl) {
-      document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .card-cover`).forEach(img => {
-        img.src = tags.coverUrl; img.classList.remove('hidden');
-      });
-    }
   }
   async function ensureTags(o) {
     if (!settings.readTags) return;
@@ -1365,19 +1290,54 @@ if (S3Client) {
   }
 
   /* ---------- S3 ops ---------- */
+  function showNeedBucket(msg) {
+    $('pageTitle').textContent = 'Нужен Bucket';
+    $('crumb').textContent = 'Укажите имя бакета в настройках подключения.';
+    $('toolbar').classList.add('hidden');
+    $('bulkbar').classList.add('hidden');
+    $('listing').innerHTML = `<div class="empty">
+      <b>Нужно имя бакета</b>
+      <p style="margin:8px 0 14px">${esc(msg)}</p>
+      <button class="primary" id="openConnSettings">Открыть настройки подключения</button>
+    </div>`;
+    const btn = $('openConnSettings');
+    if (btn) btn.onclick = () => showConnect();
+  }
+
   async function refreshBuckets() {
-    setStatus('Проверка списка бакетов…');
+    setStatus('Проверка подключения…');
+    if (cfg?.bucket) {
+      try { await openBucket(cfg.bucket); return; }
+      catch (err) {
+        logError('openBucket', err);
+        setStatus('Ошибка');
+        throw new Error(explainS3Error(err, 'Не удалось открыть бакет «' + cfg.bucket + '»'));
+      }
+    }
     try {
       const r = await client.send(new ListBucketsCommand({}));
       allBuckets = r.Buckets || [];
-      setStatus('Подключено');
-      activeView = 'buckets'; currentBucket = ''; prefix = '';
-      renderBuckets(); setNav();
     } catch (err) {
       logError('refreshBuckets', err);
-      throw new Error(explainS3Error(err, 'Не удалось получить список бакетов. Если ключ имеет доступ только к одному бакету, укажите его имя в поле Bucket.'));
+      const is403 = err?.$metadata?.httpStatusCode === 403 || err?.Code === 'AccessDenied' || err?.name === 'AccessDenied';
+      if (is403) {
+        setStatus('Нужен Bucket');
+        showNeedBucket('Ключ не имеет права s3:ListAllMyBuckets. Укажите имя бакета вручную в настройках подключения.');
+        return;
+      }
+      setStatus('Ошибка');
+      throw new Error(explainS3Error(err, 'Не удалось получить список бакетов'));
     }
+    if (!allBuckets.length) {
+      setStatus('Нет бакетов');
+      showNeedBucket('В аккаунте нет доступных бакетов. Укажите Bucket в настройках подключения.');
+      return;
+    }
+    // Показываем вкладку «Бакеты» с сеткой бакетов
+    activeView = 'buckets'; currentBucket = ''; prefix = '';
+    renderBuckets(); setNav();
   }
+
   function setNav() { document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === activeView)); }
 
   function renderBuckets() {
@@ -1397,16 +1357,17 @@ if (S3Client) {
       el.onclick = () => openBucket(el.dataset.bucket).catch(e => notify('Ошибка', e.message));
     });
   }
+
   async function openBucket(name) {
     const prevBucket = currentBucket, prevPrefix = prefix, prevView = activeView;
     currentBucket = name; prefix = ''; activeView = 'files'; selected.clear();
-    try {
-      await refreshObjects(); setNav();
-    } catch (e) {
+    try { await refreshObjects(); setNav(); }
+    catch (e) {
       currentBucket = prevBucket; prefix = prevPrefix; activeView = prevView;
       throw e;
     }
   }
+
   async function refreshObjects() {
     if (!currentBucket) return;
     setStatus('Загрузка…');
@@ -1453,8 +1414,13 @@ if (S3Client) {
     $('pageTitle').textContent = currentBucket || 'Мои файлы';
     const crumbParts = prefix ? prefix.split('/').filter(Boolean).map((p, i) =>
       `<button data-crumb="${esc(prefix.split('/').slice(0, i + 1).join('/') + '/')}">${esc(p)}</button>`).join(' / ') : '';
-    $('crumb').innerHTML = `<button id="toBuckets">Бакеты</button> / ${esc(currentBucket)}${crumbParts ? ' / ' + crumbParts : ''}`;
-    $('toBuckets').onclick = async () => { try { await refreshBuckets(); } catch (e) { await notify('Ошибка', e.message); } };
+    // Хлебные крошки без «Бакеты»: первым идёт имя текущего бакета (клик = корень бакета)
+    $('crumb').innerHTML = `<button id="toRoot" title="В корень бакета">${esc(currentBucket)}</button>${crumbParts ? ' / ' + crumbParts : ''}`;
+    $('toRoot').onclick = () => {
+      if (prefix === '') return;
+      prefix = '';
+      refreshObjects().catch(e => notify('Ошибка', e.message));
+    };
     $('crumb').querySelectorAll('[data-crumb]').forEach(b => b.onclick = () => {
       prefix = b.dataset.crumb; refreshObjects().catch(e => notify('Ошибка', e.message));
     });
@@ -1480,14 +1446,14 @@ if (S3Client) {
         const fav = favorites.has(currentBucket + '/' + key);
         const audio = o.kind === 'file' && isAudio(fullName);
         const cachedTags = audio ? tagCache.get(currentBucket + '/' + key) : null;
+        const summary = cachedTags ? tagSummary(cachedTags, fullName) : '';
         return `<div class="filecard ${selected.has(key) ? 'selected' : ''}" data-card="${i}" data-key="${id}">
           <input class="pick" type="checkbox" data-select="${id}" ${selected.has(key) ? 'checked' : ''} aria-label="Выбрать">
           <div class="bigico">${o.kind === 'folder' ? svgIcon('folder') : fileIcon(fullName)}</div>
-          <img class="card-cover hidden" alt="" style="position:absolute;top:44px;right:12px;width:28px;height:28px;border-radius:6px;object-fit:cover">
           <div class="fname" title="${esc(fullName)}">${esc(base)}</div>
           <div class="meta">${o.kind === 'folder' ? 'Папка' : formatSize(o.Size)}${ext ? `<span class="ext-badge">${esc(ext.toUpperCase())}</span>` : ''}</div>
-          <div class="tag-line hidden">${cachedTags ? esc(tagSummary(cachedTags, fullName)) : ''}</div>
-          <div class="meta">${fav ? svgIcon('star') + ' В избранном' : ''}</div>
+          ${audio && summary ? `<div class="tag-line">${esc(summary)}</div>` : ''}
+          ${fav ? `<div class="fav-mark" title="В избранном">${svgIcon('star')}</div>` : ''}
           <div class="card-actions">
             ${audio ? `<button class="play-btn" data-play="${i}" title="Играть" aria-label="Играть">${svgIcon('play')}</button>` : ''}
             <button class="menu-btn" data-menu="${id}" title="Действия" aria-label="Действия">${svgIcon('more-horizontal')}</button>
@@ -1507,6 +1473,7 @@ if (S3Client) {
           const fav = favorites.has(currentBucket + '/' + o.key);
           const audio = o.kind === 'file' && isAudio(fullName);
           const cachedTags = audio ? tagCache.get(currentBucket + '/' + o.key) : null;
+          const summary = cachedTags ? tagSummary(cachedTags, fullName) : '';
           return `<tr data-row="${i}">
             <td><input type="checkbox" data-select="${key}" ${selected.has(o.key) ? 'checked' : ''}></td>
             <td><div class="name">
@@ -1515,7 +1482,7 @@ if (S3Client) {
                 ${o.kind === 'folder'
                   ? `<button class="filename" data-open="${i}">${esc(base)}</button>`
                   : `<button class="filename" data-preview="${i}" title="${esc(fullName)}">${esc(base)}${ext ? `<span class="ext-badge">${esc(ext.toUpperCase())}</span>` : ''}</button>`}
-                ${audio ? `<div class="tag-line table-tag ${cachedTags ? '' : 'hidden'}">${cachedTags ? esc(tagSummary(cachedTags, fullName)) : ''}</div>` : ''}
+                ${audio && summary ? `<div class="tag-line table-tag">${esc(summary)}</div>` : ''}
               </div>
               ${fav ? `<span class="muted">${svgIcon('star')}</span>` : ''}
             </div></td>
@@ -1667,7 +1634,7 @@ if (S3Client) {
 
     let queue = [], index = -1, currentObject = null, currentUrl = null;
     let dragging = false, lastPosUpdate = 0, retrying = false;
-    let shuffle = false, repeatMode = 'off'; // off | all | one
+    let shuffle = false, repeatMode = 'off';
     let fadeTimer = null;
     let targetVolume = 1;
 
@@ -2012,7 +1979,6 @@ if (S3Client) {
 
     ov.onclick = e => { if (e.target === ov) close(); };
 
-    /* ===== Swipe: down close, left/right track ===== */
     let swipe = null;
     function canStartSwipe(e) {
       if (e.target.closest('button,input,.player-bar')) return false;
@@ -2028,8 +1994,7 @@ if (S3Client) {
     });
     card.addEventListener('pointermove', e => {
       if (!swipe) return;
-      const dx = e.clientX - swipe.x;
-      const dy = e.clientY - swipe.y;
+      const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
       swipe.dx = dx; swipe.dy = dy;
       if (!swipe.locked) {
         if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) swipe.locked = 'x';
@@ -2042,24 +2007,18 @@ if (S3Client) {
       if (!swipe) return;
       const {dx, dy, t} = swipe;
       const dt = performance.now() - t;
-      card.classList.remove('dragging');
-      card.style.transform = '';
+      card.classList.remove('dragging'); card.style.transform = '';
       const fast = dt < 350;
-      if (swipe.locked === 'y' && (dy > 80 || (fast && dy > 40))) { close(); }
-      else if (swipe.locked === 'x' && Math.abs(dx) > 60) {
-        if (dx < 0) next(); else prev();
-        buzz(8);
-      }
+      if (swipe.locked === 'y' && (dy > 80 || (fast && dy > 40))) close();
+      else if (swipe.locked === 'x' && Math.abs(dx) > 60) { if (dx < 0) next(); else prev(); buzz(8); }
       swipe = null;
       try { card.releasePointerCapture(e.pointerId); } catch {}
     });
     card.addEventListener('pointercancel', () => {
       if (!swipe) return;
-      card.classList.remove('dragging'); card.style.transform = '';
-      swipe = null;
+      card.classList.remove('dragging'); card.style.transform = ''; swipe = null;
     });
 
-    /* ===== Keyboard shortcuts (while player open) ===== */
     function isPlayerOpen() { return !ov.classList.contains('hidden'); }
     document.addEventListener('keydown', e => {
       if (!isPlayerOpen()) return;
@@ -2095,17 +2054,13 @@ if (S3Client) {
         const wasPlaying = !audio.paused;
         const t = audio.currentTime;
         currentUrl = newUrl;
-        audio.src = newUrl;
-        audio.load();
-        audio.currentTime = t;
+        audio.src = newUrl; audio.load(); audio.currentTime = t;
         if (wasPlaying) await audio.play();
         setError('');
       } catch (e) {
         logError('player.error', e);
         setError(explainS3Error(e, 'Ошибка воспроизведения'));
-      } finally {
-        retrying = false;
-      }
+      } finally { retrying = false; }
     });
 
     return {open, close};
@@ -2321,7 +2276,7 @@ if (S3Client) {
     await refreshObjects();
   }
 
-  /* ---------- Provider presets ---------- */
+  /* ---------- Providers ---------- */
   const PROVIDERS = {
     aws: {endpoint: '', region: 'us-east-1', hint: 'https://s3.<region>.amazonaws.com'},
     minio: {endpoint: 'http://localhost:9000', region: 'us-east-1'},
@@ -2387,7 +2342,8 @@ if (S3Client) {
         hideConnect();
       } else {
         await refreshBuckets();
-        hideConnect();
+        if (currentBucket || activeView === 'buckets') hideConnect();
+        else setError('Укажите Bucket в поле «Bucket» или проверьте права ключа на список бакетов.');
       }
     } catch (err) {
       logError('connect', err);
@@ -2605,12 +2561,30 @@ if (S3Client) {
     };
     const corsBtn = $('setCorsTest');
     if (corsBtn) corsBtn.onclick = async () => {
-      const out = $('corsResult'); out.textContent = 'Проверка…'; out.style.color = '';
-      if (!client || !currentBucket) { out.textContent = 'Нужно подключение и открытый бакет.'; out.style.color = 'var(--red)'; return; }
-      try {
-        const r = await client.send(new ListObjectsV2Command({Bucket: currentBucket, MaxKeys: 1}));
-        out.textContent = `OK · объектов получено: ${(r.Contents || []).length}`; out.style.color = 'var(--green)';
-      } catch (e) { out.textContent = explainS3Error(e, 'CORS/доступ'); out.style.color = 'var(--red)'; }
+      const out = $('corsResult');
+      out.style.whiteSpace = 'pre-wrap';
+      out.style.color = '';
+      if (!client) { out.textContent = 'Нет подключения.'; out.style.color = 'var(--red)'; return; }
+      const lines = [];
+      const probe = async (label, fn) => {
+        const t0 = performance.now();
+        try {
+          await fn();
+          lines.push(`✓ ${label} — ${Math.round(performance.now() - t0)} мс`);
+        } catch (e) {
+          lines.push(`✗ ${label} — ${explainS3Error(e, label).split('\n')[0]}`);
+          const raw = String(e?.message || e || '');
+          if (raw) lines.push('   ' + raw);
+        }
+        out.textContent = 'Проверка…\n' + lines.join('\n');
+      };
+      out.textContent = 'Проверка…';
+      if (cfg?.bucket) {
+        await probe('HeadBucket', () => client.send(new HeadBucketCommand({Bucket: cfg.bucket})));
+        await probe('ListObjectsV2', () => client.send(new ListObjectsV2Command({Bucket: cfg.bucket, MaxKeys: 1})));
+      }
+      await probe('ListBuckets', () => client.send(new ListBucketsCommand({})));
+      out.style.color = lines.some(l => l.startsWith('✗')) ? 'var(--red)' : 'var(--green)';
     };
   }
 
@@ -2710,18 +2684,13 @@ if (S3Client) {
       else {
         if (!currentBucket) {
           await refreshBuckets();
-          activeView = 'favorites'; setNav();
-          $('pageTitle').textContent = 'Избранное';
-          $('crumb').textContent = 'Выберите бакет, чтобы увидеть избранное';
-          $('toolbar').classList.add('hidden'); $('bulkbar').classList.add('hidden');
-          $('listing').innerHTML = '<div class="empty"><b>Избранное</b>Сначала откройте бакет, затем добавьте файлы в избранное.</div>';
+          if (currentBucket) { activeView = 'favorites'; setNav(); renderObjects(); }
         } else renderObjects();
       }
       setupAutoRefresh();
     } catch (e) { await notify('Ошибка', e.message); }
   });
 
-  /* Drag & drop */
   const dz = $('dropzone');
   const anyModalOpen = () =>
     !$('modalOverlay').classList.contains('hidden') ||
@@ -2741,7 +2710,6 @@ if (S3Client) {
     if (e.dataTransfer?.files?.length) await uploadFiles([...e.dataTransfer.files]);
   });
 
-  /* Boot S3 part */
   applySettings();
   $('sortSelect').value = settings.defaultSortBy;
   updateSortDirLabel();
