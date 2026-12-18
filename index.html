@@ -1,305 +1,1336 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0a0a0a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
 <title>Cloud — S3 File Manager</title>
 <style>
-:root{color-scheme:dark;--bg:#050506;--panel:#0d0d10;--panel2:#151519;--line:#29292f;--text:#f2f3f5;--muted:#92939d;--blue:#8ab4f8;--blue2:#263d5e;--red:#ff8c86;--green:#81c995;--radius:17px}
-*{box-sizing:border-box}html,body{min-height:100%;margin:0;touch-action:manipulation}body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}body.modal-open{overflow:hidden!important;overscroll-behavior:none}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:9px 13px;transition:.16s}button:hover{background:#222229;border-color:#42424b}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--blue);color:#07111d;border-color:transparent;font-weight:650}button.primary:hover{background:#a5c7ff}button.ghost{background:transparent}button.danger{color:var(--red)}button.iconbtn{width:36px;height:36px;padding:0;display:inline-grid;place-items:center;font-size:18px}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;background:#08080beF;backdrop-filter:blur(16px);z-index:4}.brand{font-size:20px;font-weight:750;letter-spacing:-.7px;white-space:nowrap}.brand span{color:var(--blue)}.search{margin-left:auto;max-width:560px;width:42%;position:relative}.search input{width:100%;border:1px solid var(--line);background:#151519;border-radius:12px;padding:10px 14px 10px 39px;color:var(--text);outline:none}.search:before{content:'⌕';position:absolute;left:14px;top:5px;font-size:22px;color:var(--muted)}main{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 68px)}aside{border-right:1px solid var(--line);padding:22px 13px}.nav{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;border-radius:11px;padding:12px 14px;color:var(--muted);margin:3px 0}.nav.active{background:#172337;color:var(--blue)}.nav .ico{width:20px;text-align:center;font-size:17px}.sidebottom{margin-top:24px;padding:12px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.content{padding:30px clamp(16px,4vw,54px);min-width:0}.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading h1{font-size:25px;font-weight:600;letter-spacing:-.5px;margin:0}.status{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}.crumb{color:var(--muted);margin:15px 0 20px}.crumb button{border:0;background:none;padding:0;color:var(--blue);border-radius:0}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.toolbar .spacer{flex:1}.toolbar select,.field input,.field select{background:#08080a;border:1px solid #33333b;border-radius:10px;padding:9px 11px;color:var(--text);width:100%;outline:none}.toolbar select{width:auto}.muted{color:var(--muted)}.table{width:100%;border-collapse:collapse;margin-top:8px}.table th{text-align:left;color:var(--muted);font-weight:550;font-size:12px;border-bottom:1px solid var(--line);padding:12px 10px}.table td{border-bottom:1px solid #1b1b20;padding:12px 10px}.table tr:hover td{background:#0d0d11}.name{display:flex;align-items:center;gap:11px;min-width:0}.fileico{font-size:20px;width:26px;flex:none}.filename{overflow-wrap:anywhere}.right{text-align:right}.empty{text-align:center;padding:72px 20px;color:var(--muted);border:1px dashed #303038;border-radius:16px;margin-top:12px}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:11px;color:var(--muted)}.gridfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}.filecard{border:1px solid var(--line);border-radius:14px;background:#0d0d10;padding:14px;min-width:0;position:relative;cursor:pointer}.filecard:hover{border-color:#526b8b;background:#11151c}.filecard .bigico{font-size:34px;margin:10px 0 12px}.filecard .fname{overflow-wrap:anywhere;font-weight:550}.filecard .meta{font-size:11px;color:var(--muted);margin-top:5px}.filecard .pick{position:absolute;top:10px;right:10px}.filecard.selected{border-color:var(--blue);background:#111b2b}.notice{color:var(--muted);font-size:11px;margin-top:22px}.dropzone{border:1px dashed #46546a;border-radius:14px;padding:22px;text-align:center;color:var(--muted);margin:12px 0;display:none}.dropzone.show{display:block}.progresslist{display:grid;gap:8px;margin-top:12px}.progressitem{background:#111115;border:1px solid var(--line);border-radius:11px;padding:10px}.progresshead{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:7px}.progressbar{height:5px;background:#292930;border-radius:9px;overflow:hidden}.progressbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .1s}.overlay{position:fixed;inset:0;background:#000c;backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20;overflow:auto;overscroll-behavior:contain}.overlay.hidden{display:none!important}.dialog{width:min(500px,100%);max-height:min(90dvh,850px);overflow:auto;background:#101014;border:1px solid #35353d;border-radius:19px;padding:22px;box-shadow:0 24px 90px #000b;overscroll-behavior:contain;animation:pop .16s ease-out}.dialog.wide{width:min(850px,100%)}@keyframes pop{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:none}}.dialog h2{font-size:19px;font-weight:650;margin:0 0 5px}.dialog p{color:var(--muted);margin:0 0 16px}.field{display:block;margin:10px 0}.field span{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}.field input:focus,.field select:focus{border-color:var(--blue)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.check{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:12px;margin:12px 0}.dialogfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;flex-wrap:wrap}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}.modalbody{color:var(--text)}.previewbox{background:#070709;border:1px solid var(--line);border-radius:12px;min-height:180px;max-height:65vh;display:grid;place-items:center;overflow:auto;padding:8px}.previewbox img,.previewbox video,.previewbox iframe{max-width:100%;max-height:62vh;border:0}.previewbox pre{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;max-height:60vh;overflow:auto;color:#ddd}.mobileonly{display:none}#fileInput{display:none}
-@media(max-width:760px){
-.top{height:58px;padding:0 12px;gap:8px}.brand{font-size:18px}.search{width:auto;flex:1;max-width:none}.search input{padding:9px 9px 9px 32px;font-size:13px}.top #settingsBtn{padding:7px 9px}
-main{display:block;min-height:calc(100dvh - 58px)}
-aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible;border:0;border-top:1px solid #303039;background:rgba(12,12,16,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.nav{min-width:0;width:100%;height:48px;margin:0;padding:5px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border:0;border-radius:10px;background:transparent;color:#92939d;font-size:10px;line-height:1.2;white-space:nowrap}
-.nav .ico{width:auto;font-size:19px;line-height:1.1}.nav.active{background:#172337;color:var(--blue)}.nav:active{transform:scale(.97)}.sidebottom{display:none}
-.content{padding:19px 13px calc(88px + env(safe-area-inset-bottom));}.heading{align-items:center}.heading h1{font-size:21px}.actions{width:100%;margin:10px 0 0}.actions button{flex:1;min-height:42px}.table th:nth-child(3),.table td:nth-child(3){display:none}.table th:last-child,.table td:last-child{display:none}.formgrid{grid-template-columns:1fr}.dialog{padding:17px;border-radius:17px;max-height:calc(100dvh - 18px)}.overlay{padding:9px;align-items:flex-start}.gridfiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}.filecard{padding:11px}.toolbar select{max-width:130px}
-}
-@media(max-width:380px){.brand{font-size:16px}.search input{font-size:12px}.nav{font-size:9px}.nav .ico{font-size:18px}.content{padding-left:11px;padding-right:11px}}
-
-@media(max-height:700px){.overlay{align-items:flex-start;padding:8px}.dialog{padding:15px;max-height:calc(100dvh - 16px)}.dialog p{margin-bottom:10px}.field{margin:7px 0}.dialogfoot{margin-top:12px}}
-
-/* xAdmin visual language — login / S3 connection window only */
-#connectOverlay{
-  background:rgba(0,0,0,.76);
-  -webkit-backdrop-filter:blur(3px);
-  backdrop-filter:blur(3px);
-  padding:20px;
-}
-#connectOverlay .dialog{
-  position:relative;
-  width:min(460px,100%);
-  max-height:min(90dvh,820px);
-  overflow:auto;
-  padding:28px 26px 23px;
-  border:1px solid #383838;
-  border-radius:14px;
-  background:#141414;
-  box-shadow:0 24px 70px rgba(0,0,0,.72);
-  animation:connectAppear .2s ease-out;
-}
-@keyframes connectAppear{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
-#connectOverlay .dialog:before{
-  content:"";
-  display:block;
-  width:38px;height:38px;
-  margin:0 0 18px;
-  border:1px solid #3b3b3b;
-  border-radius:11px;
-  background:#1f1f1f center/21px 21px no-repeat;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a9eff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9a4.8 4.8 0 0 0 1 9.5Z'/%3E%3Cpath d='m9 13 3-3 3 3m-3-3v8'/%3E%3C/svg%3E");
-}
-#connectOverlay .dialog h2{
-  color:#fff;
-  font-size:19px;
-  font-weight:700;
-  letter-spacing:-.25px;
-  margin:0 0 7px;
-}
-#connectOverlay .dialog p{color:#999;font-size:13px;margin:0 0 20px}
-#connectOverlay .field{margin:13px 0}
-#connectOverlay .field span{color:#aaa;font-size:12px;font-weight:600;margin-bottom:7px}
-#connectOverlay .field input{
-  min-height:42px;
-  padding:10px 12px;
-  border:1px solid #393939;
-  border-radius:8px;
-  background:#1f1f1f;
-  color:#f4f4f4;
-  transition:border-color .16s,box-shadow .16s;
-}
-#connectOverlay .field input::placeholder{color:#707070}
-#connectOverlay .field input:focus{border-color:#4a9eff;box-shadow:0 0 0 2px rgba(74,158,255,.13)}
-#connectOverlay .check{color:#aaa;line-height:1.45;margin:15px 0;font-size:12px}
-#connectOverlay .check input{accent-color:#4a9eff;margin-top:2px}
-#connectOverlay .dialogfoot{gap:9px;margin-top:18px}
-#connectOverlay .dialogfoot button{min-height:40px;border-radius:8px;padding:9px 15px;font-weight:600}
-#connectOverlay .dialogfoot button.primary{background:#fff;color:#111;border-color:#fff}
-#connectOverlay .dialogfoot button.primary:hover{background:#e8e8e8}
-#connectOverlay .dialogfoot button.ghost{background:#1f1f1f;border-color:#393939;color:#ddd}
-#connectOverlay .dialogfoot button.ghost:hover{background:#292929}
-#connectOverlay .notice{
-  border-top:1px solid #303030;
-  padding-top:13px;
-  margin-top:17px;
-  color:#858585;
-  font-size:11px;
-  line-height:1.55;
-}
-#connectOverlay .error{color:#ff6b65}
-@media(max-width:520px){
-  #connectOverlay{padding:10px;align-items:center}
-  #connectOverlay .dialog{padding:23px 18px 18px;border-radius:12px;max-height:calc(100dvh - 20px)}
-  #connectOverlay .dialog:before{width:34px;height:34px;margin-bottom:15px}
-  #connectOverlay .field{margin:11px 0}
-}
-
-
-/* Fixed, non-scrolling S3 login screen */
-html:has(#connectOverlay:not(.hidden)),
-body:has(#connectOverlay:not(.hidden)){
-  width:100%;height:100%;min-height:0;overflow:hidden!important;
-  overscroll-behavior:none;position:fixed;inset:0;
-}
-#connectOverlay{
-  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
-  min-height:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
-  overflow:hidden;overscroll-behavior:none;align-items:center;justify-content:center;
-}
-#connectOverlay .dialog{
-  width:min(520px,100%);max-height:100%;height:auto;overflow:hidden;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  column-gap:12px;row-gap:0;align-content:center;
-}
-#connectOverlay .dialog:before,
-#connectOverlay .dialog h2,
-#connectOverlay .dialog p,
-#connectOverlay .dialog .error,
-#connectOverlay .dialog .dialogfoot,
-#connectOverlay .dialog .notice{grid-column:1/-1}
-#connectOverlay .dialog:before{margin-bottom:12px}
-#connectOverlay .dialog p{margin-bottom:10px}
-#connectOverlay .dialog .formgrid{display:contents}
-#connectOverlay .dialog .field{min-width:0;margin:7px 0}
-#connectOverlay .dialog .field input{width:100%;min-width:0;min-height:40px;padding:8px 10px}
-#connectOverlay .dialog .check{grid-column:1/-1;margin:9px 0}
-#connectOverlay .dialog .dialogfoot{margin-top:10px}
-#connectOverlay .dialog .notice{margin-top:10px;padding-top:9px;font-size:10px}
-@media(max-width:520px){
-  #connectOverlay{padding:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));}
-  #connectOverlay .dialog{padding:18px 16px 15px;row-gap:0}
-  #connectOverlay .dialog:before{width:32px;height:32px;margin-bottom:9px}
-  #connectOverlay .dialog h2{font-size:18px}
-  #connectOverlay .dialog p{font-size:12px;margin-bottom:7px}
-  #connectOverlay .dialog .field{margin:5px 0}
-  #connectOverlay .dialog .field span{font-size:11px;margin-bottom:4px}
-  #connectOverlay .dialog .field input{min-height:37px;padding:7px 9px;font-size:13px}
-  #connectOverlay .dialog .check{font-size:11px;margin:7px 0}
-  #connectOverlay .dialog .notice{font-size:9px;line-height:1.35;margin-top:8px;padding-top:7px}
-}
-@media(max-height:620px){
-  #connectOverlay .dialog{padding:12px 15px;}
-  #connectOverlay .dialog:before{display:none}
-  #connectOverlay .dialog p{margin-bottom:5px}
-  #connectOverlay .dialog .field{margin:3px 0}
-  #connectOverlay .dialog .field input{min-height:34px}
-  #connectOverlay .dialog .check{margin:5px 0}
-  #connectOverlay .dialog .notice{display:none}
-  #connectOverlay .dialog .dialogfoot{margin-top:6px}
-}
-
-
-
-/* xAdmin system-wide visual language for Cloud */
 :root{
- --bg:#0a0a0a;--panel:#141414;--panel2:#1f1f1f;--line:#333;
- --text:#e8e8e8;--muted:#888;--blue:#4a9eff;--blue2:#243b52;
- --red:#e74c3c;--green:#2ecc71;--radius:12px;
- color-scheme:dark;
+  color-scheme:dark;
+  --bg:#0a0a0a;--panel:#141414;--panel2:#1f1f1f;--line:#333;
+  --text:#e8e8e8;--muted:#888;--blue:#4a9eff;--blue2:#243b52;
+  --red:#e74c3c;--green:#2ecc71;--radius:12px;
 }
-body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.top{height:60px;padding:12px 16px;gap:14px;background:var(--panel);border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
-.brand{font-size:16px;font-weight:600;letter-spacing:0;color:#fff}
-.brand span{color:var(--blue)}
-.search input{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:#fff}
-.search input:focus{border-color:var(--blue)}
-main{grid-template-columns:220px minmax(0,1fr);background:var(--bg)}
-aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12px}
-.nav{border:1px solid transparent;border-radius:8px;color:var(--muted);font-weight:550;padding:11px 12px;margin:2px 0}
-.nav.active{background:rgba(74,158,255,.13);border-color:rgba(74,158,255,.32);color:var(--blue)}
-.nav .ico{font-size:16px}
-.sidebottom{border-top:1px solid var(--line);color:var(--muted)}
-.content{padding:24px clamp(16px,3vw,36px);background:var(--bg)}
-.heading h1{font-size:20px;font-weight:700;letter-spacing:0;color:#fff}
-.status{font-size:12px;padding:6px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-weight:600}
-button{border:0;border-radius:8px;background:var(--panel2);color:#fff;font-weight:600;transition:background .18s,border-color .18s,transform .12s}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0;touch-action:manipulation}
+body{background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body.modal-open{overflow:hidden!important;overscroll-behavior:none}
+.hidden{display:none!important}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;background:var(--panel2);color:#fff;font-weight:600;padding:9px 13px;transition:background .18s,border-color .18s,transform .12s}
 button:hover{background:#2a2a2a;border-color:var(--blue)}
 button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed}
 button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
 button.primary:hover{background:#3b8edb}
 button.ghost{background:var(--panel2);border:1px solid var(--line);color:#eee}
 button.ghost:hover{border-color:var(--blue)}
 button.danger{background:rgba(231,76,60,.13);border:1px solid rgba(231,76,60,.45);color:#ff766b}
-button.iconbtn{border-radius:8px}
-.crumb{color:var(--muted);font-size:13px}
-.crumb button{background:transparent;color:var(--blue);font-weight:600}
-.toolbar select,.field input,.field select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:#fff}
-.toolbar select:focus,.field input:focus,.field select:focus{border-color:var(--blue)}
-.table{border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.table th{background:#191919;color:var(--muted);font-weight:650;border-bottom:1px solid var(--line)}
-.table td{border-bottom:1px solid #292929}
+button.iconbtn{width:36px;height:36px;padding:0;display:inline-grid;place-items:center;font-size:18px;border-radius:8px}
+
+/* Top bar */
+.top{height:60px;padding:12px 16px;gap:14px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:4}
+.brand{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;color:#e8e8e8}
+.brand-mark{display:block;width:32px;height:32px}
+.search{margin-left:auto;max-width:560px;width:42%;position:relative}
+.search input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:#fff;padding:10px 14px 10px 39px;outline:none}
+.search input:focus{border-color:var(--blue)}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+
+main{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 60px);background:var(--bg)}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid transparent;border-radius:8px;padding:11px 12px;color:var(--muted);font-weight:550;margin:2px 0;background:transparent}
+.nav.active{background:rgba(74,158,255,.13);border-color:rgba(74,158,255,.32);color:var(--blue)}
+.nav .ico{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sidebottom{margin-top:24px;padding:12px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+
+.content{padding:24px clamp(16px,3vw,36px);min-width:0;background:var(--bg)}
+.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.heading h1{font-size:20px;font-weight:700;letter-spacing:0;margin:0;color:#fff}
+.status{font-size:12px;padding:6px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-weight:600;color:var(--text);cursor:default;min-width:110px;text-align:center}
+.actions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.crumb{color:var(--muted);margin:15px 0 20px;font-size:13px}
+.crumb button{background:transparent;color:var(--blue);font-weight:600;padding:0;border:0}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.toolbar .spacer{flex:1}
+.toolbar select,.field input,.field select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:#fff;width:100%;outline:none}
+.toolbar select{width:auto}
+.muted{color:var(--muted)}
+
+.table{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:8px}
+.table th{background:#191919;color:var(--muted);font-weight:650;font-size:12px;border-bottom:1px solid var(--line);padding:12px 10px;text-align:left}
+.table td{border-bottom:1px solid #292929;padding:12px 10px}
 .table tr:last-child td{border-bottom:0}
 .table tr:hover td{background:#1b1b1b}
-.filecard{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:none}
-.filecard:hover{background:#191919;border-color:var(--blue)}
-.filecard.selected{background:rgba(74,158,255,.10);border-color:var(--blue)}
-.filecard .bigico{color:var(--blue)}
-.empty{background:var(--panel);border:1px dashed #444;border-radius:10px}
-.empty b{color:#fff}
-.pill{border-radius:8px}
-.dropzone{border-color:var(--blue);border-radius:8px;background:rgba(74,158,255,.06)}
-.progressitem{background:var(--panel);border:1px solid var(--line);border-radius:8px}
-.progressbar{background:#333}
-.progressbar i{background:var(--blue)}
-.dialog{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.dialog h2{font-size:17px;font-weight:700;color:#fff}
-.dialog p{color:var(--muted)}
-.field span{color:var(--muted);font-weight:600}
-.dialogfoot button{border-radius:8px;font-weight:600}
-.overlay{background:rgba(0,0,0,.7);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-.notice{color:var(--muted)}
-#connectOverlay .dialog{background:var(--panel);border:1px solid var(--line);border-radius:14px}
-@media(max-width:760px){
- .top{height:58px;padding:10px 12px;gap:8px}
- main{min-height:calc(100dvh - 58px)}
- aside{background:rgba(20,20,20,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
- .nav{border-radius:8px}
- .nav.active{background:rgba(74,158,255,.15);border-color:rgba(74,158,255,.25)}
- .content{padding:18px 13px calc(88px + env(safe-area-inset-bottom))}
- .heading h1{font-size:19px}
- .actions button{min-height:42px}
- .table{border:1px solid var(--line)}
- .filecard{border-radius:9px}
-}
+.name{display:flex;align-items:center;gap:11px;min-width:0}
+.fileico{font-size:20px;width:26px;flex:none;display:inline-flex}
+.filename{overflow-wrap:anywhere;background:transparent;border:0;color:#fff;padding:0;text-align:left;font-weight:600}
+.filename:hover{color:var(--blue)}
+.right{text-align:right}
 
+.empty{text-align:center;padding:72px 20px;color:var(--muted);border:1px dashed #444;border-radius:10px;margin-top:12px;background:var(--panel)}
+.empty b{display:block;color:#fff;font-size:17px;margin-bottom:8px}
+.pill{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:11px;color:var(--muted)}
+
+.gridfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.filecard{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px;min-width:0;position:relative;cursor:pointer;touch-action:manipulation}
+.filecard:hover{background:#191919;border-color:var(--blue)}
+.filecard .bigico{font-size:34px;margin:10px 0 12px;display:inline-flex;color:var(--blue)}
+.filecard .fname{overflow-wrap:anywhere;font-weight:550}
+.filecard .meta{font-size:11px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:4px}
+.filecard .pick{position:absolute;top:10px;right:10px}
+.filecard.selected{background:rgba(74,158,255,.10);border-color:var(--blue)}
+.filecard .menu-btn{position:absolute;bottom:10px;right:10px;width:32px;height:32px;border-radius:8px;background:rgba(0,0,0,.35);border:1px solid var(--line);display:grid;place-items:center;color:#fff;padding:0}
+.filecard .menu-btn:hover{background:#2a2a2a;border-color:var(--blue)}
+
+.notice{color:var(--muted);font-size:11px;margin-top:22px}
+.dropzone{border:1px dashed var(--blue);border-radius:8px;padding:22px;text-align:center;color:var(--blue);margin:12px 0;display:none;background:rgba(74,158,255,.06)}
+.dropzone.show{display:block}
+
+.progresslist{display:grid;gap:8px;margin-top:12px}
+.progressitem{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.progresshead{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:7px;align-items:center}
+.progresshead button{border:0;background:transparent;color:var(--red);padding:0 6px;font-size:11px;font-weight:600}
+.progressbar{height:5px;background:#333;border-radius:9px;overflow:hidden}
+.progressbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .1s}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20;overflow:auto;overscroll-behavior:contain}
+.dialog{width:min(500px,100%);max-height:min(90dvh,850px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.6);overscroll-behavior:contain;animation:pop .16s ease-out}
+.dialog.wide{width:min(850px,100%)}
+@keyframes pop{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:none}}
+.dialog h2{font-size:17px;font-weight:700;margin:0 0 5px;color:#fff}
+.dialog p{color:var(--muted);margin:0 0 16px}
+.field{display:block;margin:10px 0}
+.field span{display:block;font-size:12px;color:var(--muted);margin:0 0 5px;font-weight:600}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.check{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:12px;margin:12px 0}
+.check input{accent-color:var(--blue);margin-top:2px}
+.dialogfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;flex-wrap:wrap}
+.dialogfoot button{border-radius:8px;font-weight:600}
+.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}
+.modalbody{color:var(--text)}
+.previewbox{background:#070709;border:1px solid var(--line);border-radius:12px;min-height:180px;max-height:65vh;display:grid;place-items:center;overflow:auto;padding:8px}
+.previewbox img,.previewbox video,.previewbox iframe{max-width:100%;max-height:62vh;border:0}
+.previewbox pre{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;max-height:60vh;overflow:auto;color:#ddd;margin:0}
+.mobileonly{display:none}
+#fileInput{display:none}
+
+/* Unified SVG icon system */
+.ui-icon{width:18px;height:18px;display:inline-block;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ui-icon path,.ui-icon circle,.ui-icon rect,.ui-icon line,.ui-icon polyline,.ui-icon polygon{vector-effect:non-scaling-stroke}
+button .ui-icon{margin-right:6px}
+button.iconbtn .ui-icon{margin:0;width:19px;height:19px}
+.fileico .ui-icon{width:21px;height:21px}
+.bigico .ui-icon{width:32px;height:32px}
+.icon-dot{fill:currentColor;stroke:none}
+
+/* Connect overlay (fixed, non-scrolling) */
+html.connect-open,body.connect-open{width:100%;height:100%;min-height:0;overflow:hidden!important;overscroll-behavior:none;position:fixed;inset:0}
+#connectOverlay{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden;overscroll-behavior:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#connectOverlay .dialog{width:min(520px,100%);max-height:100%;height:auto;overflow:auto;padding:22px 22px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 24px 70px rgba(0,0,0,.72);animation:connectAppear .2s ease-out;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:0;align-content:center}
+@keyframes connectAppear{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+#connectOverlay .connect-logo{grid-column:1/-1;width:40px;height:40px;margin:0 0 12px;border:1px solid #3b3b3b;border-radius:11px;background:#1f1f1f;display:grid;place-items:center;color:var(--blue)}
+#connectOverlay .connect-logo svg{width:24px;height:24px}
+#connectOverlay .connect-title-row{grid-column:1/-1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#connectOverlay .connect-title-row h2{margin:0 0 5px;color:#fff;font-size:19px;font-weight:700}
+#connectOverlay .connect-title-row p{margin:0 0 10px;color:var(--muted);font-size:13px}
+#connectOverlay .help-connect{flex:none;width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid #3b3b3b;background:#1f1f1f;color:var(--blue);border-radius:10px}
+#connectOverlay .help-connect:hover{background:#292929;border-color:var(--blue)}
+#connectOverlay .formgrid{display:contents}
+#connectOverlay .field{min-width:0;margin:7px 0}
+#connectOverlay .field input{width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid #393939;border-radius:8px;background:#1f1f1f;color:#f4f4f4;transition:border-color .16s,box-shadow .16s}
+#connectOverlay .field input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(74,158,255,.13)}
+#connectOverlay .check{grid-column:1/-1;margin:9px 0;color:#aaa}
+#connectOverlay .error{grid-column:1/-1;color:#ff6b65}
+#connectOverlay .dialogfoot{grid-column:1/-1;margin-top:10px}
+#connectOverlay .dialogfoot button{min-height:40px;padding:9px 15px}
+#connectOverlay .dialogfoot button.primary{background:#fff;color:#111;border-color:#fff}
+#connectOverlay .dialogfoot button.primary:hover{background:#e8e8e8}
+#connectOverlay .dialogfoot button.ghost{background:#1f1f1f;border-color:#393939;color:#ddd}
+#connectOverlay .notice{grid-column:1/-1;border-top:1px solid #303030;padding-top:9px;margin-top:10px;color:#858585;font-size:10px;line-height:1.55}
+
+/* Guide */
+#modalDialog .guide-section{margin:16px 0;padding:14px;border:1px solid #333;border-radius:10px;background:#171717}
+#modalDialog .guide-section h3{font-size:14px;margin:0 0 8px;color:#fff}
+#modalDialog .guide-section p,#modalDialog .guide-section li{font-size:12px;line-height:1.55;color:#c5c5c5}
+#modalDialog .guide-section ol{padding-left:19px;margin:7px 0}
+#modalDialog .guide-code{display:block;white-space:pre;overflow:auto;background:#090909;border:1px solid #303030;border-radius:8px;padding:11px;color:#d7e5f7;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0}
+#modalDialog .guide-copy{margin-top:9px;font-size:12px}
+#modalDialog .guide-warning{color:#f0c674!important}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:760px){
+  .top{height:58px;padding:10px 12px;gap:8px}
+  .brand{width:32px;height:32px}.brand-mark{width:30px;height:30px}
+  .search{width:auto;flex:1;max-width:none}
+  .search input{padding:9px 9px 9px 32px;font-size:13px}
+  main{display:block;min-height:calc(100dvh - 58px)}
+  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
+  .nav{min-width:0;width:100%;height:48px;margin:0;padding:5px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border:0;border-radius:8px;background:transparent;color:#92939d;font-size:10px;line-height:1.2;white-space:nowrap}
+  .nav .ico{width:auto;font-size:19px;line-height:1.1}
+  .nav.active{background:rgba(74,158,255,.15);border-color:rgba(74,158,255,.25);color:var(--blue)}
+  .nav:active{transform:scale(.97)}
+  .sidebottom{display:none}
+  .content{padding:18px 13px calc(88px + env(safe-area-inset-bottom))}
+  .heading h1{font-size:19px}
+  .actions{width:100%;margin:10px 0 0}
+  .actions button{flex:1;min-height:42px}
+  /* Hide only "Размер" column, keep actions visible */
+  .table th:nth-child(3),.table td:nth-child(3){display:none}
+  .formgrid{grid-template-columns:1fr}
+  .dialog{padding:17px;border-radius:14px;max-height:calc(100dvh - 18px)}
+  .overlay{padding:9px;align-items:flex-start}
+  .gridfiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
+  .filecard{padding:11px}
+  .toolbar select{max-width:130px}
+  #connectOverlay{padding:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));align-items:center}
+  #connectOverlay .dialog{padding:18px 16px 15px;row-gap:0}
+  #connectOverlay .connect-logo{width:36px;height:36px;margin-bottom:9px}
+  #connectOverlay .connect-title-row h2{font-size:18px}
+  #connectOverlay .connect-title-row p{font-size:12px;margin-bottom:7px}
+  #connectOverlay .field{margin:5px 0}
+  #connectOverlay .field span{font-size:11px;margin-bottom:4px}
+  #connectOverlay .field input{min-height:37px;padding:7px 9px;font-size:13px}
+  #connectOverlay .check{font-size:11px;margin:7px 0}
+  #connectOverlay .notice{font-size:9px;line-height:1.35;margin-top:8px;padding-top:7px}
+}
+@media(max-width:380px){
+  .brand{width:30px;height:30px}.brand-mark{width:28px;height:28px}
+  .search input{font-size:12px}
+  .nav{font-size:9px}.nav .ico{font-size:18px}
+  .content{padding-left:11px;padding-right:11px}
+}
+@media(max-height:700px){
+  .overlay{align-items:flex-start;padding:8px}
+  .dialog{padding:15px;max-height:calc(100dvh - 16px)}
+  .dialog p{margin-bottom:10px}
+  .field{margin:7px 0}
+  .dialogfoot{margin-top:12px}
+}
+@media(max-height:620px){
+  #connectOverlay .dialog{padding:12px 15px}
+  #connectOverlay .connect-logo{display:none}
+  #connectOverlay .connect-title-row p{margin-bottom:5px}
+  #connectOverlay .field{margin:3px 0}
+  #connectOverlay .field input{min-height:34px}
+  #connectOverlay .check{margin:5px 0}
+  #connectOverlay .notice{display:none}
+  #connectOverlay .dialogfoot{margin-top:6px}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">◈ <span>Cloud</span></div><div class="search"><input id="search" type="search" placeholder="Поиск файлов…" aria-label="Поиск файлов"></div><button class="iconbtn ghost" id="settingsBtn" title="Настройки подключения">⚙</button></header>
-<main><aside><button class="nav active" data-view="files"><span class="ico">▦</span> Файлы</button><button class="nav" data-view="buckets"><span class="ico">▣</span> Бакеты</button><button class="nav" data-view="favorites"><span class="ico">☆</span> Избранное</button><div class="sidebottom">S3-compatible storage manager<br>Ваши данные остаются в вашем хранилище.</div></aside>
-<section class="content"><div class="heading"><h1 id="pageTitle">Мои файлы</h1><span class="status" id="connStatus">Не подключено</span><div class="actions"><button id="newFolder">＋ Папка</button><button id="uploadBtn" class="primary">↑ Загрузить</button><input id="fileInput" type="file" multiple></div></div><div class="crumb" id="crumb">Подключитесь к S3, чтобы увидеть содержимое.</div><div class="toolbar" id="toolbar"><span class="muted" id="itemCount"></span><span class="spacer"></span><button id="viewToggle" class="ghost" title="Вид">▤ Список</button><select id="sortSelect" aria-label="Сортировка"><option value="name">По имени</option><option value="size">По размеру</option><option value="date">По дате</option></select></div><div id="bulkbar" class="toolbar hidden"><span id="selectedCount" class="muted"></span><span class="spacer"></span><button id="bulkDownload">Скачать</button><button id="bulkDelete" class="danger">Удалить</button><button id="clearSelection" class="ghost">Снять выделение</button></div><div class="dropzone" id="dropzone">Отпустите файлы, чтобы загрузить их в текущую папку</div><div id="listing"><div class="empty"><b>Ваше хранилище</b>Подключитесь к S3 через настройки.</div></div><div id="progresslist" class="progresslist"></div><div class="notice">Cloud · файлы передаются напрямую между браузером и S3 endpoint.</div></section></main>
-<div class="overlay" id="connectOverlay"><form class="dialog" id="connectForm"><h2>Подключение к S3</h2><p>Введите параметры вашего S3-хранилища.</p><label class="field"><span>S3 Endpoint</span><input id="endpoint" placeholder="https://s3.example.com" required></label><div class="formgrid"><label class="field"><span>Region</span><input id="region" placeholder="us-east-1" required></label><label class="field"><span>Bucket (необязательно)</span><input id="bucket" placeholder="Имя бакета"></label></div><label class="field"><span>Access Key ID</span><input id="access" autocomplete="username" required></label><label class="field"><span>Secret Access Key</span><input id="secret" type="password" autocomplete="current-password" required></label><label class="check"><input id="remember" type="checkbox"> Сохранить параметры в LocalStorage (включая Secret Key)</label><div class="error" id="formError"></div><div class="dialogfoot"><button type="button" class="ghost" id="cancelConnect">Отмена</button><button class="primary" id="connectSubmit">Подключиться</button></div><div class="notice">Ключи хранятся в LocalStorage этого браузера в открытом виде. Используйте отдельные S3-ключи с минимальными правами и не работайте с недоверенных устройств.</div></form></div>
-<div class="overlay hidden" id="modalOverlay"><div class="dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialoghead"><h2 id="modalTitle"></h2><button class="iconbtn ghost" id="modalX" aria-label="Закрыть">×</button></div><div id="modalBody" class="modalbody"></div><div class="dialogfoot" id="modalFoot"></div></div></div>
+
+<header class="top">
+  <div class="brand" aria-label="Логотип Cloud">
+    <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="Иконка облачного хранилища" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 16.2a5.8 5.8 0 0 0-11.4-1.5A5.2 5.2 0 0 0 9 25h11a4.4 4.4 0 0 0 0-8.8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 25v-8m-3-3 3-3 3 3" fill="none" stroke="#4a9eff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="search">
+    <svg class="search-icon ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="search" type="search" placeholder="Поиск файлов…" aria-label="Поиск файлов" onchange="if(this.oninput)this.oninput()">
+  </div>
+  <button class="iconbtn ghost" id="settingsBtn" title="Настройки подключения" aria-label="Настройки подключения">
+    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.5-1.1 1.7 1.7 0 0 0-1.5 1.1l-.1.2H6l-.1-.2a1.7 1.7 0 0 0-1.5-1.1 1.7 1.7 0 0 0-1.5 1.1l-.1.2-1.7-2.9.1-.1A1.7 1.7 0 0 0 1.5 15l-.1-.2v-3.4l.2-.1a1.7 1.7 0 0 0 1.1-1.5 1.7 1.7 0 0 0-1.1-1.5l-.2-.1 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.1l.2-.1h3.4l.1.2a1.7 1.7 0 0 0 1.5 1.1 1.7 1.7 0 0 0 1.5-1.1l.1-.2h3.4l.1.2a1.7 1.7 0 0 0 1.5 1.1 1.7 1.7 0 0 0 1.5-1.1l.1-.2 1.7 2.9-.1.1a1.7 1.7 0 0 0-.3 1.9l.1.2v3.4z"/></svg>
+  </button>
+</header>
+
+<main>
+  <aside>
+    <button class="nav active" data-view="files">
+      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+      Файлы
+    </button>
+    <button class="nav" data-view="buckets">
+      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 8.5h18M8 13h8"/></svg></span>
+      Бакеты
+    </button>
+    <button class="nav" data-view="favorites">
+      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></span>
+      Избранное
+    </button>
+    <div class="sidebottom">S3-compatible storage manager<br>Ваши данные остаются в вашем хранилище.</div>
+  </aside>
+
+  <section class="content">
+    <div class="heading">
+      <h1 id="pageTitle">Мои файлы</h1>
+      <span class="status" id="connStatus">Не подключено</span>
+      <div class="actions">
+        <button id="newFolder">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v7m-3.5-3.5h7"/></svg>
+          Папка
+        </button>
+        <button id="uploadBtn" class="primary">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 16V4m-4.5 4.5L12 4l4.5 4.5"/><path d="M4 16v4h16v-4"/></svg>
+          Загрузить
+        </button>
+        <input id="fileInput" type="file" multiple>
+      </div>
+    </div>
+
+    <div class="crumb" id="crumb">Подключитесь к S3, чтобы увидеть содержимое.</div>
+
+    <div class="toolbar" id="toolbar">
+      <span class="muted" id="itemCount"></span>
+      <span class="spacer"></span>
+      <button id="viewToggle" class="ghost" title="Вид">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><path d="M3 5h.01M3 12h.01M3 19h.01"/></svg>
+        Список
+      </button>
+      <select id="sortSelect" aria-label="Сортировка">
+        <option value="name">По имени</option>
+        <option value="size">По размеру</option>
+        <option value="date">По дате</option>
+      </select>
+    </div>
+
+    <div id="bulkbar" class="toolbar hidden">
+      <span id="selectedCount" class="muted"></span>
+      <span class="spacer"></span>
+      <button id="bulkDownload">Скачать</button>
+      <button id="bulkDelete" class="danger">Удалить</button>
+      <button id="clearSelection" class="ghost">Снять выделение</button>
+    </div>
+
+    <div class="dropzone" id="dropzone">Отпустите файлы, чтобы загрузить их в текущую папку</div>
+
+    <div id="listing"><div class="empty"><b>Ваше хранилище</b>Подключитесь к S3 через настройки.</div></div>
+    <div id="progresslist" class="progresslist"></div>
+    <div class="notice">Файлы передаются напрямую между браузером и S3 endpoint.</div>
+  </section>
+</main>
+
+<!-- Connect overlay -->
+<div class="overlay" id="connectOverlay">
+  <form class="dialog" id="connectForm">
+    <div class="connect-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 18.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9a4.8 4.8 0 0 0 1 9.5Z"/>
+        <path d="m9 13 3-3 3 3m-3-3v8"/>
+      </svg>
+    </div>
+    <div class="connect-title-row">
+      <div>
+        <h2>Подключение к S3</h2>
+        <p>Введите параметры вашего S3-хранилища.</p>
+      </div>
+      <button type="button" class="help-connect" id="connectionHelp" aria-label="Инструкция по подключению" title="Как подключиться">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.2"/>
+          <path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 2.7"/>
+          <path d="M12 16.9h.01"/>
+        </svg>
+      </button>
+    </div>
+
+    <label class="field"><span>S3 Endpoint</span><input id="endpoint" placeholder="https://s3.example.com" required></label>
+
+    <div class="formgrid">
+      <label class="field"><span>Region</span><input id="region" placeholder="us-east-1" required></label>
+      <label class="field"><span>Bucket (необязательно)</span><input id="bucket" placeholder="Имя бакета"></label>
+    </div>
+
+    <label class="field"><span>Access Key ID</span><input id="access" autocomplete="username" required></label>
+    <label class="field"><span>Secret Access Key</span><input id="secret" type="password" autocomplete="current-password" required></label>
+
+    <label class="check"><input id="remember" type="checkbox"> Сохранить параметры в LocalStorage (включая Secret Key)</label>
+
+    <div class="error" id="formError"></div>
+
+    <div class="dialogfoot">
+      <button type="button" class="ghost" id="cancelConnect">Отмена</button>
+      <button class="primary" id="connectSubmit">Подключиться</button>
+    </div>
+
+    <div class="notice">Ключи хранятся в LocalStorage этого браузера в открытом виде. Используйте отдельные S3-ключи с минимальными правами и не работайте с недоверенных устройств.</div>
+  </form>
+</div>
+
+<!-- Generic modal -->
+<div class="overlay hidden" id="modalOverlay">
+  <div class="dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dialoghead">
+      <h2 id="modalTitle"></h2>
+      <button class="iconbtn ghost" id="modalX" aria-label="Закрыть">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="modalBody" class="modalbody"></div>
+    <div class="dialogfoot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script type="module">
 import {S3Client,ListBucketsCommand,ListObjectsV2Command,PutObjectCommand,DeleteObjectCommand,DeleteObjectsCommand,CopyObjectCommand,GetObjectCommand} from 'https://cdn.jsdelivr.net/npm/@aws-sdk/client-s3@3.750.0/+esm';
 import {getSignedUrl} from 'https://cdn.jsdelivr.net/npm/@aws-sdk/s3-request-presigner@3.750.0/+esm';
-const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let client=null,cfg=null,currentBucket='',prefix='',objects=[],allBuckets=[],activeView='files',layout='list',selected=new Set(),favorites=new Set(JSON.parse(localStorage.getItem('cloud-favorites')||'[]'));
-const lock=()=>document.body.classList.add('modal-open'),unlock=()=>{if($('connectOverlay').classList.contains('hidden')&&$('modalOverlay').classList.contains('hidden'))document.body.classList.remove('modal-open')};
-function showConnect(){ $('connectOverlay').classList.remove('hidden');lock();$('cancelConnect').classList.toggle('hidden',!client); }
-function hideConnect(){ $('connectOverlay').classList.add('hidden');unlock(); }
-function loadSaved(){try{const x=JSON.parse(localStorage.getItem('tw-s3-config')||'null');if(x){$('endpoint').value=x.endpoint||'';$('region').value=x.region||'';$('bucket').value=x.bucket||'';$('access').value=x.access||'';$('secret').value=x.secret||'';$('remember').checked=true;}}catch{}}
-function makeClient(){const endpoint=$('endpoint').value.trim(),region=$('region').value.trim(),accessKeyId=$('access').value.trim(),secretAccessKey=$('secret').value,bucket=$('bucket').value.trim();if(!endpoint||!region||!accessKeyId||!secretAccessKey)throw Error('Заполните Endpoint, Region, Access Key и Secret Key.');let u;try{u=new URL(endpoint)}catch{throw Error('Укажите корректный Endpoint с https:// или http://')}if(!['https:','http:'].includes(u.protocol))throw Error('Endpoint должен начинаться с https:// или http://');if(u.username||u.password||u.search||u.hash)throw Error('Endpoint не должен содержать логин, пароль, параметры или #.');const cleanEndpoint=u.href.replace(/\/+$/,'');cfg={endpoint:cleanEndpoint,region,accessKeyId,secretAccessKey,bucket};client=new S3Client({region,endpoint:cfg.endpoint,forcePathStyle:true,credentials:{accessKeyId,secretAccessKey},maxAttempts:2});}
-function setError(s){$('formError').textContent=s||''}
-function setStatus(s){$('connStatus').textContent=s}
-function modal({title,body='',fields=[],confirmText='Сохранить',danger=false,wide=false}){return new Promise(resolve=>{const ov=$('modalOverlay'),dlg=$('modalDialog');$('modalTitle').textContent=title;dlg.classList.toggle('wide',wide);$('modalBody').innerHTML=body;for(const f of fields){const wrap=document.createElement('label');wrap.className='field';wrap.innerHTML=`<span>${esc(f.label)}</span><input id="modalField${fields.indexOf(f)}" type="${f.type||'text'}" value="${esc(f.value||'')}" placeholder="${esc(f.placeholder||'')}" ${f.required?'required':''}>`;$('modalBody').append(wrap)}$('modalFoot').innerHTML=`<button type="button" class="ghost" data-close>Отмена</button><button type="button" class="${danger?'danger':'primary'}" id="modalConfirm">${esc(confirmText)}</button>`;ov.classList.remove('hidden');lock();const close=v=>{ov.classList.add('hidden');unlock();ov.onclick=null;$('modalX').onclick=null;$('modalFoot').innerHTML='';resolve(v)};ov.onclick=e=>{if(e.target===ov)close(null)};$('modalX').onclick=()=>close(null);$('modalFoot').querySelector('[data-close]').onclick=()=>close(null);$('modalConfirm').onclick=()=>{const vals=fields.map((f,i)=>$(`modalField${i}`).value);if(fields.some((f,i)=>f.required&&!vals[i].trim()))return;close(fields.length?vals:true)};if(fields.length)$('modalField0').focus();});}
-async function notify(title,message){await modal({title,body:`<p>${esc(message)}</p>`,confirmText:'Понятно'});}
-async function askDelete(title,message){return await modal({title,body:`<p>${esc(message)}</p>`,confirmText:'Удалить',danger:true})===true}
-async function refreshBuckets(){setStatus('Проверка списка бакетов…');try{const r=await client.send(new ListBucketsCommand({}));allBuckets=r.Buckets||[];setStatus('Подключено');activeView='buckets';currentBucket='';prefix='';renderBuckets();setNav();}catch(err){throw new Error(explainS3Error(err,'Не удалось получить список бакетов. Если ключ имеет доступ только к одному бакету, укажите его имя в поле Bucket. Для просмотра всех бакетов требуется право s3:ListAllMyBuckets.'));}}
-function explainS3Error(err,context='Ошибка S3'){const name=err?.name||'Ошибка';const code=err?.Code||err?.code||name;const status=err?.$metadata?.httpStatusCode||err?.statusCode;const requestId=err?.$metadata?.requestId;const raw=String(err?.message||err||'Неизвестная ошибка');if(/Failed to fetch|Load failed|NetworkError|fetch failed/i.test(raw))return 'Браузер не смог получить ответ от S3 Endpoint (Load failed). Возможные причины: CORS/preflight на стороне бакета или endpoint, недоступный адрес, TLS/сертификат или блокировка сети. Проверьте Endpoint и CORS именно у указанного бакета. Подробность браузера: '+raw;let out=context+': '+code+(status?' (HTTP '+status+')':'')+'. '+raw;if(requestId)out+=' Request ID: '+requestId;return out;}
-function setNav(){document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===activeView));}
-function renderBuckets(){ $('pageTitle').textContent='Бакеты';$('crumb').textContent='Все доступные бакеты';$('toolbar').classList.add('hidden');$('bulkbar').classList.add('hidden');$('listing').innerHTML=allBuckets.length?`<div class="gridfiles">${allBuckets.map(b=>`<div class="filecard" data-bucket="${esc(b.Name)}"><div class="bigico">▣</div><div class="fname">${esc(b.Name)}</div><div class="meta">Создан ${b.CreationDate?new Date(b.CreationDate).toLocaleDateString():'—'}</div></div>`).join('')}</div>`:'<div class="empty"><b>Бакеты не найдены</b>В аккаунте нет доступных бакетов.</div>'; $('listing').querySelectorAll('[data-bucket]').forEach(el=>el.onclick=()=>openBucket(el.dataset.bucket));}
-async function openBucket(name){currentBucket=name;prefix='';activeView='files';selected.clear();await refreshObjects();setNav();}
-async function refreshObjects(){if(!currentBucket)return;setStatus('Загрузка…');let token,rows=[];do{const r=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:prefix,Delimiter:'/',ContinuationToken:token}));rows.push(...(r.CommonPrefixes||[]).map(x=>({kind:'folder',key:x.Prefix})),...(r.Contents||[]).filter(x=>x.Key!==prefix).map(x=>({kind:'file',...x})));token=r.IsTruncated?r.NextContinuationToken:null;}while(token);objects=rows;selected.clear();setStatus('Подключено');renderObjects();}
-function fileIcon(n){const x=n.split('.').pop().toLowerCase();return ({jpg:'🖼',jpeg:'🖼',png:'🖼',gif:'🖼',webp:'🖼',svg:'🖼',pdf:'📕',zip:'🗜',rar:'🗜',mp4:'🎬',webm:'🎬',mov:'🎬',mp3:'🎵',wav:'🎵',txt:'📄',md:'📄',doc:'📄',docx:'📄',json:'{ }',js:'📜',html:'🌐',csv:'▤'})[x]||'📄'}
-function formatSize(n){if(n==null)return '—';if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB'}
-function visibleRows(){const q=$('search').value.toLowerCase(),sort=$('sortSelect').value;let a=objects.filter(o=>(o.kind==='folder'?o.key.slice(prefix.length).replace(/\/$/,''):o.key.slice(prefix.length)).toLowerCase().includes(q));if(activeView==='favorites')a=a.filter(o=>favorites.has(currentBucket+'/'+o.key));a.sort((x,y)=>{if(x.kind!==y.kind)return x.kind==='folder'?-1:1;if(sort==='size')return (y.Size||0)-(x.Size||0);if(sort==='date')return new Date(y.LastModified||0)-new Date(x.LastModified||0);return x.key.localeCompare(y.key,undefined,{numeric:true,sensitivity:'base'});});return a;}
-function renderObjects(){ $('pageTitle').textContent=currentBucket||'Мои файлы';$('crumb').innerHTML=`<button id="toBuckets">Бакеты</button> / ${esc(currentBucket)}${prefix?` / ${prefix.split('/').filter(Boolean).map((p,i)=>`<button data-crumb="${esc(prefix.split('/').slice(0,i+1).join('/')+'/')}">${esc(p)}</button>`).join(' / ')}`:''}`;$('toBuckets').onclick=refreshBuckets;$('crumb').querySelectorAll('[data-crumb]').forEach(b=>b.onclick=()=>{prefix=b.dataset.crumb;refreshObjects()});$('toolbar').classList.remove('hidden');const rows=visibleRows();$('itemCount').textContent=`${rows.length} объектов`;$('bulkbar').classList.toggle('hidden',selected.size===0);$('selectedCount').textContent=`Выбрано: ${selected.size}`;if(!rows.length){$('listing').innerHTML=`<div class="empty"><b>${activeView==='favorites'?'Избранное пока пусто':'Здесь пока пусто'}</b>${activeView==='favorites'?'Добавляйте файлы в избранное через меню действий.':'Загрузите файл или создайте папку.'}</div>`;return;}if(layout==='grid'){$('listing').innerHTML=`<div class="gridfiles">${rows.map((o,i)=>{const key=o.key,name=o.kind==='folder'?key.slice(prefix.length).replace(/\/$/,''):key.slice(prefix.length),id=esc(key),fav=favorites.has(currentBucket+'/'+key);return `<div class="filecard ${selected.has(key)?'selected':''}" data-card="${i}" data-key="${id}"><input class="pick" type="checkbox" data-select="${id}" ${selected.has(key)?'checked':''} aria-label="Выбрать"><div class="bigico">${o.kind==='folder'?'📁':fileIcon(name)}</div><div class="fname">${esc(name)}</div><div class="meta">${o.kind==='folder'?'Папка':formatSize(o.Size)}</div><div class="meta">${fav?'★ В избранном':' '}</div><button class="iconbtn ghost" data-menu="${id}" title="Действия">⋯</button></div>`}).join('')}</div>`;}else{$('listing').innerHTML=`<table class="table"><thead><tr><th><input type="checkbox" id="selectAll" aria-label="Выбрать всё"></th><th>Имя</th><th>Размер</th><th>Изменён</th><th></th></tr></thead><tbody>${rows.map((o,i)=>{const name=o.kind==='folder'?o.key.slice(prefix.length).replace(/\/$/,''):o.key.slice(prefix.length),key=esc(o.key);return `<tr><td><input type="checkbox" data-select="${key}" ${selected.has(o.key)?'checked':''}></td><td><div class="name"><span class="fileico">${o.kind==='folder'?'📁':fileIcon(name)}</span>${o.kind==='folder'?`<button class="ghost filename" data-open="${i}">${esc(name)}</button>`:`<button class="ghost filename" data-preview="${i}">${esc(name)}</button>`}${favorites.has(currentBucket+'/'+o.key)?'<span class="muted">★</span>':''}</div></td><td class="muted">${o.kind==='folder'?'—':formatSize(o.Size)}</td><td class="muted">${o.LastModified?new Date(o.LastModified).toLocaleString():'—'}</td><td class="right"><button class="iconbtn ghost" data-menu="${key}" aria-label="Действия">⋯</button></td></tr>`}).join('')}</tbody></table>`;const all=$('selectAll');if(all)all.onchange=()=>{selected=all.checked?new Set(rows.map(o=>o.key)):new Set();renderObjects();};$('listing').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{prefix=rows[+b.dataset.open].key;activeView='files';refreshObjects()});$('listing').querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>preview(rows[+b.dataset.preview]));}
-$('listing').querySelectorAll('[data-select]').forEach(c=>c.onchange=()=>{const k=c.dataset.select;c.checked?selected.add(k):selected.delete(k);renderObjects()});$('listing').querySelectorAll('[data-menu]').forEach(b=>b.onclick=e=>{e.stopPropagation();itemMenu(rows.find(o=>o.key===b.dataset.menu))});$('listing').querySelectorAll('[data-card]').forEach(c=>c.ondblclick=()=>{const o=rows[+c.dataset.card];if(o.kind==='folder'){prefix=o.key;activeView='files';refreshObjects()}else preview(o)});$('listing').querySelectorAll('[data-card]').forEach(c=>c.onclick=e=>{if(e.target.closest('button,input'))return;const o=rows[+c.dataset.card];if(selected.has(o.key))selected.delete(o.key);else selected.add(o.key);renderObjects()});}
-async function signed(o,expires=3600){return getSignedUrl(client,new GetObjectCommand({Bucket:currentBucket,Key:o.key}),{expiresIn:expires});}
-async function preview(o){const url=await signed(o),name=o.key.split('/').pop(),ext=name.split('.').pop().toLowerCase();let body='';if(['png','jpg','jpeg','gif','webp','svg','avif'].includes(ext))body=`<div class="previewbox"><img src="${url}" alt="${esc(name)}"></div>`;else if(['mp4','webm','mov'].includes(ext))body=`<div class="previewbox"><video src="${url}" controls autoplay></video></div>`;else if(['mp3','wav','ogg','m4a'].includes(ext))body=`<div class="previewbox"><audio src="${url}" controls></audio></div>`;else if(ext==='pdf')body=`<div class="previewbox"><iframe src="${url}" title="${esc(name)}" style="width:100%;height:62vh"></iframe></div>`;else if(['txt','md','json','csv','xml','html','css','js','log'].includes(ext)){body='<div class="previewbox">Загрузка текста…</div>';const res=await fetch(url);const txt=await res.text();body=`<div class="previewbox"><pre>${esc(txt.slice(0,500000))}${txt.length>500000?'\n… Файл обрезан для предпросмотра':''}</pre></div>`;}else body='<p>Предпросмотр для этого формата недоступен. Можно скачать файл.</p>';const action=await modal({title:name,body,wide:true,confirmText:'Скачать'});if(action){const a=document.createElement('a');a.href=url;a.download=name;a.target='_blank';a.click();}}
 
-// Action sheet with custom modal buttons (no browser-native prompt/alert/confirm).
-async function showActions(o){
- const key=o.key,name=key.split('/').filter(Boolean).pop(),folder=o.kind==='folder',favKey=currentBucket+'/'+key;
- const ov=$('modalOverlay');$('modalTitle').textContent=name;$('modalDialog').classList.remove('wide');
- $('modalBody').innerHTML=`<p>${folder?'Папка':'Файл'} · ${folder?'':formatSize(o.Size)}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button data-action="${folder?'open':'preview'}">${folder?'Открыть':'Предпросмотр'}</button><button data-action="download">Скачать</button><button data-action="rename">Переименовать</button><button data-action="favorite">${favorites.has(favKey)?'Убрать из избранного':'В избранное'}</button><button data-action="link">Копировать ссылку</button><button class="danger" data-action="delete">Удалить</button></div>`;
- $('modalFoot').innerHTML='<button type="button" class="ghost" id="actionDone">Закрыть</button>';ov.classList.remove('hidden');lock();
- const close=()=>{ov.classList.add('hidden');unlock();};$('modalX').onclick=close;$('actionDone').onclick=close;ov.onclick=e=>{if(e.target===ov)close();};
- $('modalBody').querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{const act=b.dataset.action;close();if(act==='open'&&folder){prefix=key;activeView='files';await refreshObjects();}if(act==='preview'&&!folder)await preview(o);if(act==='download')await downloadObject(o);if(act==='rename')await renameObject(o);if(act==='favorite'){favorites.has(favKey)?favorites.delete(favKey):favorites.add(favKey);localStorage.setItem('cloud-favorites',JSON.stringify([...favorites]));renderObjects();}if(act==='link')await createLink(o);if(act==='delete')await deleteObject(o);});
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
+
+let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
+let activeView = 'files', layout = 'list', selected = new Set();
+let favorites = new Set((() => {
+  try { const v = JSON.parse(localStorage.getItem('cloud-favorites') || '[]'); return Array.isArray(v) ? v : []; }
+  catch { return []; }
+})());
+
+const lock = () => document.body.classList.add('modal-open');
+const unlock = () => {
+  if ($('connectOverlay').classList.contains('hidden') && $('modalOverlay').classList.contains('hidden'))
+    document.body.classList.remove('modal-open');
+};
+
+function setConnectOpen(open) {
+  document.documentElement.classList.toggle('connect-open', open);
+  document.body.classList.toggle('connect-open', open);
 }
-async function downloadObject(o){const url=await signed(o),a=document.createElement('a');a.href=url;a.download=o.key.split('/').pop();a.target='_blank';a.click();}
-async function createLink(o){const v=await modal({title:'Временная ссылка',body:'<p>Ссылка будет действовать выбранное количество времени.</p>',fields:[{label:'Срок действия (секунд)',value:'3600',type:'number',required:true}],confirmText:'Создать'});if(!v)return;const sec=Math.max(60,Math.min(604800,Number(v[0])||3600));const url=await signed(o,sec);try{await navigator.clipboard.writeText(url);await notify('Ссылка скопирована',`Ссылка действует ${sec} секунд.`)}catch{await modal({title:'Временная ссылка',body:`<label class="field"><span>Скопируйте ссылку</span><input id="copyUrl" value="${esc(url)}"></label>`,confirmText:'Закрыть'});}}
-async function renameObject(o){const old=o.key.split('/').filter(Boolean).pop(),v=await modal({title:'Переименовать',fields:[{label:'Новое имя',value:old,required:true}],confirmText:'Переименовать'});if(!v||!v[0].trim()||v[0].trim()===old)return;const next=v[0].trim().replace(/[\\/]/g,'');const dest=prefix+next+(o.kind==='folder'?'/':'');if(o.kind==='folder'){let token,items=[];do{const res=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:o.key,ContinuationToken:token}));items.push(...(res.Contents||[]));token=res.IsTruncated?res.NextContinuationToken:null;}while(token);for(const x of items){const newKey=dest+x.Key.slice(o.key.length);await client.send(new CopyObjectCommand({Bucket:currentBucket,Key:newKey,CopySource:encodeURIComponent(currentBucket+'/'+x.Key).replace(/%2F/g,'/')}));}await deleteKeys(items.map(x=>x.Key));}else{await client.send(new CopyObjectCommand({Bucket:currentBucket,Key:dest,CopySource:encodeURIComponent(currentBucket+'/'+o.key).replace(/%2F/g,'/')}));await client.send(new DeleteObjectCommand({Bucket:currentBucket,Key:o.key}));}await refreshObjects();}
-async function deleteKeys(keys){for(let i=0;i<keys.length;i+=1000){await client.send(new DeleteObjectsCommand({Bucket:currentBucket,Delete:{Objects:keys.slice(i,i+1000).map(Key=>({Key})),Quiet:true}}));}}
-async function deleteObject(o){if(!await askDelete('Удалить объект?',o.kind==='folder'?'Будут удалены все объекты внутри папки. Это действие необратимо.':'Файл будет безвозвратно удалён.'))return;if(o.kind==='folder'){let token,keys=[];do{const r=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:o.key,ContinuationToken:token}));keys.push(...(r.Contents||[]).map(x=>x.Key));token=r.IsTruncated?r.NextContinuationToken:null;}while(token);await deleteKeys(keys);}else await deleteKeys([o.key]);await refreshObjects();}
-async function createFolder(){if(!currentBucket)return notify('Нет бакета','Сначала откройте бакет.');const v=await modal({title:'Новая папка',fields:[{label:'Название папки',placeholder:'Новая папка',required:true}],confirmText:'Создать'});if(v&&v[0].trim()){const n=v[0].trim().replace(/^\/+|\/+$/g,'');await client.send(new PutObjectCommand({Bucket:currentBucket,Key:prefix+n+'/',Body:''}));await refreshObjects();}}
-function progressItem(name){const el=document.createElement('div');el.className='progressitem';el.innerHTML=`<div class="progresshead"><span>${esc(name)}</span><span class="pct">Подготовка…</span></div><div class="progressbar"><i></i></div>`;$('progresslist').prepend(el);return(p,t)=>{el.querySelector('i').style.width=p+'%';el.querySelector('.pct').textContent=t||p+'%';};}
-async function uploadFiles(files){
- if(!currentBucket)return notify('Нет бакета','Сначала откройте бакет.');
- for(const f of files){
-  const update=progressItem(f.name);
-  try{
-   const contentType=f.type||'application/octet-stream';
-   // Body не включаем в команду подписи: файл передаётся отдельно через XHR.
-   const cmd=new PutObjectCommand({Bucket:currentBucket,Key:prefix+f.name,ContentType:contentType});
-   const url=await getSignedUrl(client,cmd,{expiresIn:900});
-   await new Promise((resolve,reject)=>{
-    const xhr=new XMLHttpRequest();xhr.open('PUT',url);xhr.setRequestHeader('Content-Type',contentType);
-    xhr.upload.onprogress=e=>{if(e.lengthComputable)update(Math.round(e.loaded/e.total*100));};
-    xhr.onload=()=>xhr.status>=200&&xhr.status<300?resolve():reject(new Error(`HTTP ${xhr.status}${xhr.statusText?` ${xhr.statusText}`:''}: ${(xhr.responseText||'').slice(0,160)}`));
-    xhr.onerror=()=>reject(new Error('Ошибка сети или CORS. Проверьте CORS для PUT и заголовка Content-Type.'));
-    xhr.onabort=()=>reject(new Error('Загрузка отменена'));
-    xhr.send(f);
-   });
-   update(100,'Готово');
-  }catch(e){update(0,'Ошибка: '+(e.message||e));}
- }
- await refreshObjects();
+
+function showConnect() {
+  $('connectOverlay').classList.remove('hidden');
+  setConnectOpen(true);
+  lock();
+  $('cancelConnect').classList.remove('hidden');
 }
-$('connectForm').addEventListener('submit',async e=>{e.preventDefault();setError('');$('connectSubmit').disabled=true;$('connectSubmit').textContent='Подключение…';try{makeClient();if($('remember').checked)localStorage.setItem('tw-s3-config',JSON.stringify({endpoint:cfg.endpoint,region:cfg.region,bucket:cfg.bucket,access:cfg.accessKeyId,secret:cfg.secretAccessKey}));else localStorage.removeItem('tw-s3-config');if(cfg.bucket){setStatus('Проверка бакета…');try{await openBucket(cfg.bucket);}catch(err){throw new Error(explainS3Error(err,'Не удалось открыть бакет «'+cfg.bucket+'»'));}hideConnect();}else{await refreshBuckets();hideConnect();}}catch(err){setStatus('Ошибка');setError(err?.message||err?.name||String(err));}finally{$('connectSubmit').disabled=false;$('connectSubmit').textContent='Подключиться';}});
-$('settingsBtn').onclick=showConnect;$('cancelConnect').onclick=hideConnect;$('uploadBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{await uploadFiles([...e.target.files]);e.target.value='';};$('newFolder').onclick=createFolder;$('search').oninput=()=>{if(currentBucket)renderObjects()};$('sortSelect').onchange=()=>{if(currentBucket)renderObjects()};$('viewToggle').onclick=()=>{layout=layout==='list'?'grid':'list';$('viewToggle').textContent=layout==='list'?'▦ Сетка':'▤ Список';if(currentBucket)renderObjects()};$('bulkDownload').onclick=async()=>{for(const key of selected){const o=objects.find(x=>x.key===key);if(o&&o.kind==='file')await downloadObject(o);}};$('bulkDelete').onclick=async()=>{if(!selected.size)return;if(!await askDelete('Удалить выбранное?',`Будет удалено объектов: ${selected.size}. Папки удаляются вместе с содержимым.`))return;let keys=[];for(const k of selected){const o=objects.find(x=>x.key===k);if(o?.kind==='folder'){let token;do{const r=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:k,ContinuationToken:token}));keys.push(...(r.Contents||[]).map(x=>x.Key));token=r.IsTruncated?r.NextContinuationToken:null;}while(token);}else keys.push(k);}await deleteKeys([...new Set(keys)]);await refreshObjects();};$('clearSelection').onclick=()=>{selected.clear();renderObjects()};
-document.querySelectorAll('.nav').forEach(b=>b.onclick=async()=>{if(!client)return showConnect();activeView=b.dataset.view;setNav();if(activeView==='buckets')await refreshBuckets();else if(activeView==='files'){if(currentBucket)await refreshObjects();else await refreshBuckets();}else{if(!currentBucket){await refreshBuckets();return;}renderObjects();}});
-const dz=$('dropzone');document.addEventListener('dragover',e=>{e.preventDefault();if(currentBucket)dz.classList.add('show')});document.addEventListener('dragleave',e=>{if(e.relatedTarget===null)dz.classList.remove('show')});document.addEventListener('drop',async e=>{e.preventDefault();dz.classList.remove('show');if(e.dataTransfer?.files?.length)await uploadFiles([...e.dataTransfer.files]);});
-$('modalOverlay').addEventListener('keydown',e=>{if(e.key==='Escape')$('modalX').click()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modalOverlay').classList.contains('hidden'))$('modalX').click()});
-loadSaved();if($('remember').checked&&$('endpoint').value&&$('region').value&&$('access').value&&$('secret').value){showConnect();$('connectForm').requestSubmit();}else showConnect();
-</script></body></html>
+function hideConnect() {
+  $('connectOverlay').classList.add('hidden');
+  setConnectOpen(false);
+  unlock();
+}
+
+function toast(msg, ms = 2000) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), ms);
+}
+
+function loadSaved() {
+  try {
+    const x = JSON.parse(localStorage.getItem('tw-s3-config') || 'null');
+    if (x) {
+      $('endpoint').value = x.endpoint || '';
+      $('region').value = x.region || '';
+      $('bucket').value = x.bucket || '';
+      $('access').value = x.access || '';
+      $('secret').value = x.secret || '';
+      $('remember').checked = true;
+    }
+  } catch {}
+}
+
+function makeClient() {
+  const endpoint = $('endpoint').value.trim();
+  const region = $('region').value.trim();
+  const accessKeyId = $('access').value.trim();
+  const secretAccessKey = $('secret').value;
+  const bucket = $('bucket').value.trim();
+  if (!endpoint || !region || !accessKeyId || !secretAccessKey)
+    throw Error('Заполните Endpoint, Region, Access Key и Secret Key.');
+  let u;
+  try { u = new URL(endpoint); }
+  catch { throw Error('Укажите корректный Endpoint с https:// или http://'); }
+  if (!['https:', 'http:'].includes(u.protocol))
+    throw Error('Endpoint должен начинаться с https:// или http://');
+  if (u.username || u.password || u.search || u.hash)
+    throw Error('Endpoint не должен содержать логин, пароль, параметры или #.');
+  const cleanEndpoint = u.href.replace(/\/+$/, '');
+  cfg = {endpoint: cleanEndpoint, region, accessKeyId, secretAccessKey, bucket};
+  client = new S3Client({
+    region,
+    endpoint: cfg.endpoint,
+    forcePathStyle: true,
+    credentials: {accessKeyId, secretAccessKey},
+    maxAttempts: 2
+  });
+}
+
+function setError(s) { $('formError').textContent = s || ''; }
+function setStatus(s) { $('connStatus').textContent = s; }
+
+function explainS3Error(err, context = 'Ошибка S3') {
+  const name = err?.name || 'Ошибка';
+  const code = err?.Code || err?.code || name;
+  const status = err?.$metadata?.httpStatusCode || err?.statusCode;
+  const requestId = err?.$metadata?.requestId;
+  const raw = String(err?.message || err || 'Неизвестная ошибка');
+
+  if (/Failed to fetch|Load failed|NetworkError|fetch failed/i.test(raw)) {
+    return 'Браузер не смог получить ответ от S3 Endpoint (Load failed). Возможные причины: CORS/preflight на стороне бакета или endpoint, недоступный адрес, TLS/сертификат или блокировка сети. Проверьте Endpoint и CORS именно у указанного бакета. Подробность браузера: ' + raw;
+  }
+  if (code === 'SignatureDoesNotMatch' || /SignatureDoesNotMatch/i.test(raw)) {
+    return context + ': неверный Secret Access Key или регион. Проверьте ключи и Region.';
+  }
+  if (code === 'AccessDenied' || status === 403) {
+    return context + ': доступ запрещён (403). Проверьте права ключа на бакет (s3:ListBucket, s3:GetObject, s3:PutObject, s3:DeleteObject) и CORS.';
+  }
+  if (code === 'SlowDown' || status === 429) {
+    return context + ': сервер просит снизить частоту запросов (429). Повторите позже.';
+  }
+  if (code === 'RequestTimeout' || name === 'AbortError' || name === 'TimeoutError') {
+    return context + ': таймаут запроса. Проверьте сеть и доступность Endpoint.';
+  }
+  let out = context + ': ' + code + (status ? ' (HTTP ' + status + ')' : '') + '. ' + raw;
+  if (requestId) out += ' Request ID: ' + requestId;
+  return out;
+}
+
+/* Focus trap helper */
+function trapFocus(container) {
+  const get = () => [...container.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.offsetParent !== null);
+  const onKey = e => {
+    if (e.key !== 'Tab') return;
+    const f = get(); if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+  container.addEventListener('keydown', onKey);
+  return () => container.removeEventListener('keydown', onKey);
+}
+
+function modal({title, body = '', fields = [], confirmText = 'Сохранить', danger = false, wide = false}) {
+  return new Promise(resolve => {
+    const ov = $('modalOverlay'), dlg = $('modalDialog');
+    const prevFocus = document.activeElement;
+    $('modalTitle').textContent = title;
+    dlg.classList.toggle('wide', wide);
+    $('modalBody').innerHTML = body;
+    for (let i = 0; i < fields.length; i++) {
+      const f = fields[i];
+      const wrap = document.createElement('label');
+      wrap.className = 'field';
+      wrap.innerHTML = `<span>${esc(f.label)}</span><input id="modalField${i}" type="${f.type || 'text'}" value="${esc(f.value || '')}" placeholder="${esc(f.placeholder || '')}" ${f.required ? 'required' : ''}>`;
+      $('modalBody').append(wrap);
+    }
+    $('modalFoot').innerHTML = `<button type="button" class="ghost" data-close>Отмена</button><button type="button" class="${danger ? 'danger' : 'primary'}" id="modalConfirm">${esc(confirmText)}</button>`;
+    ov.classList.remove('hidden');
+    lock();
+    const release = trapFocus(dlg);
+
+    const close = v => {
+      release();
+      ov.classList.add('hidden');
+      unlock();
+      ov.onclick = null;
+      $('modalX').onclick = null;
+      $('modalFoot').innerHTML = '';
+      if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch {}
+      resolve(v);
+    };
+    ov.onclick = e => { if (e.target === ov) close(null); };
+    $('modalX').onclick = () => close(null);
+    $('modalFoot').querySelector('[data-close]').onclick = () => close(null);
+    $('modalConfirm').onclick = () => {
+      const vals = fields.map((f, i) => $(`modalField${i}`).value);
+      if (fields.some((f, i) => f.required && !vals[i].trim())) return;
+      close(fields.length ? vals : true);
+    };
+    if (fields.length) $('modalField0').focus();
+  });
+}
+
+async function notify(title, message) {
+  await modal({title, body: `<p>${esc(message)}</p>`, confirmText: 'Понятно'});
+}
+async function askDelete(title, message) {
+  return await modal({title, body: `<p>${esc(message)}</p>`, confirmText: 'Удалить', danger: true}) === true;
+}
+
+/* Icons */
+function svgIcon(type) {
+  const paths = {
+    star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.4 4.86 5.366.78a.53.53 0 0 1 .294.904l-3.883 3.785.917 5.345a.53.53 0 0 1-.77.56L12 16.005l-4.8 2.524a.53.53 0 0 1-.77-.56l.917-5.345L3.464 8.84a.53.53 0 0 1 .294-.904l5.366-.78z"/>',
+    folder: '<path d="M20 20a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-8l-2-3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+    pdf: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h2a2 2 0 1 1 0 4H8zm6 4v-4h1a2 2 0 1 1 0 4zm5-4h-2v4m0-2h2"/>',
+    archive: '<path d="m21 8-2-4H5L3 8"/><path d="M3 8h18v12H3z"/><path d="M10 12h4"/>',
+    video: '<path d="m16 13 5 3V8l-5 3"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+    audio: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6m6-16-4 20"/>',
+    file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/>',
+    'more-horizontal': '<circle class="icon-dot" cx="12" cy="12" r="1.4"/><circle class="icon-dot" cx="19" cy="12" r="1.4"/><circle class="icon-dot" cx="5" cy="12" r="1.4"/>',
+    check: '<path d="m5 12 5 5L20 7"/>',
+    'x': '<path d="m6 6 12 12M18 6 6 18"/>'
+  };
+  return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[type] || paths.file}</svg>`;
+}
+
+function fileIcon(n) {
+  const x = n.split('.').pop().toLowerCase();
+  let t = 'file';
+  if (['jpg','jpeg','png','gif','webp','svg','avif'].includes(x)) t = 'image';
+  else if (x === 'pdf') t = 'pdf';
+  else if (['zip','rar','7z','tar','gz'].includes(x)) t = 'archive';
+  else if (['mp4','webm','mov','mkv'].includes(x)) t = 'video';
+  else if (['mp3','wav','ogg','m4a'].includes(x)) t = 'audio';
+  else if (['json','js','html','css','xml','csv','md'].includes(x)) t = 'code';
+  return svgIcon(t);
+}
+
+function formatSize(n) {
+  if (n == null) return '—';
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+  if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+  return (n / 1073741824).toFixed(2) + ' GB';
+}
+
+async function refreshBuckets() {
+  setStatus('Проверка списка бакетов…');
+  try {
+    const r = await client.send(new ListBucketsCommand({}));
+    allBuckets = r.Buckets || [];
+    setStatus('Подключено');
+    activeView = 'buckets';
+    currentBucket = '';
+    prefix = '';
+    renderBuckets();
+    setNav();
+  } catch (err) {
+    throw new Error(explainS3Error(err, 'Не удалось получить список бакетов. Если ключ имеет доступ только к одному бакету, укажите его имя в поле Bucket. Для просмотра всех бакетов требуется право s3:ListAllMyBuckets.'));
+  }
+}
+
+function setNav() {
+  document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === activeView));
+}
+
+function renderBuckets() {
+  $('pageTitle').textContent = 'Бакеты';
+  $('crumb').textContent = 'Все доступные бакеты';
+  $('toolbar').classList.add('hidden');
+  $('bulkbar').classList.add('hidden');
+  $('listing').innerHTML = allBuckets.length
+    ? `<div class="gridfiles">${allBuckets.map(b => `
+        <div class="filecard" data-bucket="${esc(b.Name)}">
+          <div class="bigico">${svgIcon('archive')}</div>
+          <div class="fname">${esc(b.Name)}</div>
+          <div class="meta">Создан ${b.CreationDate ? new Date(b.CreationDate).toLocaleDateString() : '—'}</div>
+        </div>`).join('')}</div>`
+    : '<div class="empty"><b>Бакеты не найдены</b>В аккаунте нет доступных бакетов.</div>';
+  $('listing').querySelectorAll('[data-bucket]').forEach(el => {
+    el.onclick = () => openBucket(el.dataset.bucket);
+  });
+}
+
+async function openBucket(name) {
+  currentBucket = name;
+  prefix = '';
+  activeView = 'files';
+  selected.clear();
+  await refreshObjects();
+  setNav();
+}
+
+async function refreshObjects() {
+  if (!currentBucket) return;
+  setStatus('Загрузка…');
+  try {
+    let token, rows = [];
+    do {
+      const r = await client.send(new ListObjectsV2Command({
+        Bucket: currentBucket, Prefix: prefix, Delimiter: '/', ContinuationToken: token
+      }));
+      rows.push(
+        ...(r.CommonPrefixes || [])
+          .filter(x => typeof x?.Prefix === 'string' && x.Prefix.length)
+          .map(x => ({kind: 'folder', key: x.Prefix})),
+        ...(r.Contents || [])
+          .filter(x => typeof x?.Key === 'string' && x.Key !== prefix)
+          .map(x => ({kind: 'file', ...x, key: x.Key}))
+      );
+      token = r.IsTruncated ? r.NextContinuationToken : null;
+    } while (token);
+    objects = rows;
+    selected.clear();
+    setStatus('Подключено');
+    renderObjects();
+  } catch (err) {
+    setStatus('Ошибка');
+    throw new Error(explainS3Error(err, 'Не удалось загрузить содержимое бакета'));
+  }
+}
+
+function visibleRows() {
+  const q = $('search').value.toLowerCase();
+  const sort = $('sortSelect').value;
+  let a = objects.filter(o => {
+    const name = (o.kind === 'folder' ? o.key.slice(prefix.length).replace(/\/$/, '') : o.key.slice(prefix.length)).toLowerCase();
+    return name.includes(q);
+  });
+  if (activeView === 'favorites') {
+    a = a.filter(o => favorites.has(currentBucket + '/' + o.key));
+  }
+  a.sort((x, y) => {
+    if (x.kind !== y.kind) return x.kind === 'folder' ? -1 : 1;
+    if (sort === 'size') return (y.Size || 0) - (x.Size || 0);
+    if (sort === 'date') return new Date(y.LastModified || 0) - new Date(x.LastModified || 0);
+    return x.key.localeCompare(y.key, undefined, {numeric: true, sensitivity: 'base'});
+  });
+  return a;
+}
+
+function isTouch() {
+  return window.matchMedia('(pointer: coarse)').matches;
+}
+
+function renderObjects() {
+  $('pageTitle').textContent = currentBucket || 'Мои файлы';
+  const crumbParts = prefix ? prefix.split('/').filter(Boolean).map((p, i) =>
+    `<button data-crumb="${esc(prefix.split('/').slice(0, i + 1).join('/') + '/')}">${esc(p)}</button>`).join(' / ') : '';
+  $('crumb').innerHTML = `<button id="toBuckets">Бакеты</button> / ${esc(currentBucket)}${crumbParts ? ' / ' + crumbParts : ''}`;
+  $('toBuckets').onclick = async () => {
+    try { await refreshBuckets(); } catch (e) { notify('Ошибка', e.message); }
+  };
+  $('crumb').querySelectorAll('[data-crumb]').forEach(b => b.onclick = () => {
+    prefix = b.dataset.crumb;
+    refreshObjects().catch(e => notify('Ошибка', e.message));
+  });
+
+  $('toolbar').classList.remove('hidden');
+  const rows = visibleRows();
+
+  // Drop selection entries that are no longer visible
+  const visibleKeys = new Set(rows.map(o => o.key));
+  [...selected].forEach(k => { if (!visibleKeys.has(k)) selected.delete(k); });
+
+  $('itemCount').textContent = `${rows.length} объектов`;
+  $('bulkbar').classList.toggle('hidden', selected.size === 0);
+  $('selectedCount').textContent = `Выбрано: ${selected.size}`;
+
+  if (!rows.length) {
+    $('listing').innerHTML = `<div class="empty"><b>${activeView === 'favorites' ? 'Избранное пока пусто' : 'Здесь пока пусто'}</b>${activeView === 'favorites' ? 'Добавляйте файлы в избранное через меню действий.' : 'Загрузите файл или создайте папку.'}</div>`;
+    return;
+  }
+
+  if (layout === 'grid') {
+    $('listing').innerHTML = `<div class="gridfiles">${rows.map((o, i) => {
+      const key = o.key;
+      const name = o.kind === 'folder' ? key.slice(prefix.length).replace(/\/$/, '') : key.slice(prefix.length);
+      const id = esc(key);
+      const fav = favorites.has(currentBucket + '/' + key);
+      return `<div class="filecard ${selected.has(key) ? 'selected' : ''}" data-card="${i}" data-key="${id}">
+        <input class="pick" type="checkbox" data-select="${id}" ${selected.has(key) ? 'checked' : ''} aria-label="Выбрать">
+        <div class="bigico">${o.kind === 'folder' ? svgIcon('folder') : fileIcon(name)}</div>
+        <div class="fname">${esc(name)}</div>
+        <div class="meta">${o.kind === 'folder' ? 'Папка' : formatSize(o.Size)}</div>
+        <div class="meta">${fav ? svgIcon('star') + ' В избранном' : ''}</div>
+        <button class="menu-btn" data-menu="${id}" title="Действия" aria-label="Действия">${svgIcon('more-horizontal')}</button>
+      </div>`;
+    }).join('')}</div>`;
+  } else {
+    $('listing').innerHTML = `<table class="table">
+      <thead><tr>
+        <th><input type="checkbox" id="selectAll" aria-label="Выбрать всё"></th>
+        <th>Имя</th><th>Размер</th><th>Изменён</th><th></th>
+      </tr></thead><tbody>
+      ${rows.map((o, i) => {
+        const name = o.kind === 'folder' ? o.key.slice(prefix.length).replace(/\/$/, '') : o.key.slice(prefix.length);
+        const key = esc(o.key);
+        const fav = favorites.has(currentBucket + '/' + o.key);
+        return `<tr>
+          <td><input type="checkbox" data-select="${key}" ${selected.has(o.key) ? 'checked' : ''}></td>
+          <td><div class="name">
+            <span class="fileico">${o.kind === 'folder' ? svgIcon('folder') : fileIcon(name)}</span>
+            ${o.kind === 'folder'
+              ? `<button class="filename" data-open="${i}">${esc(name)}</button>`
+              : `<button class="filename" data-preview="${i}">${esc(name)}</button>`}
+            ${fav ? `<span class="muted">${svgIcon('star')}</span>` : ''}
+          </div></td>
+          <td class="muted">${o.kind === 'folder' ? '—' : formatSize(o.Size)}</td>
+          <td class="muted">${o.LastModified ? new Date(o.LastModified).toLocaleString() : '—'}</td>
+          <td class="right">
+            <button class="iconbtn ghost" data-menu="${key}" aria-label="Действия">${svgIcon('more-horizontal')}</button>
+          </td>
+        </tr>`;
+      }).join('')}
+      </tbody></table>`;
+
+    const all = $('selectAll');
+    if (all) {
+      all.checked = rows.length > 0 && rows.every(o => selected.has(o.key));
+      all.onchange = () => {
+        selected = all.checked ? new Set(rows.map(o => o.key)) : new Set();
+        renderObjects();
+      };
+    }
+    $('listing').querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
+      prefix = rows[+b.dataset.open].key;
+      activeView = 'files';
+      refreshObjects().catch(e => notify('Ошибка', e.message));
+    });
+    $('listing').querySelectorAll('[data-preview]').forEach(b => b.onclick = () => {
+      preview(rows[+b.dataset.preview]).catch(e => notify('Ошибка', e.message));
+    });
+  }
+
+  $('listing').querySelectorAll('[data-select]').forEach(c => c.onchange = () => {
+    const k = c.dataset.select;
+    c.checked ? selected.add(k) : selected.delete(k);
+    renderObjects();
+  });
+  $('listing').querySelectorAll('[data-menu]').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    showActions(rows.find(o => o.key === b.dataset.menu));
+  });
+
+  const cards = $('listing').querySelectorAll('[data-card]');
+  cards.forEach(c => {
+    c.ondblclick = () => {
+      const o = rows[+c.dataset.card];
+      if (o.kind === 'folder') {
+        prefix = o.key; activeView = 'files';
+        refreshObjects().catch(e => notify('Ошибка', e.message));
+      } else preview(o).catch(e => notify('Ошибка', e.message));
+    };
+    c.onclick = e => {
+      if (e.target.closest('button,input')) return;
+      const o = rows[+c.dataset.card];
+      // On touch: single tap opens folders, toggles selection for files
+      if (isTouch()) {
+        if (o.kind === 'folder') {
+          prefix = o.key; activeView = 'files';
+          refreshObjects().catch(e => notify('Ошибка', e.message));
+          return;
+        }
+      }
+      if (selected.has(o.key)) selected.delete(o.key); else selected.add(o.key);
+      renderObjects();
+    };
+  });
+}
+
+async function signed(o, expires = 3600) {
+  return getSignedUrl(client, new GetObjectCommand({Bucket: currentBucket, Key: o.key}), {expiresIn: expires});
+}
+
+async function preview(o) {
+  try {
+    const url = await signed(o);
+    const name = o.key.split('/').pop();
+    const ext = name.split('.').pop().toLowerCase();
+    let body = '';
+
+    if (['png','jpg','jpeg','gif','webp','svg','avif'].includes(ext))
+      body = `<div class="previewbox"><img src="${url}" alt="${esc(name)}"></div>`;
+    else if (['mp4','webm','mov'].includes(ext))
+      body = `<div class="previewbox"><video src="${url}" controls autoplay></video></div>`;
+    else if (['mp3','wav','ogg','m4a'].includes(ext))
+      body = `<div class="previewbox"><audio src="${url}" controls></audio></div>`;
+    else if (ext === 'pdf')
+      body = `<div class="previewbox"><iframe src="${url}" title="${esc(name)}" style="width:100%;height:62vh"></iframe></div>`;
+    else if (['txt','md','json','csv','xml','html','css','js','log'].includes(ext)) {
+      body = '<div class="previewbox">Загрузка текста…</div>';
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Не удалось загрузить файл: HTTP ${res.status}`);
+      const txt = await res.text();
+      body = `<div class="previewbox"><pre>${esc(txt.slice(0, 500000))}${txt.length > 500000 ? '\n… Файл обрезан для предпросмотра' : ''}</pre></div>`;
+    } else {
+      body = '<p>Предпросмотр для этого формата недоступен. Можно скачать файл.</p>';
+    }
+
+    const action = await modal({title: name, body, wide: true, confirmText: 'Скачать'});
+    if (action) {
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener';
+      a.click();
+    }
+  } catch (err) {
+    await notify('Ошибка предпросмотра', explainS3Error(err, 'Не удалось открыть предпросмотр'));
+  }
+}
+
+async function showActions(o) {
+  const key = o.key;
+  const name = key.split('/').filter(Boolean).pop();
+  const folder = o.kind === 'folder';
+  const favKey = currentBucket + '/' + key;
+  const ov = $('modalOverlay');
+  const dlg = $('modalDialog');
+  const prevFocus = document.activeElement;
+
+  $('modalTitle').textContent = name;
+  dlg.classList.remove('wide');
+  $('modalBody').innerHTML = `
+    <p>${folder ? 'Папка' : 'Файл'} · ${folder ? '' : formatSize(o.Size)}</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button data-action="${folder ? 'open' : 'preview'}">${folder ? 'Открыть' : 'Предпросмотр'}</button>
+      <button data-action="download">Скачать</button>
+      <button data-action="rename">Переименовать</button>
+      <button data-action="favorite">${favorites.has(favKey) ? 'Убрать из избранного' : 'В избранное'}</button>
+      <button data-action="link">Копировать ссылку</button>
+      <button class="danger" data-action="delete">Удалить</button>
+    </div>`;
+  $('modalFoot').innerHTML = '<button type="button" class="ghost" id="actionDone">Закрыть</button>';
+  ov.classList.remove('hidden');
+  lock();
+  const release = trapFocus(dlg);
+
+  const close = () => {
+    release();
+    ov.classList.add('hidden');
+    unlock();
+    ov.onclick = null;
+    $('modalX').onclick = null;
+    $('modalFoot').innerHTML = '';
+    if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch {}
+  };
+  $('modalX').onclick = close;
+  $('actionDone').onclick = close;
+  ov.onclick = e => { if (e.target === ov) close(); };
+
+  $('modalBody').querySelectorAll('[data-action]').forEach(b => b.onclick = async () => {
+    const act = b.dataset.action;
+    close();
+    try {
+      if (act === 'open' && folder) {
+        prefix = key; activeView = 'files';
+        await refreshObjects();
+      }
+      if (act === 'preview' && !folder) await preview(o);
+      if (act === 'download') await downloadObject(o);
+      if (act === 'rename') await renameObject(o);
+      if (act === 'favorite') {
+        favorites.has(favKey) ? favorites.delete(favKey) : favorites.add(favKey);
+        localStorage.setItem('cloud-favorites', JSON.stringify([...favorites]));
+        renderObjects();
+        toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
+      }
+      if (act === 'link') await createLink(o);
+      if (act === 'delete') await deleteObject(o);
+    } catch (e) {
+      await notify('Ошибка', explainS3Error(e, 'Действие не выполнено'));
+    }
+  });
+}
+
+async function downloadObject(o) {
+  const url = await signed(o);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = o.key.split('/').pop();
+  a.rel = 'noopener';
+  a.click();
+}
+
+async function createLink(o) {
+  const v = await modal({
+    title: 'Временная ссылка',
+    body: '<p>Ссылка будет действовать выбранное количество времени.</p>',
+    fields: [{label: 'Срок действия (секунд)', value: '3600', type: 'number', required: true}],
+    confirmText: 'Создать'
+  });
+  if (!v) return;
+  const sec = Math.max(60, Math.min(604800, Number(v[0]) || 3600));
+  const url = await signed(o, sec);
+  try {
+    await navigator.clipboard.writeText(url);
+    toast(`Ссылка скопирована (действует ${sec} сек.)`);
+  } catch {
+    await modal({
+      title: 'Временная ссылка',
+      body: `<label class="field"><span>Скопируйте ссылку</span><input id="copyUrl" value="${esc(url)}" readonly></label>`,
+      confirmText: 'Закрыть'
+    });
+  }
+}
+
+async function renameObject(o) {
+  const old = o.key.split('/').filter(Boolean).pop();
+  const v = await modal({
+    title: 'Переименовать',
+    fields: [{label: 'Новое имя', value: old, required: true}],
+    confirmText: 'Переименовать'
+  });
+  if (!v || !v[0].trim() || v[0].trim() === old) return;
+  const next = v[0].trim().replace(/[\\/]/g, '');
+  const dest = prefix + next + (o.kind === 'folder' ? '/' : '');
+
+  if (o.kind === 'folder') {
+    let token, items = [];
+    do {
+      const res = await client.send(new ListObjectsV2Command({
+        Bucket: currentBucket, Prefix: o.key, ContinuationToken: token
+      }));
+      items.push(...(res.Contents || []).filter(x => typeof x?.Key === 'string' && x.Key.startsWith(o.key)));
+      token = res.IsTruncated ? res.NextContinuationToken : null;
+    } while (token);
+
+    if (!items.length) { await notify('Папка пуста', 'Нечего переименовывать.'); return; }
+
+    const copied = [];
+    try {
+      for (const x of items) {
+        const newKey = dest + x.Key.slice(o.key.length);
+        await client.send(new CopyObjectCommand({
+          Bucket: currentBucket,
+          Key: newKey,
+          CopySource: encodeURIComponent(currentBucket + '/' + x.Key).replace(/%2F/g, '/')
+        }));
+        copied.push(newKey);
+      }
+      await deleteKeys(items.map(x => x.Key));
+    } catch (err) {
+      // rollback
+      if (copied.length) {
+        try { await deleteKeys(copied); } catch {}
+      }
+      throw err;
+    }
+  } else {
+    await client.send(new CopyObjectCommand({
+      Bucket: currentBucket,
+      Key: dest,
+      CopySource: encodeURIComponent(currentBucket + '/' + o.key).replace(/%2F/g, '/')
+    }));
+    await client.send(new DeleteObjectCommand({Bucket: currentBucket, Key: o.key}));
+  }
+  await refreshObjects();
+}
+
+async function deleteKeys(keys) {
+  const clean = [...new Set(keys.filter(k => typeof k === 'string' && k.length))];
+  for (let i = 0; i < clean.length; i += 1000) {
+    const r = await client.send(new DeleteObjectsCommand({
+      Bucket: currentBucket,
+      Delete: {Objects: clean.slice(i, i + 1000).map(Key => ({Key})), Quiet: true}
+    }));
+    if (r.Errors?.length) {
+      const first = r.Errors[0];
+      throw new Error(`S3 не удалил ${r.Errors.length} объект(ов): ${first.Key || 'неизвестный объект'} — ${first.Message || first.Code || 'ошибка удаления'}`);
+    }
+  }
+}
+
+async function deleteObject(o) {
+  if (!await askDelete('Удалить объект?', o.kind === 'folder'
+    ? 'Будут удалены все объекты внутри папки. Это действие необратимо.'
+    : 'Файл будет безвозвратно удалён.')) return;
+
+  if (o.kind === 'folder') {
+    let token, keys = [];
+    do {
+      const r = await client.send(new ListObjectsV2Command({
+        Bucket: currentBucket, Prefix: o.key, ContinuationToken: token
+      }));
+      keys.push(...(r.Contents || []).map(x => x?.Key).filter(k => typeof k === 'string' && k));
+      token = r.IsTruncated ? r.NextContinuationToken : null;
+    } while (token);
+    await deleteKeys(keys);
+  } else {
+    await deleteKeys([o.key]);
+  }
+  await refreshObjects();
+}
+
+async function createFolder() {
+  if (!currentBucket) return notify('Нет бакета', 'Сначала откройте бакет.');
+  const v = await modal({
+    title: 'Новая папка',
+    fields: [{label: 'Название папки', placeholder: 'Новая папка', required: true}],
+    confirmText: 'Создать'
+  });
+  if (!v || !v[0].trim()) return;
+  const n = v[0].trim().replace(/^\/+|\/+$/g, '');
+  if (!n) return notify('Некорректное имя', 'Укажите название папки.');
+  await client.send(new PutObjectCommand({Bucket: currentBucket, Key: prefix + n + '/', Body: ''}));
+  await refreshObjects();
+}
+
+function progressItem(name) {
+  const el = document.createElement('div');
+  el.className = 'progressitem';
+  el.innerHTML = `<div class="progresshead"><span>${esc(name)}</span><span class="pct">Подготовка…</span><button data-cancel title="Отменить">${svgIcon('x')}</button></div><div class="progressbar"><i></i></div>`;
+  $('progresslist').prepend(el);
+
+  const update = (p, t) => {
+    el.querySelector('i').style.width = p + '%';
+    el.querySelector('.pct').textContent = t || p + '%';
+  };
+  let onCancel = null;
+  el.querySelector('[data-cancel]').onclick = () => { if (onCancel) onCancel(); };
+
+  update._setCancel = fn => { onCancel = fn; };
+  update._cleanup = () => {
+    setTimeout(() => el.remove(), 4000);
+  };
+  return update;
+}
+
+async function uploadFiles(files) {
+  if (!currentBucket) return notify('Нет бакета', 'Сначала откройте бакет.');
+  for (const f of files) {
+    if (f.size > MAX_SINGLE_PUT) {
+      await notify('Файл слишком большой', `«${f.name}» (${formatSize(f.size)}) превышает 5 ГБ. Для больших файлов требуется multipart upload, который в этой версии не поддерживается.`);
+      continue;
+    }
+    const update = progressItem(f.name);
+    const xhrRef = {x: null};
+    update._setCancel(() => {
+      if (xhrRef.x) xhrRef.x.abort();
+      update(0, 'Отменено');
+      update._cleanup();
+    });
+    try {
+      const contentType = f.type || 'application/octet-stream';
+      const cmd = new PutObjectCommand({Bucket: currentBucket, Key: prefix + f.name, ContentType: contentType});
+      const url = await getSignedUrl(client, cmd, {expiresIn: 900});
+      await new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhrRef.x = xhr;
+        xhr.open('PUT', url);
+        xhr.setRequestHeader('Content-Type', contentType);
+        xhr.upload.onprogress = e => {
+          if (e.lengthComputable) update(Math.round(e.loaded / e.total * 100));
+        };
+        xhr.onload = () => xhr.status >= 200 && xhr.status < 300
+          ? resolve()
+          : reject(new Error(`HTTP ${xhr.status}${xhr.statusText ? ' ' + xhr.statusText : ''}: ${(xhr.responseText || '').slice(0, 160)}`));
+        xhr.onerror = () => reject(new Error('Ошибка сети или CORS. Проверьте CORS для PUT и заголовка Content-Type.'));
+        xhr.onabort = () => reject(new Error('Загрузка отменена'));
+        xhr.send(f);
+      });
+      update(100, 'Готово');
+    } catch (e) {
+      update(0, 'Ошибка: ' + (e.message || e));
+    } finally {
+      update._cleanup();
+    }
+  }
+  await refreshObjects();
+}
+
+/* Connect form */
+$('connectForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  setError('');
+  $('connectSubmit').disabled = true;
+  $('connectSubmit').textContent = 'Подключение…';
+  try {
+    makeClient();
+    if ($('remember').checked) {
+      localStorage.setItem('tw-s3-config', JSON.stringify({
+        endpoint: cfg.endpoint, region: cfg.region, bucket: cfg.bucket,
+        access: cfg.accessKeyId, secret: cfg.secretAccessKey
+      }));
+    } else {
+      localStorage.removeItem('tw-s3-config');
+    }
+    if (cfg.bucket) {
+      setStatus('Проверка бакета…');
+      try { await openBucket(cfg.bucket); }
+      catch (err) { throw new Error(explainS3Error(err, 'Не удалось открыть бакет «' + cfg.bucket + '»')); }
+      hideConnect();
+    } else {
+      await refreshBuckets();
+      hideConnect();
+    }
+  } catch (err) {
+    setStatus('Ошибка');
+    setError(err?.message || err?.name || String(err));
+  } finally {
+    $('connectSubmit').disabled = false;
+    $('connectSubmit').textContent = 'Подключиться';
+  }
+});
+
+const corsGuide = `[
+  {
+    "AllowedOrigins": ["https://wwwdigital.github.io"],
+    "AllowedMethods": ["GET", "PUT", "POST", "DELETE", "HEAD"],
+    "AllowedHeaders": ["*"],
+    "ExposeHeaders": ["ETag", "x-amz-request-id"],
+    "MaxAgeSeconds": 3600
+  }
+]`;
+
+$('connectionHelp').onclick = async () => {
+  const body = `<p>Пошаговая настройка Cloud для любого S3-совместимого хранилища.</p>
+  <div class="guide-section"><h3>1. Создайте ключи доступа</h3><ol>
+    <li>Откройте панель управления вашего S3-провайдера.</li>
+    <li>Создайте Access Key ID и Secret Access Key.</li>
+    <li>Выдайте ключу права на нужный бакет: просмотр списка и чтение объектов; для полной работы также запись, удаление и копирование.</li>
+    <li>Скопируйте ключи. Secret Key обычно показывается только один раз.</li>
+  </ol></div>
+  <div class="guide-section"><h3>2. Заполните подключение</h3><ol>
+    <li><b>S3 Endpoint</b> — адрес S3 API провайдера, например <code>https://s3.example.com</code>. Не вставляйте адрес сайта панели управления.</li>
+    <li><b>Region</b> — регион, указанный провайдером для хранилища.</li>
+    <li><b>Bucket</b> — имя конкретного бакета. Поле можно оставить пустым, если ключу разрешён просмотр списка бакетов.</li>
+    <li>Введите Access Key ID и Secret Access Key, затем нажмите «Подключиться».</li>
+  </ol></div>
+  <div class="guide-section"><h3>3. Настройте CORS на стороне S3</h3>
+    <p>Откройте настройки CORS именно у бакета (или соответствующий раздел S3-провайдера) и добавьте правило ниже. Для этой версии Cloud на GitHub Pages Origin должен быть <code>https://wwwdigital.github.io</code> — без пути <code>/Cloud/</code> и без завершающего слеша.</p>
+    <pre class="guide-code" id="corsGuideCode">${esc(corsGuide)}</pre>
+    <button type="button" class="ghost guide-copy" id="copyCorsGuide">Копировать CORS JSON</button>
+    <p class="guide-warning">Если используете собственный домен или другой адрес публикации, замените AllowedOrigins на точный Origin вашего сайта. Не используйте * для приватного приложения без необходимости.</p>
+  </div>
+  <div class="guide-section"><h3>4. Проверьте права и подключение</h3><ul>
+    <li>Для списка бакетов требуется <code>s3:ListAllMyBuckets</code>. Если такого права нет, укажите имя бакета в поле Bucket.</li>
+    <li>Для просмотра нужны права списка объектов и чтения; для загрузки — запись; для переименования — чтение/копирование и удаление.</li>
+    <li>CORS не выдаёт права доступа к данным: IAM/политика бакета и CORS настраиваются отдельно.</li>
+    <li>После сохранения CORS обновите страницу Cloud и попробуйте подключиться снова.</li>
+  </ul></div>
+  <div class="guide-section"><h3>Важно о безопасности</h3>
+    <p>При включённом «Сохранить параметры» Secret Key хранится в LocalStorage браузера в открытом виде. Используйте отдельный ключ с минимальными правами и не сохраняйте его на общедоступном устройстве.</p>
+  </div>`;
+
+  await modal({title: 'Инструкция по подключению', body, confirmText: 'Понятно', wide: true});
+  const copyBtn = $('copyCorsGuide');
+  if (copyBtn) {
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(corsGuide);
+        copyBtn.textContent = 'Скопировано';
+        toast('CORS JSON скопирован');
+        setTimeout(() => { if (copyBtn.isConnected) copyBtn.textContent = 'Копировать CORS JSON'; }, 1800);
+      } catch {
+        const t = document.createElement('textarea');
+        t.value = corsGuide;
+        document.body.append(t);
+        t.select();
+        document.execCommand('copy');
+        t.remove();
+        copyBtn.textContent = 'Скопировано';
+        toast('CORS JSON скопирован');
+      }
+    };
+  }
+};
+
+/* Top-level controls */
+$('settingsBtn').onclick = showConnect;
+$('cancelConnect').onclick = hideConnect;
+$('uploadBtn').onclick = () => $('fileInput').click();
+$('fileInput').onchange = async e => {
+  await uploadFiles([...e.target.files]);
+  e.target.value = '';
+};
+$('newFolder').onclick = () => createFolder().catch(e => notify('Ошибка', explainS3Error(e, 'Не удалось создать папку')));
+
+$('search').oninput = () => { if (currentBucket && activeView !== 'buckets') renderObjects(); };
+$('sortSelect').onchange = () => { if (currentBucket && activeView !== 'buckets') renderObjects(); };
+
+$('viewToggle').onclick = () => {
+  layout = layout === 'list' ? 'grid' : 'list';
+  $('viewToggle').innerHTML = layout === 'list'
+    ? `<svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><path d="M3 5h.01M3 12h.01M3 19h.01"/></svg> Список`
+    : `<svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Сетка`;
+  if (currentBucket && activeView !== 'buckets') renderObjects();
+};
+
+$('bulkDownload').onclick = async () => {
+  for (const key of selected) {
+    const o = objects.find(x => x.key === key);
+    if (o && o.kind === 'file') {
+      try { await downloadObject(o); } catch (e) { toast('Ошибка скачивания'); }
+    }
+  }
+};
+
+$('bulkDelete').onclick = async () => {
+  if (!selected.size) return;
+  if (!await askDelete('Удалить выбранное?', `Будет удалено объектов: ${selected.size}. Папки удаляются вместе с содержимым.`)) return;
+  try {
+    let keys = [];
+    for (const k of selected) {
+      const o = objects.find(x => x.key === k);
+      if (o?.kind === 'folder') {
+        let token;
+        do {
+          const r = await client.send(new ListObjectsV2Command({
+            Bucket: currentBucket, Prefix: k, ContinuationToken: token
+          }));
+          keys.push(...(r.Contents || []).map(x => x?.Key).filter(k => typeof k === 'string' && k));
+          token = r.IsTruncated ? r.NextContinuationToken : null;
+        } while (token);
+      } else keys.push(k);
+    }
+    await deleteKeys([...new Set(keys)]);
+    await refreshObjects();
+  } catch (e) {
+    await notify('Ошибка', explainS3Error(e, 'Не удалось удалить выбранное'));
+  }
+};
+
+$('clearSelection').onclick = () => { selected.clear(); renderObjects(); };
+
+document.querySelectorAll('.nav').forEach(b => b.onclick = async () => {
+  if (!client) return showConnect();
+  activeView = b.dataset.view;
+  setNav();
+  try {
+    if (activeView === 'buckets') {
+      await refreshBuckets();
+    } else if (activeView === 'files') {
+      if (currentBucket) await refreshObjects();
+      else await refreshBuckets();
+    } else { // favorites
+      if (!currentBucket) {
+        await refreshBuckets();
+        // Stay on favorites view, show empty state
+        activeView = 'favorites';
+        setNav();
+        $('pageTitle').textContent = 'Избранное';
+        $('crumb').textContent = 'Выберите бакет, чтобы увидеть избранное';
+        $('toolbar').classList.add('hidden');
+        $('bulkbar').classList.add('hidden');
+        $('listing').innerHTML = '<div class="empty"><b>Избранное</b>Сначала откройте бакет, затем добавьте файлы в избранное.</div>';
+      } else {
+        renderObjects();
+      }
+    }
+  } catch (e) {
+    await notify('Ошибка', e.message);
+  }
+});
+
+/* Drag & drop */
+const dz = $('dropzone');
+document.addEventListener('dragover', e => {
+  e.preventDefault();
+  if (!currentBucket) return;
+  if (!$('modalOverlay').classList.contains('hidden')) return;
+  if (!$('connectOverlay').classList.contains('hidden')) return;
+  dz.classList.add('show');
+});
+document.addEventListener('dragleave', e => {
+  if (e.relatedTarget === null) dz.classList.remove('show');
+});
+document.addEventListener('drop', async e => {
+  e.preventDefault();
+  dz.classList.remove('show');
+  if (!$('modalOverlay').classList.contains('hidden')) return;
+  if (!$('connectOverlay').classList.contains('hidden')) return;
+  if (e.dataTransfer?.files?.length) await uploadFiles([...e.dataTransfer.files]);
+});
+
+/* Escape closes modals */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('modalOverlay').classList.contains('hidden')) {
+    $('modalX').click();
+  }
+});
+
+/* Boot */
+loadSaved();
+showConnect();
+if ($('remember').checked && $('endpoint').value && $('region').value && $('access').value && $('secret').value) {
+  $('connectForm').requestSubmit();
+}
+</script>
+</body>
+</html>
