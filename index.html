@@ -47,8 +47,8 @@ html[data-theme="light"] .previewbox{background:#f0f2f5}
 html[data-theme="light"] .previewbox pre{color:#1a1c1f}
 html[data-theme="light"] .tag-info{background:#f7f8fa}
 html[data-theme="light"] .tag-info .tag-cover{background:#eef0f3}
-html[data-theme="light"] .player-card{background:var(--panel)}
-html[data-theme="light"] .player-bar{background:#d6d9de}
+html[data-theme="light"] .player-like.liked{color:#e11d48}
+html[data-theme="light"] #playerOverlay{background:rgba(255,255,255,.7)}
 
 html[data-density="compact"]{--pad-cell:8px 8px;--card-pad:10px}
 html[data-density="compact"] .table td,html[data-density="compact"] .table th{padding:var(--pad-cell)}
@@ -129,11 +129,21 @@ aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12
 .filecard .meta{font-size:11px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .filecard .pick{position:absolute;top:10px;right:10px}
 .filecard.selected{background:rgba(74,158,255,.10);border-color:var(--blue)}
-.filecard .menu-btn{position:absolute;bottom:10px;right:10px;width:32px;height:32px;border-radius:8px;background:rgba(0,0,0,.35);border:1px solid var(--line);display:grid;place-items:center;color:#fff;padding:0}
+.filecard .card-actions{position:absolute;bottom:10px;right:10px;display:flex;gap:6px;align-items:center}
+.filecard .menu-btn,.filecard .play-btn{position:static;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;padding:0;flex:none}
+.filecard .play-btn{background:var(--blue);border:1px solid var(--blue);color:#fff}
+.filecard .play-btn:hover{background:#3b8edb}
+.filecard .menu-btn{background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff}
 .filecard .menu-btn:hover{background:#2a2a2a;border-color:var(--blue)}
-.filecard .play-btn{position:absolute;bottom:10px;right:48px;width:32px;height:32px;border-radius:8px;background:rgba(74,158,255,.85);border:1px solid var(--blue);display:none;place-items:center;color:#fff;padding:0}
-.filecard:hover .play-btn,.filecard.selected .play-btn{display:grid}
-.filecard .play-btn:hover{background:var(--blue)}
+.filecard .play-btn .ui-icon,.filecard .menu-btn .ui-icon{width:18px;height:18px;margin:0}
+.filecard .play-btn .ui-icon path{fill:currentColor;stroke:none}
+.table td.right{white-space:nowrap}
+.table td.right .iconbtn{width:34px;height:34px;vertical-align:middle}
+.table td.right .iconbtn + .iconbtn{margin-left:6px}
+.table td.right .iconbtn .ui-icon{width:17px;height:17px}
+.table td.right .iconbtn[data-play]{background:var(--blue);border:1px solid var(--blue);color:#fff}
+.table td.right .iconbtn[data-play]:hover{background:#3b8edb}
+.table td.right .iconbtn[data-play] .ui-icon path{fill:currentColor;stroke:none}
 
 .notice{color:var(--muted);font-size:11px;margin-top:22px}
 .dropzone{border:1px dashed var(--blue);border-radius:8px;padding:22px;text-align:center;color:var(--blue);margin:12px 0;display:none;background:rgba(74,158,255,.06)}
@@ -249,47 +259,62 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* Custom Audio Player */
+/* ===== Custom Audio Player ===== */
 #playerOverlay{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain}
-.player-card{position:relative;width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 24px 80px rgba(0,0,0,.65);animation:playerIn .2s ease-out;display:flex;flex-direction:column;gap:14px}
+.player-card{position:relative;width:min(400px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 24px 80px rgba(0,0,0,.65);animation:playerIn .2s ease-out;display:flex;flex-direction:column;gap:12px}
 @keyframes playerIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 .player-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.player-head h3{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;margin:0}
-.player-close{width:34px;height:34px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--text);display:grid;place-items:center;padding:0}
-.player-close:hover{border-color:var(--blue);color:var(--blue)}
-.player-cover-wrap{position:relative;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}
-.player-cover{width:100%;height:100%;object-fit:cover;display:block}
-.player-cover.placeholder{color:var(--blue);display:grid;place-items:center}
-.player-cover.placeholder svg{width:72px;height:72px;opacity:.85}
+.player-head h3{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin:0}
+.player-head-actions{display:flex;align-items:center;gap:4px}
+.player-close,.player-like{width:36px;height:36px;border-radius:10px;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0;transition:color .16s,background .16s,transform .1s}
+.player-close:hover,.player-like:hover{color:var(--text);background:var(--panel2)}
+.player-close:active,.player-like:active{transform:scale(.92)}
+.player-like.liked{color:#ff4d6d}
+.player-like.liked svg path{fill:currentColor}
+.player-like svg,.player-close svg{width:20px;height:20px;margin:0}
+
+.player-cover-wrap{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}
+.player-cover-wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(74,158,255,.18),transparent 60%),radial-gradient(circle at 75% 80%,rgba(74,158,255,.08),transparent 55%);pointer-events:none}
+.player-cover{position:relative;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
+.player-cover.loaded{opacity:1}
+.player-cover.placeholder{display:grid;place-items:center;color:var(--blue);opacity:1}
+.player-cover.placeholder svg{width:72px;height:72px;opacity:.9}
+
 .player-meta{min-width:0}
 .player-title{font-size:18px;font-weight:700;color:var(--text);margin:0 0 3px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .player-artist{font-size:13px;color:var(--muted);margin:0;overflow-wrap:anywhere}
 .player-extra{font-size:11px;color:var(--muted);margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
 .player-extra span{padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}
-.player-progress{position:relative;padding-top:4px}
-.player-bar{position:relative;height:8px;border-radius:6px;background:var(--panel2);cursor:pointer;touch-action:none}
+
+/* Компактный прогресс-бар */
+.player-progress{position:relative;padding-top:2px}
+.player-bar{position:relative;height:6px;border-radius:6px;background:var(--panel2);cursor:pointer;touch-action:none}
 .player-bar i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:6px;background:var(--blue);transition:width .08s linear}
-.player-bar::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(74,158,255,.25);pointer-events:none;transition:transform .12s}
-.player-bar:hover::after{transform:translateY(-50%) scale(1.15)}
-.player-times{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
-.player-controls{display:flex;align-items:center;justify-content:center;gap:10px}
-.player-btn{width:44px;height:44px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--text);display:grid;place-items:center;padding:0;transition:background .16s,border-color .16s,transform .1s}
-.player-btn:hover{border-color:var(--blue);color:var(--blue)}
-.player-btn:active{transform:scale(.94)}
-.player-btn svg{width:20px;height:20px}
-.player-btn.primary{width:56px;height:56px;background:var(--blue);border-color:var(--blue);color:#fff}
-.player-btn.primary:hover{background:#3b8edb;color:#fff}
-.player-btn.primary svg{width:24px;height:24px}
-.player-volume{display:flex;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
-.player-volume svg{width:18px;height:18px;color:var(--muted);flex:none;cursor:pointer}
-.player-volume input[type="range"]{flex:1;accent-color:var(--blue);height:4px;cursor:pointer;background:transparent}
+.player-bar::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(74,158,255,.35);pointer-events:none;transition:transform .12s}
+.player-bar:hover::after{transform:translateY(-50%) scale(1.25)}
+.player-times{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+
+/* Кнопки без фонов */
+.player-controls{display:flex;align-items:center;justify-content:center;gap:24px;padding:2px 0}
+.player-btn{width:44px;height:44px;border-radius:50%;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0;transition:color .16s,transform .1s}
+.player-btn:hover{color:var(--blue)}
+.player-btn:active{transform:scale(.92)}
+.player-btn svg{width:24px;height:24px;margin:0}
+.player-btn.primary{width:56px;height:56px;color:var(--blue)}
+.player-btn.primary:hover{color:#6bb0ff}
+.player-btn.primary svg{width:34px;height:34px}
+.player-btn.primary.is-play .ui-icon path{fill:currentColor;stroke:none}
+.player-btn.primary.is-pause .ui-icon path{fill:none;stroke:currentColor}
+
 .player-error{margin-top:2px;font-size:12px;color:var(--red);min-height:16px;text-align:center}
+
 @media(max-width:480px){
-  .player-card{padding:14px;border-radius:14px;gap:12px}
+  .player-card{padding:14px;border-radius:16px;gap:10px}
   .player-title{font-size:16px}
   .player-btn{width:40px;height:40px}
   .player-btn.primary{width:52px;height:52px}
-  .player-cover-wrap{border-radius:10px}
+  .player-btn.primary svg{width:30px;height:30px}
+  .player-cover-wrap{border-radius:12px}
 }
 
 @media(max-width:760px){
@@ -315,6 +340,8 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
   .overlay{padding:9px;align-items:flex-start}
   .gridfiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
   .filecard{padding:11px}
+  .filecard .play-btn,.filecard .menu-btn{width:32px;height:32px}
+  .table td.right .iconbtn{width:32px;height:32px}
   .toolbar select{max-width:130px}
   #connectOverlay{padding:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));align-items:center}
   #connectOverlay .dialog{padding:18px 16px 15px;row-gap:0}
@@ -447,7 +474,6 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
         <path d="M7 18.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9a4.8 4.8 0 0 0 1 9.5Z"/>
       </svg>
     </div>
-
     <div class="connect-title-row">
       <div>
         <h2>Подключение к S3</h2>
@@ -548,9 +574,14 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
   <div class="player-card" id="playerCard">
     <div class="player-head">
       <h3>Сейчас играет</h3>
-      <button class="player-close" id="playerClose" aria-label="Закрыть">
-        <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
-      </button>
+      <div class="player-head-actions">
+        <button class="player-like" id="playerLike" aria-label="В избранное" title="В избранное">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        </button>
+        <button class="player-close" id="playerClose" aria-label="Закрыть">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
     </div>
     <div class="player-cover-wrap">
       <img id="playerCover" class="player-cover" alt="">
@@ -569,31 +600,23 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
     </div>
     <div class="player-controls">
       <button class="player-btn" id="playerPrev" aria-label="Предыдущий">
-        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 5a1 1 0 0 1 1 1v12a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1Zm11.5 1.2v11.6a1 1 0 0 1-1.5.86l-9.2-5.8a1 1 0 0 1 0-1.72l9.2-5.8a1 1 0 0 1 1.5.86Z"/></svg>
       </button>
-      <button class="player-btn primary" id="playerPlay" aria-label="Играть">
-        <svg class="ui-icon" id="playerPlayIcon" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>
+      <button class="player-btn primary is-play" id="playerPlay" aria-label="Играть">
+        <svg class="ui-icon" id="playerPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </button>
       <button class="player-btn" id="playerNext" aria-label="Следующий">
-        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17 5a1 1 0 0 1 1 1v12a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1ZM5.5 6.2a1 1 0 0 1 1.5-.86l9.2 5.8a1 1 0 0 1 0 1.72l-9.2 5.8a1 1 0 0 1-1.5-.86V6.2Z"/></svg>
       </button>
     </div>
-    <div class="player-volume">
-      <svg class="ui-icon" id="playerMute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-      <input type="range" id="playerVolume" min="0" max="1" step="0.01" value="1" aria-label="Громкость">
-    </div>
     <div class="player-error" id="playerError"></div>
-    <audio id="playerAudio" preload="metadata"></audio>
+    <audio id="playerAudio" preload="metadata" playsinline></audio>
   </div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
-/* ======================================================================
-   BOOTSTRAP: UI-обработчики (не зависят от SDK) навешиваются СРАЗУ.
-   Импорт AWS SDK идёт параллельно; кнопка «Инструкция» работает всегда.
-   ====================================================================== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -630,7 +653,7 @@ function toast(msg, ms = 2000) {
   toast._t = setTimeout(() => el.classList.remove('show'), ms);
 }
 
-/* ---------- Guide modal (работает без SDK) ---------- */
+/* ---------- Guide modal (без SDK) ---------- */
 const corsGuide = `[
   {
     "AllowedOrigins": ["https://wwwdigital.github.io"],
@@ -720,25 +743,13 @@ async function openGuide() {
   }
 }
 
-/* Привязка кнопки инструкции сразу — до любых импортов SDK */
-$('connectionHelp').addEventListener('click', e => {
-  e.preventDefault();
-  e.stopPropagation();
-  openGuide();
-});
-$('connectionHelp').addEventListener('keydown', e => {
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGuide(); }
-});
-
-/* Отмена — тоже сразу */
+$('connectionHelp').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openGuide(); });
+$('connectionHelp').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGuide(); } });
 $('cancelConnect').addEventListener('click', hideConnect);
-
-/* Остальные UI-кнопки, не зависящие от SDK */
 $('settingsBtn').addEventListener('click', () => {
   if (typeof openSettings === 'function') openSettings('connection');
   else showConnect();
 });
-$('modalX').addEventListener('click', () => {});
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('playerOverlay').classList.contains('hidden') && typeof player !== 'undefined') { player.close(); return; }
@@ -746,7 +757,6 @@ document.addEventListener('keydown', e => {
   if (!$('modalOverlay').classList.contains('hidden')) { $('modalX').click(); return; }
 });
 
-/* Показ формы подключения — сразу, до SDK */
 (function bootConnectUI() {
   try {
     const x = JSON.parse(localStorage.getItem('tw-s3-config') || 'null');
@@ -762,9 +772,7 @@ document.addEventListener('keydown', e => {
   showConnect();
 })();
 
-/* ======================================================================
-   Импорт AWS SDK. После него подключается вся логика S3.
-   ====================================================================== */
+/* ===== Импорт AWS SDK ===== */
 let S3Client, ListBucketsCommand, ListObjectsV2Command, PutObjectCommand,
     DeleteObjectCommand, DeleteObjectsCommand, CopyObjectCommand,
     GetObjectCommand, HeadBucketCommand, getSignedUrl;
@@ -787,14 +795,10 @@ try {
   if (fe) fe.textContent = 'Не удалось загрузить AWS SDK. Проверьте сеть и обновите страницу.';
 }
 
-/* Если SDK не загрузился — дальнейшая логика не нужна */
-if (!S3Client) {
-  // ничего не делаем, форма уже показана, кнопка инструкции работает
-} else {
-  /* ---------- Здесь начинается вся логика S3 (без изменений) ---------- */
+if (S3Client) {
   const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-  const APP_VERSION = '1.3.0';
+  const APP_VERSION = '1.4.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -845,7 +849,6 @@ if (!S3Client) {
     errorLog.push({t: new Date().toISOString(), where, msg: String(err?.message || err || ''), code: err?.Code || err?.code || err?.name || ''});
     if (errorLog.length > 50) errorLog.shift();
   }
-
   function setError(s) { const el = $('formError'); if (el) el.textContent = s || ''; }
   function setStatus(s) { const el = $('connStatus'); if (el) el.textContent = s; }
 
@@ -856,7 +859,7 @@ if (!S3Client) {
     const requestId = err?.$metadata?.requestId;
     const raw = String(err?.message || err || 'Неизвестная ошибка');
     if (/Failed to fetch|Load failed|NetworkError|fetch failed/i.test(raw))
-      return 'Браузер не смог получить ответ от S3 Endpoint (Load failed). Возможные причины: CORS/preflight, недоступный адрес, TLS/сертификат или блокировка сети. Проверьте Endpoint и CORS именно у указанного бакета. Деталь: ' + raw;
+      return 'Браузер не смог получить ответ от S3 Endpoint (Load failed). Проверьте Endpoint и CORS. Деталь: ' + raw;
     if (code === 'SignatureDoesNotMatch' || /SignatureDoesNotMatch/i.test(raw))
       return context + ': неверный Secret Access Key или регион.';
     if (code === 'AccessDenied' || status === 403)
@@ -946,12 +949,11 @@ if (!S3Client) {
       'more-horizontal': '<circle class="icon-dot" cx="12" cy="12" r="1.4"/><circle class="icon-dot" cx="19" cy="12" r="1.4"/><circle class="icon-dot" cx="5" cy="12" r="1.4"/>',
       check: '<path d="m5 12 5 5L20 7"/>',
       x: '<path d="m6 6 12 12M18 6 6 18"/>',
-      play: '<path d="M7 4v16l13-8z"/>',
+      play: '<path d="M8 5v14l11-7z"/>',
       pause: '<path d="M8 5v14M16 5v14"/>',
       next: '<path d="M18 5v14M5 5l10 7-10 7z"/>',
       prev: '<path d="M6 5v14M19 5 9 12l10 7z"/>',
-      volume: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
-      mute: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>'
+      heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>'
     };
     return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[type] || paths.file}</svg>`;
   }
@@ -961,7 +963,6 @@ if (!S3Client) {
     if (i <= 0 || i === fullName.length - 1) return {base: fullName, ext: ''};
     return {base: fullName.slice(0, i), ext: fullName.slice(i + 1).toLowerCase()};
   }
-
   function fileIcon(n) {
     const x = n.split('.').pop().toLowerCase();
     let t = 'file';
@@ -974,7 +975,6 @@ if (!S3Client) {
     return svgIcon(t);
   }
   function isAudio(name) { return AUDIO_EXT.includes(name.split('.').pop().toLowerCase()); }
-
   function formatSize(n) {
     if (n == null) return '—';
     if (n < 1024) return n + ' B';
@@ -987,7 +987,7 @@ if (!S3Client) {
     return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   }
 
-  /* ---------- ID3v2 parser ---------- */
+  /* ---------- ID3 ---------- */
   function decodeTextFrame(frame, utf8, latin1) {
     const enc = frame[0];
     let text = frame.subarray(1);
@@ -1055,11 +1055,9 @@ if (!S3Client) {
     if (coverBlob) out._coverBlob = coverBlob;
     return out;
   }
-
   async function signed(o, expires = 3600) {
     return getSignedUrl(client, new GetObjectCommand({Bucket: currentBucket, Key: o.key}), {expiresIn: expires});
   }
-
   async function fetchID3(object) {
     const cacheKey = currentBucket + '/' + object.key;
     if (tagCache.has(cacheKey)) return tagCache.get(cacheKey);
@@ -1087,14 +1085,12 @@ if (!S3Client) {
     } catch (e) { logError('fetchID3', e); return null; }
     finally { tagLoading.delete(cacheKey); }
   }
-
   function tagSummary(tags, fallbackName) {
     if (!tags) return '';
     const a = tags.artist || '', t = tags.title || '';
     if (a && t) return `${a} — ${t}`;
     return a || t || fallbackName;
   }
-
   function applyTagsToDOM(key, tags, fallbackName) {
     const summary = tagSummary(tags, fallbackName);
     document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .tag-line`).forEach(el => {
@@ -1106,7 +1102,6 @@ if (!S3Client) {
       });
     }
   }
-
   async function ensureTags(o) {
     if (!settings.readTags) return;
     const name = o.key.split('/').pop();
@@ -1235,8 +1230,10 @@ if (!S3Client) {
           <div class="meta">${o.kind === 'folder' ? 'Папка' : formatSize(o.Size)}${ext ? `<span class="ext-badge">${esc(ext.toUpperCase())}</span>` : ''}</div>
           <div class="tag-line hidden">${cachedTags ? esc(tagSummary(cachedTags, fullName)) : ''}</div>
           <div class="meta">${fav ? svgIcon('star') + ' В избранном' : ''}</div>
-          ${audio ? `<button class="play-btn" data-play="${i}" title="Играть" aria-label="Играть">${svgIcon('play')}</button>` : ''}
-          <button class="menu-btn" data-menu="${id}" title="Действия" aria-label="Действия">${svgIcon('more-horizontal')}</button>
+          <div class="card-actions">
+            ${audio ? `<button class="play-btn" data-play="${i}" title="Играть" aria-label="Играть">${svgIcon('play')}</button>` : ''}
+            <button class="menu-btn" data-menu="${id}" title="Действия" aria-label="Действия">${svgIcon('more-horizontal')}</button>
+          </div>
         </div>`;
       }).join('')}</div>`;
     } else {
@@ -1374,7 +1371,7 @@ if (!S3Client) {
     }
   }
 
-  /* ---------- Custom Audio Player ---------- */
+  /* ---------- Custom Audio Player + MediaSession ---------- */
   const player = (() => {
     const ov = $('playerOverlay');
     const audio = $('playerAudio');
@@ -1391,79 +1388,195 @@ if (!S3Client) {
     const prevBtn = $('playerPrev');
     const nextBtn = $('playerNext');
     const closeBtn = $('playerClose');
-    const volEl = $('playerVolume');
-    const muteBtn = $('playerMute');
+    const likeBtn = $('playerLike');
     const errEl = $('playerError');
 
-    let queue = [], index = -1, currentObject = null, currentUrl = null, dragging = false, lastVolume = 1;
+    let queue = [], index = -1, currentObject = null, currentUrl = null;
+    let dragging = false, lastPosUpdate = 0;
+
+    const ICON_PLAY = '<path d="M8 5v14l11-7z"/>';
+    const ICON_PAUSE = '<path d="M8 5v14M16 5v14"/>';
+
     function setError(msg) { errEl.textContent = msg || ''; }
+
     function setPlayIcon(playing) {
-      playIcon.innerHTML = playing ? '<path d="M8 5v14M16 5v14"/>' : '<path d="M7 4v16l13-8z"/>';
+      playIcon.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+      playBtn.classList.toggle('is-play', !playing);
+      playBtn.classList.toggle('is-pause', playing);
       playBtn.setAttribute('aria-label', playing ? 'Пауза' : 'Играть');
+      if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
     }
-    function setMuteIcon() {
-      const muted = audio.muted || audio.volume === 0;
-      muteBtn.innerHTML = muted
-        ? '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>'
-        : '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>';
+
+    function showPlaceholder() {
+      cover.removeAttribute('src');
+      cover.classList.add('placeholder');
+      cover.classList.remove('loaded');
+      cover.innerHTML = svgIcon('audio');
     }
+
     function setCover(url) {
       if (url && settings.showCover) {
-        cover.src = url; cover.classList.remove('placeholder');
-        cover.onerror = () => { cover.removeAttribute('src'); cover.classList.add('placeholder'); cover.innerHTML = svgIcon('audio'); };
-      } else { cover.removeAttribute('src'); cover.classList.add('placeholder'); cover.innerHTML = svgIcon('audio'); }
+        cover.classList.remove('placeholder');
+        cover.innerHTML = '';
+        cover.onload = () => cover.classList.add('loaded');
+        cover.onerror = () => showPlaceholder();
+        cover.src = url;
+      } else showPlaceholder();
     }
+
+    function updateLike() {
+      if (!currentObject) { likeBtn.classList.remove('liked'); return; }
+      const favKey = currentBucket + '/' + currentObject.key;
+      likeBtn.classList.toggle('liked', favorites.has(favKey));
+      const label = favorites.has(favKey) ? 'Убрать из избранного' : 'В избранное';
+      likeBtn.setAttribute('aria-label', label);
+      likeBtn.title = label;
+    }
+
+    async function makePlaceholderArtwork() {
+      const c = document.createElement('canvas');
+      c.width = c.height = 512;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 512, 512);
+      g.addColorStop(0, '#1f1f1f'); g.addColorStop(1, '#0a0a0a');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = '#4a9eff'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(200, 360); ctx.lineTo(200, 160); ctx.lineTo(350, 130); ctx.lineTo(350, 330); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(165, 370, 45, 32, -0.3, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(315, 340, 45, 32, -0.3, 0, Math.PI * 2); ctx.stroke();
+      return new Promise(r => c.toBlob(b => r(b ? URL.createObjectURL(b) : null), 'image/png'));
+    }
+
     function setMeta(o, tags) {
       const fullName = o.key.split('/').pop();
       const {base} = splitName(fullName);
-      titleEl.textContent = tags?.title || base;
-      artistEl.textContent = tags?.artist || '—';
+      const title = tags?.title || base;
+      const artist = tags?.artist || '—';
+      titleEl.textContent = title;
+      artistEl.textContent = artist;
       const chips = [];
       if (tags?.album) chips.push(tags.album);
       if (tags?.year) chips.push(tags.year);
       if (tags?.genre) chips.push(tags.genre);
       extraEl.innerHTML = chips.map(c => `<span>${esc(c)}</span>`).join('');
-      if (tags?.coverUrl && settings.showCover) setCover(tags.coverUrl); else setCover(null);
+      if (tags?.coverUrl && settings.showCover) setCover(tags.coverUrl);
+      else showPlaceholder();
+      return {title, artist, album: tags?.album || '', coverUrl: tags?.coverUrl || null};
     }
+
+    async function updateMediaSession(meta) {
+      if (!('mediaSession' in navigator)) return;
+      try {
+        let artwork = [];
+        if (meta.coverUrl) artwork = [{src: meta.coverUrl, sizes: '512x512', type: 'image/jpeg'}];
+        else { const ph = await makePlaceholderArtwork(); if (ph) artwork = [{src: ph, sizes: '512x512', type: 'image/png'}]; }
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: meta.title || '',
+          artist: meta.artist && meta.artist !== '—' ? meta.artist : '',
+          album: meta.album || '',
+          artwork
+        });
+      } catch (e) { logError('mediaSession.metadata', e); }
+    }
+
+    function updatePositionState() {
+      if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+      const now = Date.now();
+      if (now - lastPosUpdate < 900) return;
+      lastPosUpdate = now;
+      const d = audio.duration;
+      if (!isFinite(d) || d <= 0) return;
+      try {
+        navigator.mediaSession.setPositionState({
+          duration: d,
+          playbackRate: audio.playbackRate || 1,
+          position: Math.max(0, Math.min(d, audio.currentTime || 0))
+        });
+      } catch {}
+    }
+
+    function bindMediaSessionActions() {
+      if (!('mediaSession' in navigator)) return;
+      const ms = navigator.mediaSession;
+      const safe = (a, fn) => { try { ms.setActionHandler(a, fn); } catch {} };
+      safe('play', () => audio.play().then(() => setPlayIcon(true)).catch(() => {}));
+      safe('pause', () => { audio.pause(); setPlayIcon(false); });
+      safe('stop', () => { audio.pause(); audio.currentTime = 0; setPlayIcon(false); });
+      safe('previoustrack', () => prev());
+      safe('nexttrack', () => next());
+      safe('seekbackward', d => { audio.currentTime = Math.max(0, audio.currentTime - (d?.seekOffset || 10)); });
+      safe('seekforward', d => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + (d?.seekOffset || 10)); });
+      safe('seekto', d => { if (d?.seekTime != null) audio.currentTime = d.seekTime; });
+    }
+
     async function load(o, tags, autoplay = true) {
       setError('');
       currentObject = o;
       const fullName = o.key.split('/').pop();
-      if (!tags && settings.readTags && isAudio(fullName)) { try { tags = await fetchID3(o); } catch {} }
-      setMeta(o, tags);
+      if (!tags && settings.readTags && isAudio(fullName)) {
+        try { tags = await fetchID3(o); } catch {}
+      }
+      const meta = setMeta(o, tags);
+      updateLike();
+      await updateMediaSession(meta);
       try {
         currentUrl = await signed(o, 3600);
-        audio.src = currentUrl; audio.load();
-        fill.style.width = '0%'; curEl.textContent = '0:00'; durEl.textContent = '0:00';
+        audio.src = currentUrl;
+        audio.load();
+        fill.style.width = '0%';
+        curEl.textContent = '0:00';
+        durEl.textContent = '0:00';
         if (autoplay) { try { await audio.play(); setPlayIcon(true); } catch { setPlayIcon(false); } }
         else setPlayIcon(false);
-      } catch (e) { logError('player.load', e); setError(explainS3Error(e, 'Не удалось получить ссылку на аудио')); }
+      } catch (e) {
+        logError('player.load', e);
+        setError(explainS3Error(e, 'Не удалось получить ссылку на аудио'));
+      }
     }
+
     async function open(o, list) {
       queue = (list || []).filter(x => x.kind === 'file' && isAudio(x.key.split('/').pop()));
       index = queue.findIndex(x => x.key === o.key);
       if (index < 0) { queue = [o]; index = 0; }
-      ov.classList.remove('hidden'); lock();
+      ov.classList.remove('hidden');
+      lock();
+      bindMediaSessionActions();
       await load(o, null, true);
     }
-    function close() { try { audio.pause(); } catch {} ov.classList.add('hidden'); unlock(); }
+
+    function close() {
+      try { audio.pause(); } catch {}
+      ov.classList.add('hidden');
+      unlock();
+      if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'none'; } catch {} }
+    }
+
     function playPause() {
       if (audio.paused) audio.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
       else { audio.pause(); setPlayIcon(false); }
     }
-    async function next() { if (queue.length < 2) return; index = (index + 1) % queue.length; await load(queue[index], null, true); }
+
+    async function next() {
+      if (queue.length < 2) return;
+      index = (index + 1) % queue.length;
+      await load(queue[index], null, true);
+    }
+
     async function prev() {
       if (queue.length < 2) return;
       if (audio.currentTime > 3) { audio.currentTime = 0; return; }
       index = (index - 1 + queue.length) % queue.length;
       await load(queue[index], null, true);
     }
+
     function updateBar() {
       const d = audio.duration || 0, c = audio.currentTime || 0;
       if (!dragging && d > 0) fill.style.width = Math.min(100, c / d * 100) + '%';
       curEl.textContent = fmtTime(c);
       durEl.textContent = d ? fmtTime(d) : '0:00';
+      updatePositionState();
     }
+
     function seekFromEvent(e) {
       const rect = bar.getBoundingClientRect();
       const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
@@ -1472,45 +1585,64 @@ if (!S3Client) {
         audio.currentTime = ratio * audio.duration;
         fill.style.width = (ratio * 100) + '%';
         curEl.textContent = fmtTime(audio.currentTime);
+        updatePositionState();
       }
     }
-    bar.addEventListener('pointerdown', e => { dragging = true; bar.setPointerCapture(e.pointerId); seekFromEvent(e); });
+
+    bar.addEventListener('pointerdown', e => {
+      dragging = true;
+      bar.setPointerCapture(e.pointerId);
+      seekFromEvent(e);
+    });
     bar.addEventListener('pointermove', e => { if (dragging) seekFromEvent(e); });
-    bar.addEventListener('pointerup', e => { dragging = false; try { bar.releasePointerCapture(e.pointerId); } catch {} });
+    bar.addEventListener('pointerup', e => {
+      dragging = false;
+      try { bar.releasePointerCapture(e.pointerId); } catch {}
+    });
     bar.addEventListener('pointercancel', () => { dragging = false; });
 
     playBtn.onclick = playPause;
     nextBtn.onclick = () => next();
     prevBtn.onclick = () => prev();
     closeBtn.onclick = close;
+    likeBtn.onclick = () => {
+      if (!currentObject) return;
+      const favKey = currentBucket + '/' + currentObject.key;
+      favorites.has(favKey) ? favorites.delete(favKey) : favorites.add(favKey);
+      localStorage.setItem('cloud-favorites', JSON.stringify([...favorites]));
+      updateLike();
+      renderObjects();
+      toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
+    };
     ov.onclick = e => { if (e.target === ov) close(); };
 
     audio.addEventListener('timeupdate', updateBar);
-    audio.addEventListener('loadedmetadata', updateBar);
+    audio.addEventListener('loadedmetadata', () => { updateBar(); updatePositionState(); });
     audio.addEventListener('play', () => setPlayIcon(true));
     audio.addEventListener('pause', () => setPlayIcon(false));
-    audio.addEventListener('ended', () => { setPlayIcon(false); if (settings.autoNext && queue.length > 1) next(); });
+    audio.addEventListener('ended', () => {
+      setPlayIcon(false);
+      if (settings.autoNext && queue.length > 1) next();
+    });
     audio.addEventListener('error', async () => {
       if (!currentObject) return;
       setError('Ссылка истекла или недоступна. Обновление…');
       try {
         const newUrl = await signed(currentObject, 3600);
-        const wasPlaying = !audio.paused, t = audio.currentTime;
-        currentUrl = newUrl; audio.src = newUrl; audio.load(); audio.currentTime = t;
+        const wasPlaying = !audio.paused;
+        const t = audio.currentTime;
+        currentUrl = newUrl;
+        audio.src = newUrl;
+        audio.load();
+        audio.currentTime = t;
         if (wasPlaying) await audio.play();
         setError('');
-      } catch (e) { logError('player.error', e); setError(explainS3Error(e, 'Ошибка воспроизведения')); }
+      } catch (e) {
+        logError('player.error', e);
+        setError(explainS3Error(e, 'Ошибка воспроизведения'));
+      }
     });
-    volEl.oninput = () => {
-      audio.volume = Number(volEl.value);
-      if (audio.volume > 0) { audio.muted = false; lastVolume = audio.volume; }
-      setMuteIcon();
-    };
-    muteBtn.onclick = () => {
-      if (audio.muted || audio.volume === 0) { audio.muted = false; audio.volume = lastVolume || 1; volEl.value = audio.volume; }
-      else { lastVolume = audio.volume; audio.muted = true; }
-      setMuteIcon();
-    };
+
     return {open, close};
   })();
 
@@ -1731,7 +1863,7 @@ if (!S3Client) {
     if (p.hint) $('endpoint').placeholder = p.hint;
   };
 
-  /* ---------- Connect (кнопка type="button", без submit формы) ---------- */
+  /* ---------- Connect ---------- */
   function makeClient() {
     const endpoint = $('endpoint').value.trim();
     const region = $('region').value.trim();
