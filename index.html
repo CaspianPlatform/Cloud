@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Storage — S3 Client</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0b0b0d;--panel2:#121215;--line:#252529;--text:#f1f3f4;--muted:#9aa0a6;--blue:#8ab4f8;--blue2:#1a73e8;--red:#f28b82;--green:#81c995}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,Roboto,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:10px 16px}button:hover{background:#202124}button.primary{background:var(--blue);color:#07111f;border-color:transparent;font-weight:600}button.ghost{background:transparent}button.danger{color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 22px;position:sticky;top:0;background:#000e;backdrop-filter:blur(16px);z-index:3}
+.brand{font-size:19px;font-weight:650;letter-spacing:-.4px;white-space:nowrap}.brand span{color:var(--blue)}
+.search{margin-left:auto;max-width:560px;width:42%;position:relative}.search input{width:100%;border:1px solid transparent;background:#171719;border-radius:24px;padding:12px 18px 12px 42px;color:var(--text);outline:none}.search:before{content:"⌕";position:absolute;left:16px;top:7px;font-size:23px;color:var(--muted)}
+main{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 68px)}aside{border-right:1px solid var(--line);padding:22px 14px}.nav{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:12px 15px;color:var(--muted)}.nav.active{background:#172337;color:var(--blue)}.nav .ico{width:20px;text-align:center;font-size:17px}
+.content{padding:28px clamp(18px,4vw,54px);min-width:0}.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading h1{font-size:25px;font-weight:500;margin:0}.crumb{color:var(--muted);margin:14px 0 22px}.crumb button{border:0;background:none;padding:0;color:var(--blue);border-radius:0}.actions{display:flex;gap:9px;margin-left:auto;flex-wrap:wrap}
+.notice{color:var(--muted);font-size:12px;margin-top:18px}.table{width:100%;border-collapse:collapse;margin-top:14px}.table th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;border-bottom:1px solid var(--line);padding:13px 10px}.table td{border-bottom:1px solid #19191c;padding:13px 10px}.table tr:hover td{background:#0b0b0d}.name{display:flex;align-items:center;gap:12px;min-width:0}.fileico{font-size:20px;width:25px}.filename{overflow-wrap:anywhere}.muted{color:var(--muted)}.right{text-align:right}.empty{text-align:center;padding:70px 20px;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}.status{font-size:12px;color:var(--muted);margin-left:8px}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:11px;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:18px;z-index:10}.dialog{width:min(490px,100%);background:#101012;border:1px solid #303036;border-radius:24px;padding:26px;box-shadow:0 22px 80px #000}.dialog h2{font-size:22px;font-weight:550;margin:0 0 7px}.dialog p{color:var(--muted);margin:0 0 22px}.field{display:block;margin:14px 0}.field span{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}.field input{width:100%;background:#050505;border:1px solid #303036;border-radius:11px;padding:12px;color:var(--text);outline:none}.field input:focus{border-color:var(--blue)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.check{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:12px;margin:15px 0}.dialogfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}.error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}.hidden{display:none!important}.mobilemenu{display:none}
+@media(max-width:720px){main{grid-template-columns:1fr}aside{display:flex;gap:5px;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}.nav{white-space:nowrap;width:auto;padding:9px 12px}.nav .ico{width:auto}.content{padding:22px 15px}.top{padding:0 14px}.search{width:auto;flex:1}.search input{padding:10px 12px 10px 35px}.brand{font-size:17px}.table th:nth-child(3),.table td:nth-child(3){display:none}.table th:last-child,.table td:last-child{display:none}.heading h1{font-size:22px}.actions{width:100%;margin:12px 0 0}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">◈ <span>Storage</span></div>
+  <div class="search"><input id="search" type="search" placeholder="Поиск в текущем бакете…" aria-label="Поиск файлов"></div>
+  <button class="ghost" id="settingsBtn" title="Настройки подключения">⚙</button>
+</header>
+<main>
+  <aside>
+    <button class="nav active" data-view="files"><span class="ico">▦</span> Файлы</button>
+    <button class="nav" data-view="buckets"><span class="ico">▣</span> Бакеты</button>
+    <button class="nav" data-view="favorites"><span class="ico">☆</span> Избранное</button>
+  </aside>
+  <section class="content">
+    <div class="heading"><h1 id="pageTitle">Мои файлы</h1><span class="status" id="connStatus">Не подключено</span><div class="actions">
+      <button id="newFolder">＋ Папка</button><button id="uploadBtn" class="primary">↑ Загрузить</button><input id="fileInput" type="file" multiple hidden>
+    </div></div>
+    <div class="crumb" id="crumb">Подключитесь к S3, чтобы увидеть содержимое.</div>
+    <div id="listing"><div class="empty"><b>Ваше хранилище</b>Подключитесь к Timeweb S3 через настройки.</div></div>
+    <div class="notice">S3-compatible client · данные передаются напрямую между браузером и S3 endpoint.</div>
+  </section>
+</main>
+<div class="overlay" id="connectOverlay">
+  <form class="dialog" id="connectForm">
+    <h2>Подключение к S3</h2>
+    <p>Введите параметры вашего S3-хранилища Timeweb Cloud.</p>
+    <label class="field"><span>S3 Endpoint</span><input id="endpoint" placeholder="https://s3.twcstorage.ru" required></label>
+    <div class="formgrid">
+      <label class="field"><span>Region</span><input id="region" placeholder="ru-1" required></label>
+      <label class="field"><span>Bucket (необязательно)</span><input id="bucket" placeholder="Имя бакета"></label>
+    </div>
+    <label class="field"><span>Access Key ID</span><input id="access" autocomplete="username" required></label>
+    <label class="field"><span>Secret Access Key</span><input id="secret" type="password" autocomplete="current-password" required></label>
+    <label class="check"><input id="remember" type="checkbox"> Сохранить параметры в этом браузере (включая Secret Key)</label>
+    <div class="error" id="formError"></div>
+    <div class="dialogfoot"><button type="button" class="ghost" id="cancelConnect">Отмена</button><button class="primary" id="connectSubmit">Подключиться</button></div>
+    <div class="notice">Внимание: это клиент без Backend. Ключи используются в браузере. Не используйте постоянные ключи с широкими правами и не публикуйте их.</div>
+  </form>
+</div>
+<script type="module">
+import { S3Client, ListBucketsCommand, ListObjectsV2Command, PutObjectCommand, DeleteObjectCommand, CopyObjectCommand, GetObjectCommand } from "https://esm.sh/@aws-sdk/client-s3@3.750.0";
+import { getSignedUrl } from "https://esm.sh/@aws-sdk/s3-request-presigner@3.750.0";
+
+const $ = id => document.getElementById(id);
+let client = null, cfg = null, currentBucket = "", prefix = "", objects = [], view = "files";
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function setError(s){$("formError").textContent=s||""}
+function loadSaved(){
+ try{const x=JSON.parse(localStorage.getItem("tw-s3-config")||"null");if(x){$("endpoint").value=x.endpoint||"";$("region").value=x.region||"";$("bucket").value=x.bucket||"";$("access").value=x.access||"";$("secret").value=x.secret||"";$("remember").checked=true;}}catch{}
+}
+function connect(){
+ const endpoint=$("endpoint").value.trim(),region=$("region").value.trim(),accessKeyId=$("access").value.trim(),secretAccessKey=$("secret").value,bucket=$("bucket").value.trim();
+ if(!endpoint||!region||!accessKeyId||!secretAccessKey)throw Error("Заполните Endpoint, Region, Access Key и Secret Key.");
+ let url;try{url=new URL(endpoint)}catch{throw Error("Проверьте формат Endpoint. Нужен полный URL с https://")}
+ if(!["https:","http:"].includes(url.protocol))throw Error("Endpoint должен начинаться с https:// или http://");
+ cfg={endpoint:url.origin,region,accessKeyId,secretAccessKey,bucket};client=new S3Client({region,endpoint:cfg.endpoint,forcePathStyle:true,credentials:{accessKeyId,secretAccessKey}});
+}
+async function refreshBuckets(){
+ $("connStatus").textContent="Проверка…";
+ const result=await client.send(new ListBucketsCommand({}));
+ $("connStatus").textContent="Подключено";view="buckets";currentBucket="";prefix="";renderBuckets(result.Buckets||[]);
+}
+function renderBuckets(buckets){
+ $("pageTitle").textContent="Бакеты";$("crumb").textContent="Все доступные бакеты";
+ $("listing").innerHTML=buckets.length?`<table class="table"><thead><tr><th>Название</th><th>Дата создания</th><th></th></tr></thead><tbody>${buckets.map(b=>`<tr><td><button class="ghost" data-bucket="${esc(b.Name)}">▣ ${esc(b.Name)}</button></td><td class="muted">${b.CreationDate?new Date(b.CreationDate).toLocaleString():"—"}</td><td class="right"><span class="pill">BUCKET</span></td></tr>`).join("")}</tbody></table>`:`<div class="empty"><b>Бакеты не найдены</b>В этом аккаунте пока нет доступных бакетов.</div>`;
+ $("listing").querySelectorAll("[data-bucket]").forEach(b=>b.onclick=()=>openBucket(b.dataset.bucket));
+}
+async function openBucket(name){currentBucket=name;prefix="";view="files";await refreshObjects()}
+async function refreshObjects(){
+ if(!currentBucket)return;
+ $("connStatus").textContent="Загрузка…";
+ const res=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:prefix,Delimiter:"/"}));
+ objects=[...(res.CommonPrefixes||[]).map(x=>({kind:"folder",key:x.Prefix})),...(res.Contents||[]).filter(x=>x.Key!==prefix).map(x=>({kind:"file",...x}))];
+ $("connStatus").textContent="Подключено";renderObjects();
+}
+function renderObjects(){
+ $("pageTitle").textContent=currentBucket;
+ $("crumb").innerHTML=`<button id="toBuckets">Бакеты</button> / ${esc(currentBucket)}${prefix? " / "+esc(prefix):""}`;
+ $("toBuckets").onclick=()=>refreshBuckets();
+ const q=$("search").value.toLowerCase(), filtered=objects.filter(o=>(o.kind==="folder"?o.key.slice(prefix.length).replace(/\/$/,""):o.key.slice(prefix.length)).toLowerCase().includes(q));
+ if(!filtered.length){$("listing").innerHTML='<div class="empty"><b>Здесь пока пусто</b>Загрузите файл или создайте папку.</div>';return}
+ $("listing").innerHTML=`<table class="table"><thead><tr><th>Имя</th><th>Размер</th><th>Изменён</th><th></th></tr></thead><tbody>${filtered.map((o,i)=>{const name=o.kind==="folder"?o.key.slice(prefix.length).replace(/\/$/,""):o.key.slice(prefix.length);return `<tr><td><div class="name"><span class="fileico">${o.kind==="folder"?"📁":fileIcon(name)}</span>${o.kind==="folder"?`<button class="ghost filename" data-open="${i}">${esc(name)}</button>`:`<span class="filename">${esc(name)}</span>`}</div></td><td class="muted">${o.kind==="folder"?"—":formatSize(o.Size)}</td><td class="muted">${o.LastModified?new Date(o.LastModified).toLocaleString():"—"}</td><td class="right"><button class="ghost" data-action="${i}" aria-label="Действия">⋮</button></td></tr>`}).join("")}</tbody></table>`;
+ $("listing").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const o=filtered[+b.dataset.open];prefix=o.key;refreshObjects()});
+ $("listing").querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>itemMenu(filtered[+b.dataset.action]));
+}
+function fileIcon(n){const x=n.split(".").pop().toLowerCase();return ({jpg:"🖼",jpeg:"🖼",png:"🖼",gif:"🖼",webp:"🖼",pdf:"📕",zip:"🗜",rar:"🗜",mp4:"🎬",mp3:"🎵",txt:"📄",doc:"📄",docx:"📄",json:"{ }"})[x]||"📄"}
+function formatSize(n){if(n==null)return "—";if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";if(n<1073741824)return (n/1048576).toFixed(1)+" MB";return (n/1073741824).toFixed(2)+" GB"}
+async function itemMenu(o){
+ if(o.kind==="folder"){const name=o.key.slice(prefix.length).replace(/\/$/,"");const act=prompt(`Папка: ${name}\nВведите действие: open / delete`,"open");if(act==="delete"){if(confirm("Удалить все объекты внутри папки?")){await deletePrefix(o.key);await refreshObjects()}}else if(act==="open"){prefix=o.key;await refreshObjects()}return}
+ const name=o.key.split("/").pop(),act=prompt(`Файл: ${name}\nДействие: download / link / rename / delete`,"download");
+ if(act==="download"){const url=await getSignedUrl(client,new GetObjectCommand({Bucket:currentBucket,Key:o.key}),{expiresIn:3600});window.open(url,"_blank","noopener")}
+ if(act==="link"){const url=await getSignedUrl(client,new GetObjectCommand({Bucket:currentBucket,Key:o.key}),{expiresIn:3600});await navigator.clipboard.writeText(url);alert("Временная ссылка скопирована (действует 1 час).")}
+ if(act==="delete"&&confirm("Удалить файл?")){await client.send(new DeleteObjectCommand({Bucket:currentBucket,Key:o.key}));await refreshObjects()}
+ if(act==="rename"){const next=prompt("Новое имя файла:",name);if(next&&next!==name){const key=prefix+next;await client.send(new CopyObjectCommand({Bucket:currentBucket,Key:key,CopySource:encodeURIComponent(currentBucket+"/"+o.key).replace(/%2F/g,"/")}));await client.send(new DeleteObjectCommand({Bucket:currentBucket,Key:o.key}));await refreshObjects()}}
+}
+async function deletePrefix(p){const res=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:p}));for(const x of res.Contents||[])await client.send(new DeleteObjectCommand({Bucket:currentBucket,Key:x.Key}))}
+$("connectForm").addEventListener("submit",async e=>{e.preventDefault();setError("");$("connectSubmit").disabled=true;$("connectSubmit").textContent="Подключение…";try{connect();if($("remember").checked)localStorage.setItem("tw-s3-config",JSON.stringify({endpoint:cfg.endpoint,region:cfg.region,bucket:cfg.bucket,access:cfg.accessKeyId,secret:cfg.secretAccessKey}));else localStorage.removeItem("tw-s3-config");await refreshBuckets();$("connectOverlay").classList.add("hidden");if(cfg.bucket)await openBucket(cfg.bucket)}catch(err){client=null;$("connStatus").textContent="Ошибка";setError(err.message||String(err))}finally{$("connectSubmit").disabled=false;$("connectSubmit").textContent="Подключиться"}});
+$("settingsBtn").onclick=()=>$("connectOverlay").classList.remove("hidden");
+$("cancelConnect").onclick=()=>$("connectOverlay").classList.add("hidden");
+$("uploadBtn").onclick=()=>{if(!currentBucket){alert("Сначала откройте бакет.");return}$("fileInput").click()};
+$("fileInput").onchange=async e=>{const files=[...e.target.files];for(const f of files){try{await client.send(new PutObjectCommand({Bucket:currentBucket,Key:prefix+f.name,Body:f,ContentType:f.type||"application/octet-stream"}))}catch(err){alert("Ошибка загрузки "+f.name+": "+err.message)}}e.target.value="";await refreshObjects()};
+$("newFolder").onclick=async()=>{if(!currentBucket){alert("Сначала откройте бакет.");return}const name=prompt("Название папки:");if(name){await client.send(new PutObjectCommand({Bucket:currentBucket,Key:prefix+name.replace(/^\/+|\/+$/g,"")+"/",Body:""}));await refreshObjects()}};
+$("search").oninput=()=>{if(currentBucket)renderObjects()};
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x===b));if(b.dataset.view==="buckets"){if(client)refreshBuckets()}else if(b.dataset.view==="files"){if(currentBucket)refreshObjects()}else alert("Избранное пока не реализовано.")});
+loadSaved();
+</script>
+</body>
+</html>
