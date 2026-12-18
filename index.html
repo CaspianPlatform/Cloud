@@ -185,7 +185,7 @@ button.iconbtn .ui-icon{margin:0;width:19px;height:19px}
 .icon-dot{fill:currentColor;stroke:none}
 
 /* Connect overlay */
-html.connect-open,body.connect-open{width:100%;height:100%;min-height:0;overflow:hidden!important;overscroll-behavior:none;position:fixed;inset:0}
+html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavior:none}
 #connectOverlay{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden;overscroll-behavior:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #connectOverlay .dialog{width:min(560px,100%);max-height:100%;height:auto;overflow:auto;padding:22px 22px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 24px 70px rgba(0,0,0,.72);animation:connectAppear .2s ease-out;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:0;align-content:center}
 @keyframes connectAppear{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
@@ -194,7 +194,7 @@ html.connect-open,body.connect-open{width:100%;height:100%;min-height:0;overflow
 #connectOverlay .connect-title-row{grid-column:1/-1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 #connectOverlay .connect-title-row h2{margin:0 0 5px;color:var(--text);font-size:19px;font-weight:700}
 #connectOverlay .connect-title-row p{margin:0 0 10px;color:var(--muted);font-size:13px}
-#connectOverlay .help-connect{flex:none;width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel2);color:var(--blue);border-radius:10px}
+#connectOverlay .help-connect{flex:none;width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel2);color:var(--blue);border-radius:10px;position:relative;z-index:3;pointer-events:auto}
 #connectOverlay .help-connect:hover{border-color:var(--blue)}
 #connectOverlay .provider-row{grid-column:1/-1;margin:4px 0 6px}
 #connectOverlay .formgrid{display:contents}
@@ -249,7 +249,7 @@ html.connect-open,body.connect-open{width:100%;height:100%;min-height:0;overflow
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ===== Custom Audio Player (Cloud style) ===== */
+/* Custom Audio Player */
 #playerOverlay{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain}
 .player-card{position:relative;width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 24px 80px rgba(0,0,0,.65);animation:playerIn .2s ease-out;display:flex;flex-direction:column;gap:14px}
 @keyframes playerIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
@@ -363,7 +363,7 @@ html.connect-open,body.connect-open{width:100%;height:100%;min-height:0;overflow
   </div>
   <div class="search">
     <svg class="search-icon ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
-    <input id="search" type="search" placeholder="Поиск файлов…" aria-label="Поиск файлов" onchange="if(this.oninput)this.oninput()">
+    <input id="search" type="search" placeholder="Поиск файлов…" aria-label="Поиск файлов">
   </div>
   <button class="iconbtn ghost" id="settingsBtn" title="Настройки" aria-label="Настройки">
     <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -441,12 +441,13 @@ html.connect-open,body.connect-open{width:100%;height:100%;min-height:0;overflow
 
 <!-- Connect overlay -->
 <div class="overlay" id="connectOverlay">
-  <form class="dialog" id="connectForm">
+  <form class="dialog" id="connectForm" novalidate onsubmit="return false">
     <div class="connect-logo" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M7 18.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9a4.8 4.8 0 0 0 1 9.5Z"/>
       </svg>
     </div>
+
     <div class="connect-title-row">
       <div>
         <h2>Подключение к S3</h2>
@@ -487,13 +488,13 @@ html.connect-open,body.connect-open{width:100%;height:100%;min-height:0;overflow
     <label class="field"><span>Access Key ID</span><input id="access" autocomplete="username" required></label>
     <label class="field"><span>Secret Access Key</span><input id="secret" type="password" autocomplete="current-password" required></label>
 
-    <label class="check"><input id="remember" type="checkbox"> Сохранить параметры в LocalStorage (включая Secret Key)</label>
+    <label class="check"><input id="remember" type="checkbox" checked> Сохранить параметры в LocalStorage (включая Secret Key)</label>
 
     <div class="error" id="formError"></div>
 
     <div class="dialogfoot">
       <button type="button" class="ghost" id="cancelConnect">Отмена</button>
-      <button class="primary" id="connectSubmit">Подключиться</button>
+      <button type="button" class="primary" id="connectSubmit">Подключиться</button>
     </div>
 
     <div class="notice">Ключи хранятся в LocalStorage этого браузера в открытом виде. Используйте отдельные S3-ключи с минимальными правами и не работайте с недоверенных устройств.</div>
@@ -589,84 +590,12 @@ html.connect-open,body.connect-open{width:100%;height:100%;min-height:0;overflow
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
-import {S3Client,ListBucketsCommand,ListObjectsV2Command,PutObjectCommand,DeleteObjectCommand,DeleteObjectsCommand,CopyObjectCommand,GetObjectCommand,HeadBucketCommand} from 'https://cdn.jsdelivr.net/npm/@aws-sdk/client-s3@3.750.0/+esm';
-import {getSignedUrl} from 'https://cdn.jsdelivr.net/npm/@aws-sdk/s3-request-presigner@3.750.0/+esm';
-
+/* ======================================================================
+   BOOTSTRAP: UI-обработчики (не зависят от SDK) навешиваются СРАЗУ.
+   Импорт AWS SDK идёт параллельно; кнопка «Инструкция» работает всегда.
+   ====================================================================== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
-const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-const APP_VERSION = '1.2.0';
-
-let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
-let activeView = 'files', layout = 'list', selected = new Set();
-let favorites = new Set((() => {
-  try { const v = JSON.parse(localStorage.getItem('cloud-favorites') || '[]'); return Array.isArray(v) ? v : []; }
-  catch { return []; }
-})());
-
-const tagCache = new Map();
-const tagLoading = new Set();
-const errorLog = [];
-
-const DEFAULTS = {
-  theme: 'dark',
-  density: 'normal',
-  defaultLayout: 'list',
-  defaultSortBy: 'name',
-  defaultSortDir: 'asc',
-  confirmDelete: true,
-  autoRefresh: 0,
-  rememberKeys: false,
-  parallelUploads: 2,
-  showHidden: false,
-  touchOpenFolders: true,
-  readTags: true,
-  showCover: true,
-  autoNext: true,
-  miniPlayer: true,
-  requestTimeout: 30000,
-  maxAttempts: 2,
-  forcePathStyle: true
-};
-let settings = {...DEFAULTS};
-try {
-  const s = JSON.parse(localStorage.getItem('cloud-settings') || '{}');
-  if (s && typeof s === 'object') settings = {...DEFAULTS, ...s};
-} catch {}
-layout = settings.defaultLayout === 'grid' ? 'grid' : 'list';
-
-function saveSettings(patch) {
-  Object.assign(settings, patch);
-  localStorage.setItem('cloud-settings', JSON.stringify(settings));
-  applySettings();
-}
-
-function applySettings() {
-  document.documentElement.dataset.theme = settings.theme === 'system'
-    ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
-    : settings.theme;
-  document.documentElement.dataset.density = settings.density;
-  if (client && cfg) {
-    client = new S3Client({
-      region: cfg.region,
-      endpoint: cfg.endpoint,
-      forcePathStyle: settings.forcePathStyle,
-      credentials: {accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey},
-      maxAttempts: settings.maxAttempts
-    });
-  }
-}
-
-function logError(where, err) {
-  errorLog.push({
-    t: new Date().toISOString(),
-    where,
-    msg: String(err?.message || err || ''),
-    code: err?.Code || err?.code || err?.name || ''
-  });
-  if (errorLog.length > 50) errorLog.shift();
-}
 
 const lock = () => document.body.classList.add('modal-open');
 const unlock = () => {
@@ -676,12 +605,10 @@ const unlock = () => {
       $('playerOverlay').classList.contains('hidden'))
     document.body.classList.remove('modal-open');
 };
-
-function setConnectOpen(open) {
+const setConnectOpen = open => {
   document.documentElement.classList.toggle('connect-open', open);
   document.body.classList.toggle('connect-open', open);
-}
-
+};
 function showConnect() {
   $('connectOverlay').classList.remove('hidden');
   setConnectOpen(true);
@@ -696,1233 +623,14 @@ function hideConnect() {
 
 function toast(msg, ms = 2000) {
   const el = $('toast');
+  if (!el) return;
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toast._t);
   toast._t = setTimeout(() => el.classList.remove('show'), ms);
 }
 
-function loadSaved() {
-  try {
-    const x = JSON.parse(localStorage.getItem('tw-s3-config') || 'null');
-    if (x) {
-      $('endpoint').value = x.endpoint || '';
-      $('region').value = x.region || '';
-      $('bucket').value = x.bucket || '';
-      $('access').value = x.access || '';
-      $('secret').value = x.secret || '';
-      $('remember').checked = true;
-    }
-  } catch {}
-}
-
-function makeClient() {
-  const endpoint = $('endpoint').value.trim();
-  const region = $('region').value.trim();
-  const accessKeyId = $('access').value.trim();
-  const secretAccessKey = $('secret').value;
-  const bucket = $('bucket').value.trim();
-  if (!endpoint || !region || !accessKeyId || !secretAccessKey)
-    throw Error('Заполните Endpoint, Region, Access Key и Secret Key.');
-  let u;
-  try { u = new URL(endpoint); }
-  catch { throw Error('Укажите корректный Endpoint с https:// или http://'); }
-  if (!['https:', 'http:'].includes(u.protocol))
-    throw Error('Endpoint должен начинаться с https:// или http://');
-  if (u.username || u.password || u.search || u.hash)
-    throw Error('Endpoint не должен содержать логин, пароль, параметры или #.');
-  const cleanEndpoint = u.href.replace(/\/+$/, '');
-  cfg = {endpoint: cleanEndpoint, region, accessKeyId, secretAccessKey, bucket};
-  client = new S3Client({
-    region,
-    endpoint: cfg.endpoint,
-    forcePathStyle: settings.forcePathStyle,
-    credentials: {accessKeyId, secretAccessKey},
-    maxAttempts: settings.maxAttempts
-  });
-}
-
-function setError(s) { $('formError').textContent = s || ''; }
-function setStatus(s) { $('connStatus').textContent = s; }
-
-function explainS3Error(err, context = 'Ошибка S3') {
-  const name = err?.name || 'Ошибка';
-  const code = err?.Code || err?.code || name;
-  const status = err?.$metadata?.httpStatusCode || err?.statusCode;
-  const requestId = err?.$metadata?.requestId;
-  const raw = String(err?.message || err || 'Неизвестная ошибка');
-  if (/Failed to fetch|Load failed|NetworkError|fetch failed/i.test(raw)) {
-    return 'Браузер не смог получить ответ от S3 Endpoint (Load failed). Возможные причины: CORS/preflight на стороне бакета или endpoint, недоступный адрес, TLS/сертификат или блокировка сети. Проверьте Endpoint и CORS именно у указанного бакета. Подробность браузера: ' + raw;
-  }
-  if (code === 'SignatureDoesNotMatch' || /SignatureDoesNotMatch/i.test(raw))
-    return context + ': неверный Secret Access Key или регион. Проверьте ключи и Region.';
-  if (code === 'AccessDenied' || status === 403)
-    return context + ': доступ запрещён (403). Проверьте права ключа на бакет и CORS.';
-  if (code === 'SlowDown' || status === 429)
-    return context + ': сервер просит снизить частоту запросов (429). Повторите позже.';
-  if (code === 'RequestTimeout' || name === 'AbortError' || name === 'TimeoutError')
-    return context + ': таймаут запроса. Проверьте сеть и доступность Endpoint.';
-  let out = context + ': ' + code + (status ? ' (HTTP ' + status + ')' : '') + '. ' + raw;
-  if (requestId) out += ' Request ID: ' + requestId;
-  return out;
-}
-
-function trapFocus(container) {
-  const get = () => [...container.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
-    .filter(el => el.offsetParent !== null);
-  const onKey = e => {
-    if (e.key !== 'Tab') return;
-    const f = get(); if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  };
-  container.addEventListener('keydown', onKey);
-  return () => container.removeEventListener('keydown', onKey);
-}
-
-function modal({title, body = '', fields = [], confirmText = 'Сохранить', danger = false, wide = false}) {
-  return new Promise(resolve => {
-    const ov = $('modalOverlay'), dlg = $('modalDialog');
-    const prevFocus = document.activeElement;
-    $('modalTitle').textContent = title;
-    dlg.classList.toggle('wide', wide);
-    $('modalBody').innerHTML = body;
-    for (let i = 0; i < fields.length; i++) {
-      const f = fields[i];
-      const wrap = document.createElement('label');
-      wrap.className = 'field';
-      wrap.innerHTML = `<span>${esc(f.label)}</span><input id="modalField${i}" type="${f.type || 'text'}" value="${esc(f.value || '')}" placeholder="${esc(f.placeholder || '')}" ${f.required ? 'required' : ''}>`;
-      $('modalBody').append(wrap);
-    }
-    $('modalFoot').innerHTML = `<button type="button" class="ghost" data-close>Отмена</button><button type="button" class="${danger ? 'danger' : 'primary'}" id="modalConfirm">${esc(confirmText)}</button>`;
-    ov.classList.remove('hidden');
-    lock();
-    const release = trapFocus(dlg);
-    const close = v => {
-      release();
-      ov.classList.add('hidden');
-      unlock();
-      ov.onclick = null;
-      $('modalX').onclick = null;
-      $('modalFoot').innerHTML = '';
-      if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch {}
-      resolve(v);
-    };
-    ov.onclick = e => { if (e.target === ov) close(null); };
-    $('modalX').onclick = () => close(null);
-    $('modalFoot').querySelector('[data-close]').onclick = () => close(null);
-    $('modalConfirm').onclick = () => {
-      const vals = fields.map((f, i) => $(`modalField${i}`).value);
-      if (fields.some((f, i) => f.required && !vals[i].trim())) return;
-      close(fields.length ? vals : true);
-    };
-    if (fields.length) $('modalField0').focus();
-  });
-}
-
-async function notify(title, message) {
-  await modal({title, body: `<p>${esc(message)}</p>`, confirmText: 'Понятно'});
-}
-async function askDelete(title, message) {
-  if (!settings.confirmDelete) return true;
-  return await modal({title, body: `<p>${esc(message)}</p>`, confirmText: 'Удалить', danger: true}) === true;
-}
-
-function svgIcon(type) {
-  const paths = {
-    star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.4 4.86 5.366.78a.53.53 0 0 1 .294.904l-3.883 3.785.917 5.345a.53.53 0 0 1-.77.56L12 16.005l-4.8 2.524a.53.53 0 0 1-.77-.56l.917-5.345L3.464 8.84a.53.53 0 0 1 .294-.904l5.366-.78z"/>',
-    folder: '<path d="M20 20a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-8l-2-3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/>',
-    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
-    pdf: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h2a2 2 0 1 1 0 4H8zm6 4v-4h1a2 2 0 1 1 0 4zm5-4h-2v4m0-2h2"/>',
-    archive: '<path d="m21 8-2-4H5L3 8"/><path d="M3 8h18v12H3z"/><path d="M10 12h4"/>',
-    video: '<path d="m16 13 5 3V8l-5 3"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
-    audio: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
-    code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6m6-16-4 20"/>',
-    file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/>',
-    'more-horizontal': '<circle class="icon-dot" cx="12" cy="12" r="1.4"/><circle class="icon-dot" cx="19" cy="12" r="1.4"/><circle class="icon-dot" cx="5" cy="12" r="1.4"/>',
-    check: '<path d="m5 12 5 5L20 7"/>',
-    x: '<path d="m6 6 12 12M18 6 6 18"/>',
-    play: '<path d="M7 4v16l13-8z"/>',
-    pause: '<path d="M8 5v14M16 5v14"/>',
-    next: '<path d="M18 5v14M5 5l10 7-10 7z"/>',
-    prev: '<path d="M6 5v14M19 5 9 12l10 7z"/>',
-    volume: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
-    mute: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>'
-  };
-  return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[type] || paths.file}</svg>`;
-}
-
-function splitName(fullName) {
-  const i = fullName.lastIndexOf('.');
-  if (i <= 0 || i === fullName.length - 1) return {base: fullName, ext: ''};
-  return {base: fullName.slice(0, i), ext: fullName.slice(i + 1).toLowerCase()};
-}
-
-function fileIcon(n) {
-  const x = n.split('.').pop().toLowerCase();
-  let t = 'file';
-  if (['jpg','jpeg','png','gif','webp','svg','avif'].includes(x)) t = 'image';
-  else if (x === 'pdf') t = 'pdf';
-  else if (['zip','rar','7z','tar','gz'].includes(x)) t = 'archive';
-  else if (['mp4','webm','mov','mkv'].includes(x)) t = 'video';
-  else if (AUDIO_EXT.includes(x)) t = 'audio';
-  else if (['json','js','html','css','xml','csv','md'].includes(x)) t = 'code';
-  return svgIcon(t);
-}
-
-function isAudio(name) {
-  const ext = name.split('.').pop().toLowerCase();
-  return AUDIO_EXT.includes(ext);
-}
-
-function formatSize(n) {
-  if (n == null) return '—';
-  if (n < 1024) return n + ' B';
-  if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
-  if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
-  return (n / 1073741824).toFixed(2) + ' GB';
-}
-
-function fmtTime(s) {
-  s = Number(s) || 0;
-  const m = Math.floor(s / 60);
-  const sec = Math.floor(s % 60);
-  return m + ':' + String(sec).padStart(2, '0');
-}
-
-/* ===== ID3v2 parser ===== */
-function decodeTextFrame(frame, utf8, latin1) {
-  const enc = frame[0];
-  let text = frame.subarray(1);
-  while (text.length && text[text.length - 1] === 0) text = text.subarray(0, text.length - 1);
-  try {
-    if (enc === 0) return latin1.decode(text);
-    if (enc === 1) return new TextDecoder('utf-16').decode(text).replace(/^\uFEFF/, '');
-    if (enc === 2) return new TextDecoder('utf-16be').decode(text);
-    if (enc === 3) return utf8.decode(text);
-  } catch {}
-  return '';
-}
-
-function readID3FromBytes(bytes) {
-  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  if (bytes.length < 10 || bytes[0] !== 0x49 || bytes[1] !== 0x44 || bytes[2] !== 0x33) return null;
-  const verMajor = bytes[3];
-  const flags = bytes[5];
-  const tagSize = ((bytes[6] & 0x7f) << 21) | ((bytes[7] & 0x7f) << 14) | ((bytes[8] & 0x7f) << 7) | (bytes[9] & 0x7f);
-  let pos = 10;
-  if (flags & 0x40) {
-    const extSize = verMajor === 4
-      ? ((bytes[pos] & 0x7f) << 21) | ((bytes[pos+1] & 0x7f) << 14) | ((bytes[pos+2] & 0x7f) << 7) | (bytes[pos+3] & 0x7f)
-      : dv.getUint32(pos);
-    pos += extSize;
-  }
-  const out = {};
-  const utf8 = new TextDecoder('utf-8');
-  const latin1 = new TextDecoder('latin1');
-  let coverBlob = null;
-  let coverMime = 'image/jpeg';
-
-  while (pos + 10 <= bytes.length && pos < 10 + tagSize) {
-    const id = String.fromCharCode(bytes[pos], bytes[pos+1], bytes[pos+2], bytes[pos+3]);
-    if (!/^[A-Z0-9]{4}$/.test(id)) break;
-    let size;
-    if (verMajor === 4) {
-      size = ((bytes[pos+4] & 0x7f) << 21) | ((bytes[pos+5] & 0x7f) << 14) | ((bytes[pos+6] & 0x7f) << 7) | (bytes[pos+7] & 0x7f);
-    } else {
-      size = dv.getUint32(pos + 4);
-    }
-    const dataStart = pos + 10;
-    if (size <= 0 || dataStart + size > bytes.length) break;
-    const frame = bytes.subarray(dataStart, dataStart + size);
-    if (id === 'TIT2') out.title = decodeTextFrame(frame, utf8, latin1);
-    else if (id === 'TPE1') out.artist = decodeTextFrame(frame, utf8, latin1);
-    else if (id === 'TALB') out.album = decodeTextFrame(frame, utf8, latin1);
-    else if (id === 'TRCK') out.track = decodeTextFrame(frame, utf8, latin1);
-    else if (id === 'TYER' || id === 'TDRC') out.year = decodeTextFrame(frame, utf8, latin1);
-    else if (id === 'TCON') out.genre = decodeTextFrame(frame, utf8, latin1);
-    else if (id === 'APIC') {
-      try {
-        let p = 0;
-        const enc = frame[p++];
-        let mimeEnd = p;
-        while (mimeEnd < frame.length && frame[mimeEnd] !== 0) mimeEnd++;
-        coverMime = new TextDecoder('latin1').decode(frame.subarray(p, mimeEnd)) || 'image/jpeg';
-        p = mimeEnd + 1;
-        p += 1; // picture type
-        if (enc === 1 || enc === 2) {
-          while (p + 1 < frame.length && !(frame[p] === 0 && frame[p+1] === 0)) p += 2;
-          p += 2;
-        } else {
-          while (p < frame.length && frame[p] !== 0) p++;
-          p += 1;
-        }
-        if (p < frame.length) {
-          coverBlob = new Blob([frame.subarray(p)], {type: coverMime});
-        }
-      } catch {}
-    }
-    pos = dataStart + size;
-  }
-  if (coverBlob) out._coverBlob = coverBlob;
-  return out;
-}
-
-async function fetchID3(object, opts = {}) {
-  const cacheKey = currentBucket + '/' + object.key;
-  if (tagCache.has(cacheKey)) return tagCache.get(cacheKey);
-  if (tagLoading.has(cacheKey)) return null;
-  tagLoading.add(cacheKey);
-  try {
-    const url = await signed(object, 300);
-    let tags = null;
-    try {
-      const res = await fetch(url, {headers: {Range: 'bytes=0-262143'}});
-      if (res.ok) {
-        const buf = await res.arrayBuffer();
-        tags = readID3FromBytes(new Uint8Array(buf));
-      }
-    } catch {}
-    if (!tags && (object.Size || 0) < 15 * 1024 * 1024) {
-      try {
-        const res = await fetch(url);
-        if (res.ok) {
-          const buf = await res.arrayBuffer();
-          tags = readID3FromBytes(new Uint8Array(buf));
-        }
-      } catch {}
-    }
-    if (tags) {
-      if (tags._coverBlob) {
-        tags.coverUrl = URL.createObjectURL(tags._coverBlob);
-      }
-      tagCache.set(cacheKey, tags);
-      return tags;
-    }
-    return null;
-  } catch (e) {
-    logError('fetchID3', e);
-    return null;
-  } finally {
-    tagLoading.delete(cacheKey);
-  }
-}
-
-function tagSummary(tags, fallbackName) {
-  if (!tags) return '';
-  const a = tags.artist || '';
-  const t = tags.title || '';
-  if (a && t) return `${a} — ${t}`;
-  return a || t || fallbackName;
-}
-
-async function ensureTags(o) {
-  if (!settings.readTags) return;
-  const name = o.key.split('/').pop();
-  if (!isAudio(name)) return;
-  const cacheKey = currentBucket + '/' + o.key;
-  if (tagCache.has(cacheKey)) {
-    applyTagsToDOM(o.key, tagCache.get(cacheKey), name);
-    return;
-  }
-  if (tagLoading.has(cacheKey)) return;
-  fetchID3(o).then(tags => {
-    if (tags) applyTagsToDOM(o.key, tags, name);
-  });
-}
-
-function applyTagsToDOM(key, tags, fallbackName) {
-  const summary = tagSummary(tags, fallbackName);
-  document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .tag-line`).forEach(el => {
-    el.textContent = summary;
-    el.classList.remove('hidden');
-  });
-  if (tags.coverUrl) {
-    document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .card-cover`).forEach(img => {
-      img.src = tags.coverUrl;
-      img.classList.remove('hidden');
-    });
-  }
-}
-
-/* ===== S3 operations ===== */
-async function refreshBuckets() {
-  setStatus('Проверка списка бакетов…');
-  try {
-    const r = await client.send(new ListBucketsCommand({}));
-    allBuckets = r.Buckets || [];
-    setStatus('Подключено');
-    activeView = 'buckets';
-    currentBucket = '';
-    prefix = '';
-    renderBuckets();
-    setNav();
-  } catch (err) {
-    logError('refreshBuckets', err);
-    throw new Error(explainS3Error(err, 'Не удалось получить список бакетов. Если ключ имеет доступ только к одному бакету, укажите его имя в поле Bucket. Для просмотра всех бакетов требуется право s3:ListAllMyBuckets.'));
-  }
-}
-
-function setNav() {
-  document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === activeView));
-}
-
-function renderBuckets() {
-  $('pageTitle').textContent = 'Бакеты';
-  $('crumb').textContent = 'Все доступные бакеты';
-  $('toolbar').classList.add('hidden');
-  $('bulkbar').classList.add('hidden');
-  $('listing').innerHTML = allBuckets.length
-    ? `<div class="gridfiles">${allBuckets.map(b => `
-        <div class="filecard" data-bucket="${esc(b.Name)}">
-          <div class="bigico">${svgIcon('archive')}</div>
-          <div class="fname">${esc(b.Name)}</div>
-          <div class="meta">Создан ${b.CreationDate ? new Date(b.CreationDate).toLocaleDateString() : '—'}</div>
-        </div>`).join('')}</div>`
-    : '<div class="empty"><b>Бакеты не найдены</b>В аккаунте нет доступных бакетов.</div>';
-  $('listing').querySelectorAll('[data-bucket]').forEach(el => {
-    el.onclick = () => openBucket(el.dataset.bucket).catch(e => notify('Ошибка', e.message));
-  });
-}
-
-async function openBucket(name) {
-  currentBucket = name;
-  prefix = '';
-  activeView = 'files';
-  selected.clear();
-  await refreshObjects();
-  setNav();
-}
-
-async function refreshObjects() {
-  if (!currentBucket) return;
-  setStatus('Загрузка…');
-  try {
-    let token, rows = [];
-    do {
-      const r = await client.send(new ListObjectsV2Command({
-        Bucket: currentBucket, Prefix: prefix, Delimiter: '/', ContinuationToken: token
-      }));
-      rows.push(
-        ...(r.CommonPrefixes || [])
-          .filter(x => typeof x?.Prefix === 'string' && x.Prefix.length)
-          .map(x => ({kind: 'folder', key: x.Prefix})),
-        ...(r.Contents || [])
-          .filter(x => typeof x?.Key === 'string' && x.Key !== prefix)
-          .map(x => ({kind: 'file', ...x, key: x.Key}))
-      );
-      token = r.IsTruncated ? r.NextContinuationToken : null;
-    } while (token);
-    objects = rows;
-    selected.clear();
-    setStatus('Подключено');
-    renderObjects();
-  } catch (err) {
-    setStatus('Ошибка');
-    logError('refreshObjects', err);
-    throw new Error(explainS3Error(err, 'Не удалось загрузить содержимое бакета'));
-  }
-}
-
-function visibleRows() {
-  const q = $('search').value.toLowerCase();
-  const sort = $('sortSelect').value;
-  let a = objects.filter(o => {
-    const fullName = o.kind === 'folder' ? o.key.slice(prefix.length).replace(/\/$/, '') : o.key.slice(prefix.length);
-    if (!settings.showHidden && fullName.startsWith('.')) return false;
-    const {base} = o.kind === 'folder' ? {base: fullName} : splitName(fullName);
-    return (base.toLowerCase().includes(q) || fullName.toLowerCase().includes(q));
-  });
-  if (activeView === 'favorites') {
-    a = a.filter(o => favorites.has(currentBucket + '/' + o.key));
-  }
-  a.sort((x, y) => {
-    if (x.kind !== y.kind) return x.kind === 'folder' ? -1 : 1;
-    if (sort === 'size') return (y.Size || 0) - (x.Size || 0);
-    if (sort === 'date') return new Date(y.LastModified || 0) - new Date(x.LastModified || 0);
-    return x.key.localeCompare(y.key, undefined, {numeric: true, sensitivity: 'base'});
-  });
-  return a;
-}
-
-function isTouch() {
-  return window.matchMedia('(pointer: coarse)').matches;
-}
-
-function renderObjects() {
-  $('pageTitle').textContent = currentBucket || 'Мои файлы';
-  const crumbParts = prefix ? prefix.split('/').filter(Boolean).map((p, i) =>
-    `<button data-crumb="${esc(prefix.split('/').slice(0, i + 1).join('/') + '/')}">${esc(p)}</button>`).join(' / ') : '';
-  $('crumb').innerHTML = `<button id="toBuckets">Бакеты</button> / ${esc(currentBucket)}${crumbParts ? ' / ' + crumbParts : ''}`;
-  $('toBuckets').onclick = async () => {
-    try { await refreshBuckets(); } catch (e) { await notify('Ошибка', e.message); }
-  };
-  $('crumb').querySelectorAll('[data-crumb]').forEach(b => b.onclick = () => {
-    prefix = b.dataset.crumb;
-    refreshObjects().catch(e => notify('Ошибка', e.message));
-  });
-
-  $('toolbar').classList.remove('hidden');
-  const rows = visibleRows();
-
-  const visibleKeys = new Set(rows.map(o => o.key));
-  [...selected].forEach(k => { if (!visibleKeys.has(k)) selected.delete(k); });
-
-  $('itemCount').textContent = `${rows.length} объектов`;
-  $('bulkbar').classList.toggle('hidden', selected.size === 0);
-  $('selectedCount').textContent = `Выбрано: ${selected.size}`;
-
-  if (!rows.length) {
-    $('listing').innerHTML = `<div class="empty"><b>${activeView === 'favorites' ? 'Избранное пока пусто' : 'Здесь пока пусто'}</b>${activeView === 'favorites' ? 'Добавляйте файлы в избранное через меню действий.' : 'Загрузите файл или создайте папку.'}</div>`;
-    return;
-  }
-
-  if (layout === 'grid') {
-    $('listing').innerHTML = `<div class="gridfiles">${rows.map((o, i) => {
-      const key = o.key;
-      const fullName = o.kind === 'folder' ? key.slice(prefix.length).replace(/\/$/, '') : key.slice(prefix.length);
-      const {base, ext} = o.kind === 'folder' ? {base: fullName, ext: ''} : splitName(fullName);
-      const id = esc(key);
-      const fav = favorites.has(currentBucket + '/' + key);
-      const audio = o.kind === 'file' && isAudio(fullName);
-      const cachedTags = audio ? tagCache.get(currentBucket + '/' + key) : null;
-      return `<div class="filecard ${selected.has(key) ? 'selected' : ''}" data-card="${i}" data-key="${id}">
-        <input class="pick" type="checkbox" data-select="${id}" ${selected.has(key) ? 'checked' : ''} aria-label="Выбрать">
-        <div class="bigico">${o.kind === 'folder' ? svgIcon('folder') : fileIcon(fullName)}</div>
-        <img class="card-cover hidden" alt="" style="position:absolute;top:44px;right:12px;width:28px;height:28px;border-radius:6px;object-fit:cover">
-        <div class="fname" title="${esc(fullName)}">${esc(base)}</div>
-        <div class="meta">${o.kind === 'folder' ? 'Папка' : formatSize(o.Size)}${ext ? `<span class="ext-badge">${esc(ext.toUpperCase())}</span>` : ''}</div>
-        <div class="tag-line hidden">${cachedTags ? esc(tagSummary(cachedTags, fullName)) : ''}</div>
-        <div class="meta">${fav ? svgIcon('star') + ' В избранном' : ''}</div>
-        ${audio ? `<button class="play-btn" data-play="${i}" title="Играть" aria-label="Играть">${svgIcon('play')}</button>` : ''}
-        <button class="menu-btn" data-menu="${id}" title="Действия" aria-label="Действия">${svgIcon('more-horizontal')}</button>
-      </div>`;
-    }).join('')}</div>`;
-  } else {
-    $('listing').innerHTML = `<table class="table">
-      <thead><tr>
-        <th><input type="checkbox" id="selectAll" aria-label="Выбрать всё"></th>
-        <th>Имя</th><th>Размер</th><th>Изменён</th><th></th>
-      </tr></thead><tbody>
-      ${rows.map((o, i) => {
-        const fullName = o.kind === 'folder' ? o.key.slice(prefix.length).replace(/\/$/, '') : o.key.slice(prefix.length);
-        const {base, ext} = o.kind === 'folder' ? {base: fullName, ext: ''} : splitName(fullName);
-        const key = esc(o.key);
-        const fav = favorites.has(currentBucket + '/' + o.key);
-        const audio = o.kind === 'file' && isAudio(fullName);
-        const cachedTags = audio ? tagCache.get(currentBucket + '/' + o.key) : null;
-        return `<tr>
-          <td><input type="checkbox" data-select="${key}" ${selected.has(o.key) ? 'checked' : ''}></td>
-          <td><div class="name">
-            <span class="fileico">${o.kind === 'folder' ? svgIcon('folder') : fileIcon(fullName)}</span>
-            <div class="name-wrap">
-              ${o.kind === 'folder'
-                ? `<button class="filename" data-open="${i}">${esc(base)}</button>`
-                : `<button class="filename" data-preview="${i}" title="${esc(fullName)}">${esc(base)}${ext ? `<span class="ext-badge">${esc(ext.toUpperCase())}</span>` : ''}</button>`}
-              ${audio ? `<div class="tag-line table-tag ${cachedTags ? '' : 'hidden'}">${cachedTags ? esc(tagSummary(cachedTags, fullName)) : ''}</div>` : ''}
-            </div>
-            ${fav ? `<span class="muted">${svgIcon('star')}</span>` : ''}
-          </div></td>
-          <td class="muted">${o.kind === 'folder' ? '—' : formatSize(o.Size)}</td>
-          <td class="muted">${o.LastModified ? new Date(o.LastModified).toLocaleString() : '—'}</td>
-          <td class="right">
-            ${audio ? `<button class="iconbtn ghost" data-play="${i}" aria-label="Играть" title="Играть">${svgIcon('play')}</button>` : ''}
-            <button class="iconbtn ghost" data-menu="${key}" aria-label="Действия">${svgIcon('more-horizontal')}</button>
-          </td>
-        </tr>`;
-      }).join('')}
-      </tbody></table>`;
-
-    const all = $('selectAll');
-    if (all) {
-      all.checked = rows.length > 0 && rows.every(o => selected.has(o.key));
-      all.onchange = () => {
-        selected = all.checked ? new Set(rows.map(o => o.key)) : new Set();
-        renderObjects();
-      };
-    }
-    $('listing').querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
-      prefix = rows[+b.dataset.open].key;
-      activeView = 'files';
-      refreshObjects().catch(e => notify('Ошибка', e.message));
-    });
-    $('listing').querySelectorAll('[data-preview]').forEach(b => b.onclick = () => {
-      const o = rows[+b.dataset.preview];
-      const name = o.key.split('/').pop();
-      if (isAudio(name) && settings.miniPlayer) {
-        player.open(o, rows);
-      } else {
-        preview(o).catch(e => notify('Ошибка', e.message));
-      }
-    });
-  }
-
-  $('listing').querySelectorAll('[data-select]').forEach(c => c.onchange = () => {
-    const k = c.dataset.select;
-    c.checked ? selected.add(k) : selected.delete(k);
-    renderObjects();
-  });
-  $('listing').querySelectorAll('[data-menu]').forEach(b => b.onclick = e => {
-    e.stopPropagation();
-    showActions(rows.find(o => o.key === b.dataset.menu));
-  });
-  $('listing').querySelectorAll('[data-play]').forEach(b => b.onclick = e => {
-    e.stopPropagation();
-    const o = rows[+b.dataset.play];
-    player.open(o, rows);
-  });
-
-  const cards = $('listing').querySelectorAll('[data-card]');
-  cards.forEach(c => {
-    c.ondblclick = () => {
-      const o = rows[+c.dataset.card];
-      if (o.kind === 'folder') {
-        prefix = o.key; activeView = 'files';
-        refreshObjects().catch(e => notify('Ошибка', e.message));
-      } else {
-        const name = o.key.split('/').pop();
-        if (isAudio(name) && settings.miniPlayer) player.open(o, rows);
-        else preview(o).catch(e => notify('Ошибка', e.message));
-      }
-    };
-    c.onclick = e => {
-      if (e.target.closest('button,input')) return;
-      const o = rows[+c.dataset.card];
-      if (isTouch() && settings.touchOpenFolders && o.kind === 'folder') {
-        prefix = o.key; activeView = 'files';
-        refreshObjects().catch(e => notify('Ошибка', e.message));
-        return;
-      }
-      if (selected.has(o.key)) selected.delete(o.key); else selected.add(o.key);
-      renderObjects();
-    };
-  });
-
-  rows.forEach(o => {
-    const name = o.key.split('/').pop();
-    if (o.kind === 'file' && isAudio(name) && settings.readTags) ensureTags(o);
-  });
-}
-
-async function signed(o, expires = 3600) {
-  return getSignedUrl(client, new GetObjectCommand({Bucket: currentBucket, Key: o.key}), {expiresIn: expires});
-}
-
-/* ===== Preview ===== */
-async function preview(o) {
-  try {
-    const url = await signed(o);
-    const name = o.key.split('/').pop();
-    const ext = name.split('.').pop().toLowerCase();
-    let body = '';
-
-    if (['png','jpg','jpeg','gif','webp','svg','avif'].includes(ext)) {
-      body = `<div class="previewbox"><img src="${url}" alt="${esc(name)}"></div>`;
-    } else if (['mp4','webm','mov'].includes(ext)) {
-      body = `<div class="previewbox"><video src="${url}" controls autoplay></video></div>`;
-    } else if (AUDIO_EXT.includes(ext)) {
-      let meta = '';
-      try {
-        const tags = tagCache.get(currentBucket + '/' + o.key) || await fetchID3(o);
-        if (tags) {
-          const cover = (tags.coverUrl && settings.showCover)
-            ? `<img class="tag-cover" src="${tags.coverUrl}" alt="">`
-            : `<div class="tag-cover placeholder">${svgIcon('audio')}</div>`;
-          const parts = [tags.album, tags.year, tags.genre].filter(Boolean).join(' · ');
-          meta = `<div class="tag-info">${cover}<div class="tag-text"><b>${esc(tags.title || name)}</b>${esc(tags.artist || '')}${parts ? ' · ' + esc(parts) : ''}</div></div>`;
-        }
-      } catch {}
-      body = meta + `<div class="previewbox"><audio src="${url}" controls></audio></div>`;
-    } else if (ext === 'pdf') {
-      body = `<div class="previewbox"><iframe src="${url}" title="${esc(name)}" style="width:100%;height:62vh"></iframe></div>`;
-    } else if (['txt','md','json','csv','xml','html','css','js','log'].includes(ext)) {
-      body = '<div class="previewbox">Загрузка текста…</div>';
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`Не удалось загрузить файл: HTTP ${res.status}`);
-      const txt = await res.text();
-      body = `<div class="previewbox"><pre>${esc(txt.slice(0, 500000))}${txt.length > 500000 ? '\n… Файл обрезан для предпросмотра' : ''}</pre></div>`;
-    } else {
-      body = '<p>Предпросмотр для этого формата недоступен. Можно скачать файл.</p>';
-    }
-
-    const action = await modal({title: name, body, wide: true, confirmText: 'Скачать'});
-    if (action) {
-      const a = document.createElement('a');
-      a.href = url; a.download = name; a.rel = 'noopener';
-      a.click();
-    }
-  } catch (err) {
-    logError('preview', err);
-    await notify('Ошибка предпросмотра', explainS3Error(err, 'Не удалось открыть предпросмотр'));
-  }
-}
-
-/* ===== Custom Audio Player ===== */
-const player = (() => {
-  const ov = $('playerOverlay');
-  const audio = $('playerAudio');
-  const cover = $('playerCover');
-  const titleEl = $('playerTitle');
-  const artistEl = $('playerArtist');
-  const extraEl = $('playerExtra');
-  const bar = $('playerBar');
-  const fill = $('playerBarFill');
-  const curEl = $('playerCurrent');
-  const durEl = $('playerDuration');
-  const playBtn = $('playerPlay');
-  const playIcon = $('playerPlayIcon');
-  const prevBtn = $('playerPrev');
-  const nextBtn = $('playerNext');
-  const closeBtn = $('playerClose');
-  const volEl = $('playerVolume');
-  const muteBtn = $('playerMute');
-  const errEl = $('playerError');
-
-  let queue = [];
-  let index = -1;
-  let currentObject = null;
-  let currentUrl = null;
-  let dragging = false;
-  let lastVolume = 1;
-
-  function setError(msg) { errEl.textContent = msg || ''; }
-
-  function setPlayIcon(playing) {
-    playIcon.innerHTML = playing
-      ? '<path d="M8 5v14M16 5v14"/>'
-      : '<path d="M7 4v16l13-8z"/>';
-    playBtn.setAttribute('aria-label', playing ? 'Пауза' : 'Играть');
-  }
-
-  function setMuteIcon() {
-    const muted = audio.muted || audio.volume === 0;
-    muteBtn.innerHTML = muted
-      ? '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>'
-      : '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>';
-  }
-
-  function setCover(url, fallbackIcon = true) {
-    if (url && settings.showCover) {
-      cover.src = url;
-      cover.classList.remove('placeholder');
-      cover.onerror = () => {
-        cover.removeAttribute('src');
-        cover.classList.add('placeholder');
-        cover.innerHTML = svgIcon('audio');
-      };
-    } else {
-      cover.removeAttribute('src');
-      cover.classList.add('placeholder');
-      cover.innerHTML = fallbackIcon ? svgIcon('audio') : '';
-    }
-  }
-
-  function setMeta(o, tags) {
-    const fullName = o.key.split('/').pop();
-    const {base} = splitName(fullName);
-    titleEl.textContent = tags?.title || base;
-    artistEl.textContent = tags?.artist || '—';
-    const chips = [];
-    if (tags?.album) chips.push(tags.album);
-    if (tags?.year) chips.push(tags.year);
-    if (tags?.genre) chips.push(tags.genre);
-    extraEl.innerHTML = chips.map(c => `<span>${esc(c)}</span>`).join('');
-    if (tags?.coverUrl && settings.showCover) setCover(tags.coverUrl);
-    else setCover(null);
-  }
-
-  async function load(o, tags, autoplay = true) {
-    setError('');
-    currentObject = o;
-    const fullName = o.key.split('/').pop();
-    if (!tags && settings.readTags && isAudio(fullName)) {
-      try { tags = await fetchID3(o); } catch {}
-    }
-    setMeta(o, tags);
-    try {
-      currentUrl = await signed(o, 3600);
-      audio.src = currentUrl;
-      audio.load();
-      fill.style.width = '0%';
-      curEl.textContent = '0:00';
-      durEl.textContent = '0:00';
-      if (autoplay) {
-        try { await audio.play(); setPlayIcon(true); }
-        catch (e) { setPlayIcon(false); }
-      } else setPlayIcon(false);
-    } catch (e) {
-      logError('player.load', e);
-      setError(explainS3Error(e, 'Не удалось получить ссылку на аудио'));
-    }
-  }
-
-  async function open(o, list) {
-    queue = (list || []).filter(x => x.kind === 'file' && isAudio(x.key.split('/').pop()));
-    index = queue.findIndex(x => x.key === o.key);
-    if (index < 0) { queue = [o]; index = 0; }
-    ov.classList.remove('hidden');
-    lock();
-    await load(o, null, true);
-  }
-
-  function close() {
-    try { audio.pause(); } catch {}
-    ov.classList.add('hidden');
-    unlock();
-  }
-
-  function playPause() {
-    if (audio.paused) audio.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
-    else { audio.pause(); setPlayIcon(false); }
-  }
-
-  async function next() {
-    if (queue.length < 2) return;
-    index = (index + 1) % queue.length;
-    await load(queue[index], null, true);
-  }
-
-  async function prev() {
-    if (queue.length < 2) return;
-    if (audio.currentTime > 3) { audio.currentTime = 0; return; }
-    index = (index - 1 + queue.length) % queue.length;
-    await load(queue[index], null, true);
-  }
-
-  function updateBar() {
-    const d = audio.duration || 0;
-    const c = audio.currentTime || 0;
-    if (!dragging && d > 0) fill.style.width = Math.min(100, c / d * 100) + '%';
-    curEl.textContent = fmtTime(c);
-    durEl.textContent = d ? fmtTime(d) : '0:00';
-  }
-
-  function seekFromEvent(e) {
-    const rect = bar.getBoundingClientRect();
-    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-    const ratio = Math.max(0, Math.min(1, x / rect.width));
-    if (audio.duration) {
-      audio.currentTime = ratio * audio.duration;
-      fill.style.width = (ratio * 100) + '%';
-      curEl.textContent = fmtTime(audio.currentTime);
-    }
-  }
-
-  bar.addEventListener('pointerdown', e => {
-    dragging = true;
-    bar.setPointerCapture(e.pointerId);
-    seekFromEvent(e);
-  });
-  bar.addEventListener('pointermove', e => {
-    if (dragging) seekFromEvent(e);
-  });
-  bar.addEventListener('pointerup', e => {
-    dragging = false;
-    try { bar.releasePointerCapture(e.pointerId); } catch {}
-  });
-  bar.addEventListener('pointercancel', () => { dragging = false; });
-
-  playBtn.onclick = playPause;
-  nextBtn.onclick = () => next();
-  prevBtn.onclick = () => prev();
-  closeBtn.onclick = close;
-  ov.onclick = e => { if (e.target === ov) close(); };
-
-  audio.addEventListener('timeupdate', updateBar);
-  audio.addEventListener('loadedmetadata', updateBar);
-  audio.addEventListener('play', () => setPlayIcon(true));
-  audio.addEventListener('pause', () => setPlayIcon(false));
-  audio.addEventListener('ended', () => {
-    setPlayIcon(false);
-    if (settings.autoNext && queue.length > 1) next();
-  });
-  audio.addEventListener('error', async () => {
-    if (!currentObject) return;
-    setError('Ссылка истекла или недоступна. Обновление…');
-    try {
-      const newUrl = await signed(currentObject, 3600);
-      const wasPlaying = !audio.paused;
-      const t = audio.currentTime;
-      currentUrl = newUrl;
-      audio.src = newUrl;
-      audio.load();
-      audio.currentTime = t;
-      if (wasPlaying) await audio.play();
-      setError('');
-    } catch (e) {
-      logError('player.error', e);
-      setError(explainS3Error(e, 'Ошибка воспроизведения'));
-    }
-  });
-
-  volEl.oninput = () => {
-    audio.volume = Number(volEl.value);
-    if (audio.volume > 0) { audio.muted = false; lastVolume = audio.volume; }
-    setMuteIcon();
-  };
-  muteBtn.onclick = () => {
-    if (audio.muted || audio.volume === 0) {
-      audio.muted = false;
-      audio.volume = lastVolume || 1;
-      volEl.value = audio.volume;
-    } else {
-      lastVolume = audio.volume;
-      audio.muted = true;
-    }
-    setMuteIcon();
-  };
-
-  return {
-    open,
-    close,
-    invalidate(key) {
-      tagCache.delete(key);
-      if (currentObject && (currentBucket + '/' + currentObject.key) === key) {
-        load(currentObject, null, false);
-      }
-    }
-  };
-})();
-
-/* ===== Actions ===== */
-async function showActions(o) {
-  const key = o.key;
-  const fullName = key.split('/').filter(Boolean).pop();
-  const {base} = splitName(fullName);
-  const folder = o.kind === 'folder';
-  const audio = !folder && isAudio(fullName);
-  const favKey = currentBucket + '/' + key;
-  const ov = $('modalOverlay');
-  const dlg = $('modalDialog');
-  const prevFocus = document.activeElement;
-
-  $('modalTitle').textContent = base;
-  dlg.classList.remove('wide');
-  $('modalBody').innerHTML = `
-    <p>${folder ? 'Папка' : 'Файл'} · ${folder ? '' : formatSize(o.Size)}${!folder && splitName(fullName).ext ? ' · ' + esc(splitName(fullName).ext.toUpperCase()) : ''}</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <button data-action="${folder ? 'open' : (audio && settings.miniPlayer ? 'play' : 'preview')}">${folder ? 'Открыть' : (audio && settings.miniPlayer ? 'Играть' : 'Предпросмотр')}</button>
-      <button data-action="download">Скачать</button>
-      <button data-action="rename">Переименовать</button>
-      <button data-action="favorite">${favorites.has(favKey) ? 'Убрать из избранного' : 'В избранное'}</button>
-      <button data-action="link">Копировать ссылку</button>
-      ${audio ? `<button data-action="refreshTags">Обновить теги</button>` : ''}
-      <button class="danger" data-action="delete">Удалить</button>
-    </div>`;
-  $('modalFoot').innerHTML = '<button type="button" class="ghost" id="actionDone">Закрыть</button>';
-  ov.classList.remove('hidden');
-  lock();
-  const release = trapFocus(dlg);
-
-  const close = () => {
-    release();
-    ov.classList.add('hidden');
-    unlock();
-    ov.onclick = null;
-    $('modalX').onclick = null;
-    $('modalFoot').innerHTML = '';
-    if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch {}
-  };
-  $('modalX').onclick = close;
-  $('actionDone').onclick = close;
-  ov.onclick = e => { if (e.target === ov) close(); };
-
-  $('modalBody').querySelectorAll('[data-action]').forEach(b => b.onclick = async () => {
-    const act = b.dataset.action;
-    close();
-    try {
-      if (act === 'open' && folder) {
-        prefix = key; activeView = 'files';
-        await refreshObjects();
-      }
-      if (act === 'play' && audio) {
-        const rows = visibleRows();
-        player.open(o, rows);
-      }
-      if (act === 'preview' && !folder) await preview(o);
-      if (act === 'download') await downloadObject(o);
-      if (act === 'rename') await renameObject(o);
-      if (act === 'favorite') {
-        favorites.has(favKey) ? favorites.delete(favKey) : favorites.add(favKey);
-        localStorage.setItem('cloud-favorites', JSON.stringify([...favorites]));
-        renderObjects();
-        toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
-      }
-      if (act === 'link') await createLink(o);
-      if (act === 'refreshTags') {
-        const k = currentBucket + '/' + o.key;
-        tagCache.delete(k);
-        const tags = await fetchID3(o);
-        if (tags) { applyTagsToDOM(o.key, tags, fullName); toast('Теги обновлены'); }
-        else toast('Теги не найдены');
-      }
-      if (act === 'delete') await deleteObject(o);
-    } catch (e) {
-      logError('action.' + act, e);
-      await notify('Ошибка', explainS3Error(e, 'Действие не выполнено'));
-    }
-  });
-}
-
-async function downloadObject(o) {
-  const url = await signed(o);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = o.key.split('/').pop();
-  a.rel = 'noopener';
-  a.click();
-}
-
-async function createLink(o) {
-  const v = await modal({
-    title: 'Временная ссылка',
-    body: '<p>Ссылка будет действовать выбранное количество времени.</p>',
-    fields: [{label: 'Срок действия (секунд)', value: '3600', type: 'number', required: true}],
-    confirmText: 'Создать'
-  });
-  if (!v) return;
-  const sec = Math.max(60, Math.min(604800, Number(v[0]) || 3600));
-  const url = await signed(o, sec);
-  try {
-    await navigator.clipboard.writeText(url);
-    toast(`Ссылка скопирована (действует ${sec} сек.)`);
-  } catch {
-    await modal({
-      title: 'Временная ссылка',
-      body: `<label class="field"><span>Скопируйте ссылку</span><input id="copyUrl" value="${esc(url)}" readonly></label>`,
-      confirmText: 'Закрыть'
-    });
-  }
-}
-
-async function renameObject(o) {
-  const old = o.key.split('/').filter(Boolean).pop();
-  const {base: oldBase, ext} = o.kind === 'folder' ? {base: old, ext: ''} : splitName(old);
-  const v = await modal({
-    title: 'Переименовать',
-    body: ext ? `<p>Расширение <b>.${esc(ext)}</b> сохранится автоматически.</p>` : '',
-    fields: [{label: 'Новое имя', value: oldBase, required: true}],
-    confirmText: 'Переименовать'
-  });
-  if (!v || !v[0].trim()) return;
-  let next = v[0].trim().replace(/[\\/]/g, '');
-  if (o.kind !== 'folder' && ext && !next.toLowerCase().endsWith('.' + ext)) {
-    next += '.' + ext;
-  }
-  if (next === old) return;
-  const dest = prefix + next + (o.kind === 'folder' ? '/' : '');
-
-  if (o.kind === 'folder') {
-    let token, items = [];
-    do {
-      const res = await client.send(new ListObjectsV2Command({
-        Bucket: currentBucket, Prefix: o.key, ContinuationToken: token
-      }));
-      items.push(...(res.Contents || []).filter(x => typeof x?.Key === 'string' && x.Key.startsWith(o.key)));
-      token = res.IsTruncated ? res.NextContinuationToken : null;
-    } while (token);
-    if (!items.length) { await notify('Папка пуста', 'Нечего переименовывать.'); return; }
-    const copied = [];
-    try {
-      for (const x of items) {
-        const newKey = dest + x.Key.slice(o.key.length);
-        await client.send(new CopyObjectCommand({
-          Bucket: currentBucket,
-          Key: newKey,
-          CopySource: encodeURIComponent(currentBucket + '/' + x.Key).replace(/%2F/g, '/')
-        }));
-        copied.push(newKey);
-      }
-      await deleteKeys(items.map(x => x.Key));
-    } catch (err) {
-      if (copied.length) { try { await deleteKeys(copied); } catch {} }
-      throw err;
-    }
-  } else {
-    await client.send(new CopyObjectCommand({
-      Bucket: currentBucket,
-      Key: dest,
-      CopySource: encodeURIComponent(currentBucket + '/' + o.key).replace(/%2F/g, '/')
-    }));
-    await client.send(new DeleteObjectCommand({Bucket: currentBucket, Key: o.key}));
-  }
-  await refreshObjects();
-}
-
-async function deleteKeys(keys) {
-  const clean = [...new Set(keys.filter(k => typeof k === 'string' && k.length))];
-  for (let i = 0; i < clean.length; i += 1000) {
-    const r = await client.send(new DeleteObjectsCommand({
-      Bucket: currentBucket,
-      Delete: {Objects: clean.slice(i, i + 1000).map(Key => ({Key})), Quiet: true}
-    }));
-    if (r.Errors?.length) {
-      const first = r.Errors[0];
-      throw new Error(`S3 не удалил ${r.Errors.length} объект(ов): ${first.Key || 'неизвестный объект'} — ${first.Message || first.Code || 'ошибка удаления'}`);
-    }
-  }
-}
-
-async function deleteObject(o) {
-  if (!await askDelete('Удалить объект?', o.kind === 'folder'
-    ? 'Будут удалены все объекты внутри папки. Это действие необратимо.'
-    : 'Файл будет безвозвратно удалён.')) return;
-
-  if (o.kind === 'folder') {
-    let token, keys = [];
-    do {
-      const r = await client.send(new ListObjectsV2Command({
-        Bucket: currentBucket, Prefix: o.key, ContinuationToken: token
-      }));
-      keys.push(...(r.Contents || []).map(x => x?.Key).filter(k => typeof k === 'string' && k));
-      token = r.IsTruncated ? r.NextContinuationToken : null;
-    } while (token);
-    await deleteKeys(keys);
-  } else {
-    await deleteKeys([o.key]);
-  }
-  await refreshObjects();
-}
-
-async function createFolder() {
-  if (!currentBucket) return notify('Нет бакета', 'Сначала откройте бакет.');
-  const v = await modal({
-    title: 'Новая папка',
-    fields: [{label: 'Название папки', placeholder: 'Новая папка', required: true}],
-    confirmText: 'Создать'
-  });
-  if (!v || !v[0].trim()) return;
-  const n = v[0].trim().replace(/^\/+|\/+$/g, '');
-  if (!n) return notify('Некорректное имя', 'Укажите название папки.');
-  await client.send(new PutObjectCommand({Bucket: currentBucket, Key: prefix + n + '/', Body: ''}));
-  await refreshObjects();
-}
-
-function progressItem(name) {
-  const el = document.createElement('div');
-  el.className = 'progressitem';
-  el.innerHTML = `<div class="progresshead"><span>${esc(name)}</span><span class="pct">Подготовка…</span><button data-cancel title="Отменить">${svgIcon('x')}</button></div><div class="progressbar"><i></i></div>`;
-  $('progresslist').prepend(el);
-  const update = (p, t) => {
-    el.querySelector('i').style.width = p + '%';
-    el.querySelector('.pct').textContent = t || p + '%';
-  };
-  let onCancel = null;
-  el.querySelector('[data-cancel]').onclick = () => { if (onCancel) onCancel(); };
-  update._setCancel = fn => { onCancel = fn; };
-  update._cleanup = () => { setTimeout(() => el.remove(), 4000); };
-  return update;
-}
-
-async function uploadFiles(files) {
-  if (!currentBucket) return notify('Нет бакета', 'Сначала откройте бакет.');
-  const limit = Math.max(1, Math.min(4, Number(settings.parallelUploads) || 2));
-  const queue = [...files];
-  const workers = [];
-  for (let w = 0; w < limit; w++) {
-    workers.push((async () => {
-      while (queue.length) {
-        const f = queue.shift();
-        if (f.size > MAX_SINGLE_PUT) {
-          await notify('Файл слишком большой', `«${f.name}» (${formatSize(f.size)}) превышает 5 ГБ. Для больших файлов требуется multipart upload, который в этой версии не поддерживается.`);
-          continue;
-        }
-        const update = progressItem(f.name);
-        const xhrRef = {x: null};
-        update._setCancel(() => {
-          if (xhrRef.x) xhrRef.x.abort();
-          update(0, 'Отменено');
-          update._cleanup();
-        });
-        try {
-          const contentType = f.type || 'application/octet-stream';
-          const cmd = new PutObjectCommand({Bucket: currentBucket, Key: prefix + f.name, ContentType: contentType});
-          const url = await getSignedUrl(client, cmd, {expiresIn: 900});
-          await new Promise((resolve, reject) => {
-            const xhr = new XMLHttpRequest();
-            xhrRef.x = xhr;
-            xhr.open('PUT', url);
-            xhr.setRequestHeader('Content-Type', contentType);
-            xhr.timeout = settings.requestTimeout;
-            xhr.upload.onprogress = e => {
-              if (e.lengthComputable) update(Math.round(e.loaded / e.total * 100));
-            };
-            xhr.onload = () => xhr.status >= 200 && xhr.status < 300
-              ? resolve()
-              : reject(new Error(`HTTP ${xhr.status}${xhr.statusText ? ' ' + xhr.statusText : ''}: ${(xhr.responseText || '').slice(0, 160)}`));
-            xhr.onerror = () => reject(new Error('Ошибка сети или CORS. Проверьте CORS для PUT и заголовка Content-Type.'));
-            xhr.onabort = () => reject(new Error('Загрузка отменена'));
-            xhr.ontimeout = () => reject(new Error('Таймаут загрузки'));
-            xhr.send(f);
-          });
-          update(100, 'Готово');
-        } catch (e) {
-          logError('upload', e);
-          update(0, 'Ошибка: ' + (e.message || e));
-        } finally {
-          update._cleanup();
-        }
-      }
-    })());
-  }
-  await Promise.all(workers);
-  await refreshObjects();
-}
-
-/* ===== Connect form ===== */
-const PROVIDERS = {
-  aws: {endpoint: '', region: 'us-east-1', hint: 'https://s3.<region>.amazonaws.com'},
-  minio: {endpoint: 'http://localhost:9000', region: 'us-east-1'},
-  r2: {endpoint: 'https://<accountid>.r2.cloudflarestorage.com', region: 'auto'},
-  b2: {endpoint: 'https://s3.<region>.backblazeb2.com', region: 'us-west-004'},
-  do: {endpoint: 'https://<region>.digitaloceanspaces.com', region: 'nyc3'},
-  yandex: {endpoint: 'https://storage.yandexcloud.net', region: 'ru-central1'},
-  selectel: {endpoint: 'https://s3.ru-1.storage.selcloud.ru', region: 'ru-1'}
-};
-
-$('providerPreset').onchange = e => {
-  const p = PROVIDERS[e.target.value];
-  if (!p) return;
-  if (p.endpoint) $('endpoint').value = p.endpoint;
-  if (p.region) $('region').value = p.region;
-  if (p.hint) $('endpoint').placeholder = p.hint;
-};
-
-$('connectForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  setError('');
-  $('connectSubmit').disabled = true;
-  $('connectSubmit').textContent = 'Подключение…';
-  try {
-    makeClient();
-    if ($('remember').checked) {
-      localStorage.setItem('tw-s3-config', JSON.stringify({
-        endpoint: cfg.endpoint, region: cfg.region, bucket: cfg.bucket,
-        access: cfg.accessKeyId, secret: cfg.secretAccessKey
-      }));
-    } else {
-      localStorage.removeItem('tw-s3-config');
-    }
-    if (cfg.bucket) {
-      setStatus('Проверка бакета…');
-      try { await openBucket(cfg.bucket); }
-      catch (err) { throw new Error(explainS3Error(err, 'Не удалось открыть бакет «' + cfg.bucket + '»')); }
-      hideConnect();
-    } else {
-      await refreshBuckets();
-      hideConnect();
-    }
-  } catch (err) {
-    logError('connect', err);
-    setStatus('Ошибка');
-    setError(err?.message || err?.name || String(err));
-  } finally {
-    $('connectSubmit').disabled = false;
-    $('connectSubmit').textContent = 'Подключиться';
-  }
-});
-
+/* ---------- Guide modal (работает без SDK) ---------- */
 const corsGuide = `[
   {
     "AllowedOrigins": ["https://wwwdigital.github.io"],
@@ -1933,517 +641,1473 @@ const corsGuide = `[
   }
 ]`;
 
-$('connectionHelp').onclick = async () => {
-  const body = `<p>Пошаговая настройка Cloud для любого S3-совместимого хранилища.</p>
-  <div class="guide-section"><h3>1. Создайте ключи доступа</h3><ol>
-    <li>Откройте панель управления вашего S3-провайдера.</li>
-    <li>Создайте Access Key ID и Secret Access Key.</li>
-    <li>Выдайте ключу права на нужный бакет: просмотр списка и чтение объектов; для полной работы также запись, удаление и копирование.</li>
-    <li>Скопируйте ключи. Secret Key обычно показывается только один раз.</li>
-  </ol></div>
-  <div class="guide-section"><h3>2. Заполните подключение</h3><ol>
-    <li><b>S3 Endpoint</b> — адрес S3 API провайдера, например <code>https://s3.example.com</code>.</li>
-    <li><b>Region</b> — регион, указанный провайдером.</li>
-    <li><b>Bucket</b> — имя конкретного бакета (необязательно).</li>
-    <li>Введите Access Key ID и Secret Access Key, затем нажмите «Подключиться».</li>
-  </ol></div>
-  <div class="guide-section"><h3>3. Настройте CORS на стороне S3</h3>
-    <p>Откройте настройки CORS именно у бакета и добавьте правило ниже. Origin должен быть <code>https://wwwdigital.github.io</code> — без пути и без завершающего слеша.</p>
-    <pre class="guide-code" id="corsGuideCode">${esc(corsGuide)}</pre>
-    <button type="button" class="ghost guide-copy" id="copyCorsGuide">Копировать CORS JSON</button>
-    <p class="guide-warning">Если используете собственный домен, замените AllowedOrigins на точный Origin вашего сайта.</p>
-  </div>
-  <div class="guide-section"><h3>4. Проверьте права и подключение</h3><ul>
-    <li>Для списка бакетов требуется <code>s3:ListAllMyBuckets</code>.</li>
-    <li>Для просмотра нужны права списка объектов и чтения; для загрузки — запись; для переименования — чтение/копирование и удаление.</li>
-    <li>CORS не выдаёт права доступа к данным: IAM/политика бакета и CORS настраиваются отдельно.</li>
-    <li>Для чтения ID3-тегов по Range-запросу убедитесь, что CORS разрешает заголовок <code>Range</code>.</li>
-  </ul></div>
-  <div class="guide-section"><h3>Важно о безопасности</h3>
-    <p>При включённом «Сохранить параметры» Secret Key хранится в LocalStorage браузера в открытом виде. Используйте отдельный ключ с минимальными правами.</p>
-  </div>`;
-  await modal({title: 'Инструкция по подключению', body, confirmText: 'Понятно', wide: true});
-  const copyBtn = $('copyCorsGuide');
-  if (copyBtn) {
-    copyBtn.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(corsGuide);
-        copyBtn.textContent = 'Скопировано';
-        toast('CORS JSON скопирован');
-        setTimeout(() => { if (copyBtn.isConnected) copyBtn.textContent = 'Копировать CORS JSON'; }, 1800);
-      } catch {
-        const t = document.createElement('textarea');
-        t.value = corsGuide;
-        document.body.append(t);
-        t.select();
-        document.execCommand('copy');
-        t.remove();
-        copyBtn.textContent = 'Скопировано';
-        toast('CORS JSON скопирован');
-      }
-    };
-  }
-};
-
-/* ===== Settings modal ===== */
-function renderSettings() {
-  const panes = $('settingsPanes');
-  const maskedKey = cfg?.accessKeyId
-    ? cfg.accessKeyId.slice(0, 4) + '…' + cfg.accessKeyId.slice(-4)
-    : '—';
-  const stored = !!localStorage.getItem('tw-s3-config');
-  const isHttp = cfg?.endpoint?.startsWith('http://');
-
-  panes.innerHTML = `
-    <div class="settings-pane active" data-pane="connection">
-      <div class="settings-section">
-        <h3>Текущее подключение</h3>
-        <dl class="kv">
-          <dt>Статус</dt><dd>${client ? 'Подключено' : 'Не подключено'}</dd>
-          <dt>Endpoint</dt><dd>${esc(cfg?.endpoint || '—')}</dd>
-          <dt>Region</dt><dd>${esc(cfg?.region || '—')}</dd>
-          <dt>Bucket</dt><dd>${esc(currentBucket || '—')}</dd>
-          <dt>Access Key</dt><dd>${esc(maskedKey)}</dd>
-        </dl>
-        <div class="btn-row">
-          <button type="button" class="ghost" id="setPing">Проверить соединение</button>
-          <button type="button" class="ghost" id="setEditConnect">Изменить параметры</button>
-          <button type="button" class="danger" id="setDisconnect">Отключиться</button>
-        </div>
-        <div class="error" id="pingResult" style="margin-top:8px"></div>
-      </div>
-    </div>
-
-    <div class="settings-pane" data-pane="security">
-      <div class="settings-section">
-        <h3>Хранение ключей</h3>
-        <div class="settings-row">
-          <div>Ключи в LocalStorage<div class="desc">${stored ? 'Сохранены в этом браузере' : 'Не сохранены'}</div></div>
-          <button type="button" class="ghost" id="setForgetKeys">Забыть ключи</button>
-        </div>
-        <div class="settings-row">
-          <div>Endpoint по HTTP<div class="desc">${isHttp ? 'Внимание: незащищённое соединение' : 'HTTPS — ок'}</div></div>
-          <span class="pill">${isHttp ? 'HTTP' : 'HTTPS'}</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="settings-pane" data-pane="appearance">
-      <div class="settings-section">
-        <h3>Интерфейс</h3>
-        <div class="settings-row">
-          <div>Тема</div>
-          <select id="setTheme">
-            <option value="dark" ${settings.theme === 'dark' ? 'selected' : ''}>Тёмная</option>
-            <option value="light" ${settings.theme === 'light' ? 'selected' : ''}>Светлая</option>
-            <option value="system" ${settings.theme === 'system' ? 'selected' : ''}>Системная</option>
-          </select>
-        </div>
-        <div class="settings-row">
-          <div>Плотность</div>
-          <select id="setDensity">
-            <option value="normal" ${settings.density === 'normal' ? 'selected' : ''}>Обычная</option>
-            <option value="compact" ${settings.density === 'compact' ? 'selected' : ''}>Компактная</option>
-          </select>
-        </div>
-        <div class="settings-row">
-          <div>Вид по умолчанию</div>
-          <select id="setLayout">
-            <option value="list" ${settings.defaultLayout === 'list' ? 'selected' : ''}>Список</option>
-            <option value="grid" ${settings.defaultLayout === 'grid' ? 'selected' : ''}>Сетка</option>
-          </select>
-        </div>
-        <div class="settings-row">
-          <div>Показывать скрытые файлы<div class="desc">Начинающиеся с точки</div></div>
-          <input type="checkbox" id="setHidden" ${settings.showHidden ? 'checked' : ''}>
-        </div>
-      </div>
-    </div>
-
-    <div class="settings-pane" data-pane="behavior">
-      <div class="settings-section">
-        <h3>Поведение</h3>
-        <div class="settings-row">
-          <div>Сортировка по умолчанию</div>
-          <select id="setSort">
-            <option value="name" ${settings.defaultSortBy === 'name' ? 'selected' : ''}>По имени</option>
-            <option value="size" ${settings.defaultSortBy === 'size' ? 'selected' : ''}>По размеру</option>
-            <option value="date" ${settings.defaultSortBy === 'date' ? 'selected' : ''}>По дате</option>
-          </select>
-        </div>
-        <div class="settings-row">
-          <div>Подтверждать удаление</div>
-          <input type="checkbox" id="setConfirm" ${settings.confirmDelete ? 'checked' : ''}>
-        </div>
-        <div class="settings-row">
-          <div>Автообновление списка (сек)<div class="desc">0 — выключено</div></div>
-          <input type="number" id="setAuto" min="0" max="300" value="${settings.autoRefresh}">
-        </div>
-        <div class="settings-row">
-          <div>Тап по папке на мобиле<div class="desc">Открывать папку одиночным тапом</div></div>
-          <input type="checkbox" id="setTouch" ${settings.touchOpenFolders ? 'checked' : ''}>
-        </div>
-      </div>
-    </div>
-
-    <div class="settings-pane" data-pane="uploads">
-      <div class="settings-section">
-        <h3>Загрузки</h3>
-        <div class="settings-row">
-          <div>Параллельных загрузок<div class="desc">1–4</div></div>
-          <input type="number" id="setParallel" min="1" max="4" value="${settings.parallelUploads}">
-        </div>
-        <div class="settings-row">
-          <div>Таймаут запроса (мс)</div>
-          <input type="number" id="setTimeout" min="5000" max="120000" step="1000" value="${settings.requestTimeout}">
-        </div>
-        <div class="settings-row">
-          <div>Число повторов</div>
-          <input type="number" id="setAttempts" min="1" max="5" value="${settings.maxAttempts}">
-        </div>
-      </div>
-    </div>
-
-    <div class="settings-pane" data-pane="preview">
-      <div class="settings-section">
-        <h3>Аудио и просмотр</h3>
-        <div class="settings-row">
-          <div>Читать MP3-теги<div class="desc">Title, Artist, Album, Year, Genre</div></div>
-          <input type="checkbox" id="setReadTags" ${settings.readTags ? 'checked' : ''}>
-        </div>
-        <div class="settings-row">
-          <div>Показывать обложку<div class="desc">Из ID3 APIC</div></div>
-          <input type="checkbox" id="setShowCover" ${settings.showCover ? 'checked' : ''}>
-        </div>
-        <div class="settings-row">
-          <div>Автопереход к следующему треку</div>
-          <input type="checkbox" id="setAutoNext" ${settings.autoNext ? 'checked' : ''}>
-        </div>
-        <div class="settings-row">
-          <div>Мини-плеер для аудио<div class="desc">Если выкл — откроется полный предпросмотр</div></div>
-          <input type="checkbox" id="setMini" ${settings.miniPlayer ? 'checked' : ''}>
-        </div>
-      </div>
-    </div>
-
-    <div class="settings-pane" data-pane="diagnostics">
-      <div class="settings-section">
-        <h3>Диагностика</h3>
-        <div class="settings-row">
-          <div>Версия</div><span class="pill">${APP_VERSION}</span>
-        </div>
-        <div class="settings-row">
-          <div>Браузер</div><span class="pill" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(navigator.userAgent)}">${esc(navigator.userAgent.slice(0, 48))}…</span>
-        </div>
-        <div class="settings-row">
-          <div>Range-запросы<div class="desc">Нужны для чтения ID3</div></div>
-          <span class="pill">${'Range' in new Headers() ? 'OK' : '—'}</span>
-        </div>
-        <div class="settings-row">
-          <div>Лог ошибок<div class="desc">Последние 50 записей</div></div>
-          <button type="button" class="ghost" id="setExportLog">Экспорт</button>
-        </div>
-        <div class="settings-row">
-          <div>Кэш тегов</div>
-          <button type="button" class="ghost" id="setClearTags">Очистить</button>
-        </div>
-        <div class="settings-row">
-          <div>Тест CORS<div class="desc">OPTIONS + GET</div></div>
-          <button type="button" class="ghost" id="setCorsTest">Запустить</button>
-        </div>
-        <div class="error" id="corsResult" style="margin-top:8px"></div>
-        <div class="logbox" id="logBox">${errorLog.length ? esc(errorLog.map(e => `${e.t} [${e.where}] ${e.code || ''} ${e.msg}`).join('\n')) : 'Ошибок нет.'}</div>
-      </div>
-    </div>
-  `;
-
-  // Bind settings events
-  const bindCheck = (id, key) => {
-    const el = $('set' + id);
-    if (!el) return;
-    el.onchange = () => { saveSettings({[key]: el.checked}); };
-  };
-  const bindSel = (id, key) => {
-    const el = $('set' + id);
-    if (!el) return;
-    el.onchange = () => { saveSettings({[key]: el.value}); };
-  };
-  const bindNum = (id, key, min, max) => {
-    const el = $('set' + id);
-    if (!el) return;
-    el.onchange = () => {
-      const v = Math.max(min, Math.min(max, Number(el.value) || min));
-      el.value = v;
-      saveSettings({[key]: v});
-    };
-  };
-
-  bindSel('Theme', 'theme');
-  bindSel('Density', 'density');
-  bindSel('Layout', 'defaultLayout');
-  bindCheck('Hidden', 'showHidden');
-  bindSel('Sort', 'defaultSortBy');
-  bindCheck('Confirm', 'confirmDelete');
-  bindNum('Auto', 'autoRefresh', 0, 300);
-  bindCheck('Touch', 'touchOpenFolders');
-  bindNum('Parallel', 'parallelUploads', 1, 4);
-  bindNum('Timeout', 'requestTimeout', 5000, 120000);
-  bindNum('Attempts', 'maxAttempts', 1, 5);
-  bindCheck('ReadTags', 'readTags');
-  bindCheck('ShowCover', 'showCover');
-  bindCheck('AutoNext', 'autoNext');
-  bindCheck('Mini', 'miniPlayer');
-
-  const pingBtn = $('setPing');
-  if (pingBtn) pingBtn.onclick = async () => {
-    const out = $('pingResult');
-    out.textContent = '';
-    if (!client) { out.textContent = 'Нет подключения.'; return; }
-    out.textContent = 'Проверка…';
-    const t0 = performance.now();
-    try {
-      if (currentBucket) {
-        await client.send(new HeadBucketCommand({Bucket: currentBucket}));
-      } else {
-        await client.send(new ListBucketsCommand({}));
-      }
-      out.textContent = `OK · ${Math.round(performance.now() - t0)} мс`;
-      out.style.color = 'var(--green)';
-    } catch (e) {
-      out.textContent = explainS3Error(e, 'Пинг не удался');
-      out.style.color = 'var(--red)';
-    }
-  };
-
-  const editBtn = $('setEditConnect');
-  if (editBtn) editBtn.onclick = () => { $('settingsOverlay').classList.add('hidden'); unlock(); showConnect(); };
-
-  const discBtn = $('setDisconnect');
-  if (discBtn) discBtn.onclick = async () => {
-    if (!await modal({title: 'Отключиться?', body: '<p>Параметры подключения будут сброшены. Ключи в LocalStorage останутся, если не нажать «Забыть ключи».</p>', confirmText: 'Отключиться', danger: true})) return;
-    client = null; cfg = null; currentBucket = ''; prefix = ''; objects = [];
-    setStatus('Не подключено');
-    $('settingsOverlay').classList.add('hidden');
-    unlock();
-    showConnect();
-  };
-
-  const forgetBtn = $('setForgetKeys');
-  if (forgetBtn) forgetBtn.onclick = () => {
-    localStorage.removeItem('tw-s3-config');
-    toast('Сохранённые ключи удалены');
-    renderSettings();
-  };
-
-  const exportBtn = $('setExportLog');
-  if (exportBtn) exportBtn.onclick = () => {
-    const txt = errorLog.map(e => `${e.t} [${e.where}] ${e.code || ''} ${e.msg}`).join('\n') || 'Ошибок нет.';
-    const blob = new Blob([txt], {type: 'text/plain'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'cloud-log.txt';
-    a.click();
-  };
-
-  const clearTagsBtn = $('setClearTags');
-  if (clearTagsBtn) clearTagsBtn.onclick = () => {
-    tagCache.forEach(t => { if (t.coverUrl) URL.revokeObjectURL(t.coverUrl); });
-    tagCache.clear();
-    toast('Кэш тегов очищен');
-  };
-
-  const corsBtn = $('setCorsTest');
-  if (corsBtn) corsBtn.onclick = async () => {
-    const out = $('corsResult');
-    out.textContent = 'Проверка…';
-    out.style.color = '';
-    if (!client || !currentBucket) { out.textContent = 'Нужно подключение и открытый бакет.'; out.style.color = 'var(--red)'; return; }
-    try {
-      const r = await client.send(new ListObjectsV2Command({Bucket: currentBucket, MaxKeys: 1}));
-      out.textContent = `OK · объектов получено: ${(r.Contents || []).length}`;
-      out.style.color = 'var(--green)';
-    } catch (e) {
-      out.textContent = explainS3Error(e, 'CORS/доступ');
-      out.style.color = 'var(--red)';
-    }
-  };
-}
-
-function openSettings(tab = 'connection') {
-  renderSettings();
-  document.querySelectorAll('#settingsTabs .settings-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  document.querySelectorAll('#settingsPanes .settings-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === tab));
-  $('settingsOverlay').classList.remove('hidden');
-  lock();
-}
-
-$('settingsTabs').addEventListener('click', e => {
-  const b = e.target.closest('.settings-tab');
-  if (!b) return;
-  document.querySelectorAll('#settingsTabs .settings-tab').forEach(x => x.classList.toggle('active', x === b));
-  document.querySelectorAll('#settingsPanes .settings-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === b.dataset.tab));
-});
-
-$('settingsX').onclick = () => { $('settingsOverlay').classList.add('hidden'); unlock(); };
-$('settingsDone').onclick = () => { $('settingsOverlay').classList.add('hidden'); unlock(); };
-$('settingsOverlay').onclick = e => { if (e.target === $('settingsOverlay')) { $('settingsOverlay').classList.add('hidden'); unlock(); } };
-$('settingsReset').onclick = async () => {
-  if (!await modal({title: 'Сбросить настройки?', body: '<p>Все настройки интерфейса вернутся к значениям по умолчанию.</p>', confirmText: 'Сбросить', danger: true})) return;
-  settings = {...DEFAULTS};
-  localStorage.setItem('cloud-settings', JSON.stringify(settings));
-  applySettings();
-  renderSettings();
-  toast('Настройки сброшены');
-};
-
-/* ===== Top-level controls ===== */
-$('settingsBtn').onclick = () => openSettings('connection');
-$('cancelConnect').onclick = hideConnect;
-$('uploadBtn').onclick = () => $('fileInput').click();
-$('fileInput').onchange = async e => {
-  await uploadFiles([...e.target.files]);
-  e.target.value = '';
-};
-$('newFolder').onclick = () => createFolder().catch(e => notify('Ошибка', explainS3Error(e, 'Не удалось создать папку')));
-
-$('search').oninput = () => { if (currentBucket && activeView !== 'buckets') renderObjects(); };
-$('sortSelect').onchange = () => {
-  saveSettings({defaultSortBy: $('sortSelect').value});
-  if (currentBucket && activeView !== 'buckets') renderObjects();
-};
-
-function updateViewToggleLabel() {
-  $('viewToggle').innerHTML = layout === 'list'
-    ? `<svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><path d="M3 5h.01M3 12h.01M3 19h.01"/></svg> Список`
-    : `<svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Сетка`;
-}
-$('viewToggle').onclick = () => {
-  layout = layout === 'list' ? 'grid' : 'list';
-  saveSettings({defaultLayout: layout});
-  updateViewToggleLabel();
-  if (currentBucket && activeView !== 'buckets') renderObjects();
-};
-
-$('bulkDownload').onclick = async () => {
-  for (const key of selected) {
-    const o = objects.find(x => x.key === key);
-    if (o && o.kind === 'file') {
-      try { await downloadObject(o); } catch (e) { toast('Ошибка скачивания'); }
-    }
-  }
-};
-
-$('bulkDelete').onclick = async () => {
-  if (!selected.size) return;
-  if (!await askDelete('Удалить выбранное?', `Будет удалено объектов: ${selected.size}. Папки удаляются вместе с содержимым.`)) return;
+let helpBusy = false;
+async function openGuide() {
+  if (helpBusy) return;
+  helpBusy = true;
   try {
-    let keys = [];
-    for (const k of selected) {
-      const o = objects.find(x => x.key === k);
-      if (o?.kind === 'folder') {
-        let token;
-        do {
-          const r = await client.send(new ListObjectsV2Command({
-            Bucket: currentBucket, Prefix: k, ContinuationToken: token
-          }));
-          keys.push(...(r.Contents || []).map(x => x?.Key).filter(k => typeof k === 'string' && k));
-          token = r.IsTruncated ? r.NextContinuationToken : null;
-        } while (token);
-      } else keys.push(k);
+    const ov = $('modalOverlay'), dlg = $('modalDialog');
+    const prevFocus = document.activeElement;
+    $('modalTitle').textContent = 'Инструкция по подключению';
+    dlg.classList.add('wide');
+    $('modalBody').innerHTML = `
+      <p>Пошаговая настройка Cloud для любого S3-совместимого хранилища.</p>
+      <div class="guide-section"><h3>1. Создайте ключи доступа</h3><ol>
+        <li>Откройте панель управления вашего S3-провайдера.</li>
+        <li>Создайте Access Key ID и Secret Access Key.</li>
+        <li>Выдайте ключу права на нужный бакет: просмотр списка и чтение объектов; для полной работы также запись, удаление и копирование.</li>
+        <li>Скопируйте ключи. Secret Key обычно показывается только один раз.</li>
+      </ol></div>
+      <div class="guide-section"><h3>2. Заполните подключение</h3><ol>
+        <li><b>S3 Endpoint</b> — адрес S3 API провайдера, например <code>https://s3.example.com</code>.</li>
+        <li><b>Region</b> — регион, указанный провайдером.</li>
+        <li><b>Bucket</b> — имя конкретного бакета (необязательно).</li>
+        <li>Введите Access Key ID и Secret Access Key, затем нажмите «Подключиться».</li>
+      </ol></div>
+      <div class="guide-section"><h3>3. Настройте CORS на стороне S3</h3>
+        <p>Откройте настройки CORS именно у бакета и добавьте правило ниже. Origin должен быть <code>https://wwwdigital.github.io</code> — без пути и без завершающего слеша.</p>
+        <pre class="guide-code" id="corsGuideCode">${esc(corsGuide)}</pre>
+        <button type="button" class="ghost guide-copy" id="copyCorsGuide">Копировать CORS JSON</button>
+        <p class="guide-warning">Если используете собственный домен, замените AllowedOrigins на точный Origin вашего сайта.</p>
+      </div>
+      <div class="guide-section"><h3>4. Проверьте права и подключение</h3><ul>
+        <li>Для списка бакетов требуется <code>s3:ListAllMyBuckets</code>.</li>
+        <li>Для просмотра нужны права списка объектов и чтения; для загрузки — запись; для переименования — чтение/копирование и удаление.</li>
+        <li>CORS не выдаёт права доступа к данным: IAM/политика бакета и CORS настраиваются отдельно.</li>
+        <li>Для чтения ID3-тегов по Range-запросу убедитесь, что CORS разрешает заголовок <code>Range</code>.</li>
+      </ul></div>
+      <div class="guide-section"><h3>Важно о безопасности</h3>
+        <p>При включённом «Сохранить параметры» Secret Key хранится в LocalStorage браузера в открытом виде. Используйте отдельный ключ с минимальными правами.</p>
+      </div>`;
+    $('modalFoot').innerHTML = '<button type="button" class="primary" id="guideClose">Понятно</button>';
+    ov.classList.remove('hidden');
+    lock();
+
+    const close = () => {
+      ov.classList.add('hidden');
+      unlock();
+      ov.onclick = null;
+      $('modalX').onclick = null;
+      $('modalFoot').innerHTML = '';
+      if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch {}
+    };
+    ov.onclick = e => { if (e.target === ov) close(); };
+    $('modalX').onclick = close;
+    $('guideClose').onclick = close;
+
+    const copyBtn = $('copyCorsGuide');
+    if (copyBtn) {
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(corsGuide);
+          copyBtn.textContent = 'Скопировано';
+          toast('CORS JSON скопирован');
+          setTimeout(() => { if (copyBtn.isConnected) copyBtn.textContent = 'Копировать CORS JSON'; }, 1800);
+        } catch {
+          const t = document.createElement('textarea');
+          t.value = corsGuide;
+          document.body.append(t);
+          t.select();
+          document.execCommand('copy');
+          t.remove();
+          copyBtn.textContent = 'Скопировано';
+          toast('CORS JSON скопирован');
+        }
+      };
     }
-    await deleteKeys([...new Set(keys)]);
-    await refreshObjects();
-  } catch (e) {
-    await notify('Ошибка', explainS3Error(e, 'Не удалось удалить выбранное'));
+  } finally {
+    helpBusy = false;
   }
-};
+}
 
-$('clearSelection').onclick = () => { selected.clear(); renderObjects(); };
-
-document.querySelectorAll('.nav').forEach(b => b.onclick = async () => {
-  if (!client) return showConnect();
-  activeView = b.dataset.view;
-  setNav();
-  try {
-    if (activeView === 'buckets') {
-      await refreshBuckets();
-    } else if (activeView === 'files') {
-      if (currentBucket) await refreshObjects();
-      else await refreshBuckets();
-    } else {
-      if (!currentBucket) {
-        await refreshBuckets();
-        activeView = 'favorites';
-        setNav();
-        $('pageTitle').textContent = 'Избранное';
-        $('crumb').textContent = 'Выберите бакет, чтобы увидеть избранное';
-        $('toolbar').classList.add('hidden');
-        $('bulkbar').classList.add('hidden');
-        $('listing').innerHTML = '<div class="empty"><b>Избранное</b>Сначала откройте бакет, затем добавьте файлы в избранное.</div>';
-      } else {
-        renderObjects();
-      }
-    }
-  } catch (e) {
-    await notify('Ошибка', e.message);
-  }
-});
-
-/* Drag & drop */
-const dz = $('dropzone');
-document.addEventListener('dragover', e => {
+/* Привязка кнопки инструкции сразу — до любых импортов SDK */
+$('connectionHelp').addEventListener('click', e => {
   e.preventDefault();
-  if (!currentBucket) return;
-  if (!$('modalOverlay').classList.contains('hidden')) return;
-  if (!$('connectOverlay').classList.contains('hidden')) return;
-  if (!$('settingsOverlay').classList.contains('hidden')) return;
-  if (!$('playerOverlay').classList.contains('hidden')) return;
-  dz.classList.add('show');
+  e.stopPropagation();
+  openGuide();
 });
-document.addEventListener('dragleave', e => {
-  if (e.relatedTarget === null) dz.classList.remove('show');
-});
-document.addEventListener('drop', async e => {
-  e.preventDefault();
-  dz.classList.remove('show');
-  if (!$('modalOverlay').classList.contains('hidden')) return;
-  if (!$('connectOverlay').classList.contains('hidden')) return;
-  if (!$('settingsOverlay').classList.contains('hidden')) return;
-  if (!$('playerOverlay').classList.contains('hidden')) return;
-  if (e.dataTransfer?.files?.length) await uploadFiles([...e.dataTransfer.files]);
+$('connectionHelp').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGuide(); }
 });
 
-/* Escape closes modals */
+/* Отмена — тоже сразу */
+$('cancelConnect').addEventListener('click', hideConnect);
+
+/* Остальные UI-кнопки, не зависящие от SDK */
+$('settingsBtn').addEventListener('click', () => {
+  if (typeof openSettings === 'function') openSettings('connection');
+  else showConnect();
+});
+$('modalX').addEventListener('click', () => {});
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (!$('playerOverlay').classList.contains('hidden')) { player.close(); return; }
+  if (!$('playerOverlay').classList.contains('hidden') && typeof player !== 'undefined') { player.close(); return; }
   if (!$('settingsOverlay').classList.contains('hidden')) { $('settingsOverlay').classList.add('hidden'); unlock(); return; }
   if (!$('modalOverlay').classList.contains('hidden')) { $('modalX').click(); return; }
-  if (selected.size) { selected.clear(); renderObjects(); }
 });
 
-/* Auto-refresh */
-let autoTimer = null;
-function setupAutoRefresh() {
-  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
-  if (settings.autoRefresh > 0 && currentBucket) {
-    autoTimer = setInterval(() => {
-      if (!$('modalOverlay').classList.contains('hidden')) return;
-      if (!$('connectOverlay').classList.contains('hidden')) return;
-      if (!$('settingsOverlay').classList.contains('hidden')) return;
-      if (!$('playerOverlay').classList.contains('hidden')) return;
-      if (document.hidden) return;
-      refreshObjects().catch(() => {});
-    }, settings.autoRefresh * 1000);
-  }
+/* Показ формы подключения — сразу, до SDK */
+(function bootConnectUI() {
+  try {
+    const x = JSON.parse(localStorage.getItem('tw-s3-config') || 'null');
+    if (x) {
+      if (x.endpoint) $('endpoint').value = x.endpoint;
+      if (x.region) $('region').value = x.region;
+      if (x.bucket) $('bucket').value = x.bucket;
+      if (x.access) $('access').value = x.access;
+      if (x.secret) $('secret').value = x.secret;
+      $('remember').checked = true;
+    }
+  } catch {}
+  showConnect();
+})();
+
+/* ======================================================================
+   Импорт AWS SDK. После него подключается вся логика S3.
+   ====================================================================== */
+let S3Client, ListBucketsCommand, ListObjectsV2Command, PutObjectCommand,
+    DeleteObjectCommand, DeleteObjectsCommand, CopyObjectCommand,
+    GetObjectCommand, HeadBucketCommand, getSignedUrl;
+try {
+  const s3 = await import('https://cdn.jsdelivr.net/npm/@aws-sdk/client-s3@3.750.0/+esm');
+  S3Client = s3.S3Client;
+  ListBucketsCommand = s3.ListBucketsCommand;
+  ListObjectsV2Command = s3.ListObjectsV2Command;
+  PutObjectCommand = s3.PutObjectCommand;
+  DeleteObjectCommand = s3.DeleteObjectCommand;
+  DeleteObjectsCommand = s3.DeleteObjectsCommand;
+  CopyObjectCommand = s3.CopyObjectCommand;
+  GetObjectCommand = s3.GetObjectCommand;
+  HeadBucketCommand = s3.HeadBucketCommand;
+  const pres = await import('https://cdn.jsdelivr.net/npm/@aws-sdk/s3-request-presigner@3.750.0/+esm');
+  getSignedUrl = pres.getSignedUrl;
+} catch (err) {
+  console.error('SDK load failed', err);
+  const fe = document.getElementById('formError');
+  if (fe) fe.textContent = 'Не удалось загрузить AWS SDK. Проверьте сеть и обновите страницу.';
 }
 
-/* Boot */
-applySettings();
-$('sortSelect').value = settings.defaultSortBy;
-updateViewToggleLabel();
-loadSaved();
-showConnect();
-if ($('remember').checked && $('endpoint').value && $('region').value && $('access').value && $('secret').value) {
-  $('connectForm').requestSubmit();
+/* Если SDK не загрузился — дальнейшая логика не нужна */
+if (!S3Client) {
+  // ничего не делаем, форма уже показана, кнопка инструкции работает
+} else {
+  /* ---------- Здесь начинается вся логика S3 (без изменений) ---------- */
+  const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
+  const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
+  const APP_VERSION = '1.3.0';
+
+  let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
+  let activeView = 'files', layout = 'list', selected = new Set();
+  let favorites = new Set((() => {
+    try { const v = JSON.parse(localStorage.getItem('cloud-favorites') || '[]'); return Array.isArray(v) ? v : []; }
+    catch { return []; }
+  })());
+  const tagCache = new Map();
+  const tagLoading = new Set();
+  const errorLog = [];
+
+  const DEFAULTS = {
+    theme: 'dark', density: 'normal', defaultLayout: 'list',
+    defaultSortBy: 'name', defaultSortDir: 'asc',
+    confirmDelete: true, autoRefresh: 0,
+    parallelUploads: 2, showHidden: false, touchOpenFolders: true,
+    readTags: true, showCover: true, autoNext: true, miniPlayer: true,
+    requestTimeout: 30000, maxAttempts: 2, forcePathStyle: true
+  };
+  let settings = {...DEFAULTS};
+  try {
+    const s = JSON.parse(localStorage.getItem('cloud-settings') || '{}');
+    if (s && typeof s === 'object') settings = {...DEFAULTS, ...s};
+  } catch {}
+  layout = settings.defaultLayout === 'grid' ? 'grid' : 'list';
+
+  function saveSettings(patch) {
+    Object.assign(settings, patch);
+    localStorage.setItem('cloud-settings', JSON.stringify(settings));
+    applySettings();
+  }
+  function applySettings() {
+    document.documentElement.dataset.theme = settings.theme === 'system'
+      ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+      : settings.theme;
+    document.documentElement.dataset.density = settings.density;
+    if (client && cfg) {
+      client = new S3Client({
+        region: cfg.region,
+        endpoint: cfg.endpoint,
+        forcePathStyle: settings.forcePathStyle,
+        credentials: {accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey},
+        maxAttempts: settings.maxAttempts
+      });
+    }
+  }
+  function logError(where, err) {
+    errorLog.push({t: new Date().toISOString(), where, msg: String(err?.message || err || ''), code: err?.Code || err?.code || err?.name || ''});
+    if (errorLog.length > 50) errorLog.shift();
+  }
+
+  function setError(s) { const el = $('formError'); if (el) el.textContent = s || ''; }
+  function setStatus(s) { const el = $('connStatus'); if (el) el.textContent = s; }
+
+  function explainS3Error(err, context = 'Ошибка S3') {
+    const name = err?.name || 'Ошибка';
+    const code = err?.Code || err?.code || name;
+    const status = err?.$metadata?.httpStatusCode || err?.statusCode;
+    const requestId = err?.$metadata?.requestId;
+    const raw = String(err?.message || err || 'Неизвестная ошибка');
+    if (/Failed to fetch|Load failed|NetworkError|fetch failed/i.test(raw))
+      return 'Браузер не смог получить ответ от S3 Endpoint (Load failed). Возможные причины: CORS/preflight, недоступный адрес, TLS/сертификат или блокировка сети. Проверьте Endpoint и CORS именно у указанного бакета. Деталь: ' + raw;
+    if (code === 'SignatureDoesNotMatch' || /SignatureDoesNotMatch/i.test(raw))
+      return context + ': неверный Secret Access Key или регион.';
+    if (code === 'AccessDenied' || status === 403)
+      return context + ': доступ запрещён (403). Проверьте права ключа и CORS.';
+    if (code === 'SlowDown' || status === 429)
+      return context + ': сервер просит снизить частоту запросов (429).';
+    if (code === 'RequestTimeout' || name === 'AbortError' || name === 'TimeoutError')
+      return context + ': таймаут запроса.';
+    let out = context + ': ' + code + (status ? ' (HTTP ' + status + ')' : '') + '. ' + raw;
+    if (requestId) out += ' Request ID: ' + requestId;
+    return out;
+  }
+
+  function trapFocus(container) {
+    const get = () => [...container.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+      .filter(el => el.offsetParent !== null);
+    const onKey = e => {
+      if (e.key !== 'Tab') return;
+      const f = get(); if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    container.addEventListener('keydown', onKey);
+    return () => container.removeEventListener('keydown', onKey);
+  }
+
+  function modal({title, body = '', fields = [], confirmText = 'Сохранить', danger = false, wide = false}) {
+    return new Promise(resolve => {
+      const ov = $('modalOverlay'), dlg = $('modalDialog');
+      const prevFocus = document.activeElement;
+      $('modalTitle').textContent = title;
+      dlg.classList.toggle('wide', wide);
+      $('modalBody').innerHTML = body;
+      for (let i = 0; i < fields.length; i++) {
+        const f = fields[i];
+        const wrap = document.createElement('label');
+        wrap.className = 'field';
+        wrap.innerHTML = `<span>${esc(f.label)}</span><input id="modalField${i}" type="${f.type || 'text'}" value="${esc(f.value || '')}" placeholder="${esc(f.placeholder || '')}" ${f.required ? 'required' : ''}>`;
+        $('modalBody').append(wrap);
+      }
+      $('modalFoot').innerHTML = `<button type="button" class="ghost" data-close>Отмена</button><button type="button" class="${danger ? 'danger' : 'primary'}" id="modalConfirm">${esc(confirmText)}</button>`;
+      ov.classList.remove('hidden');
+      lock();
+      const release = trapFocus(dlg);
+      const close = v => {
+        release();
+        ov.classList.add('hidden');
+        unlock();
+        ov.onclick = null;
+        $('modalX').onclick = null;
+        $('modalFoot').innerHTML = '';
+        if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch {}
+        resolve(v);
+      };
+      ov.onclick = e => { if (e.target === ov) close(null); };
+      $('modalX').onclick = () => close(null);
+      $('modalFoot').querySelector('[data-close]').onclick = () => close(null);
+      $('modalConfirm').onclick = () => {
+        const vals = fields.map((f, i) => $(`modalField${i}`).value);
+        if (fields.some((f, i) => f.required && !vals[i].trim())) return;
+        close(fields.length ? vals : true);
+      };
+      if (fields.length) $('modalField0').focus();
+    });
+  }
+
+  async function notify(title, message) {
+    await modal({title, body: `<p>${esc(message)}</p>`, confirmText: 'Понятно'});
+  }
+  async function askDelete(title, message) {
+    if (!settings.confirmDelete) return true;
+    return await modal({title, body: `<p>${esc(message)}</p>`, confirmText: 'Удалить', danger: true}) === true;
+  }
+
+  function svgIcon(type) {
+    const paths = {
+      star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.4 4.86 5.366.78a.53.53 0 0 1 .294.904l-3.883 3.785.917 5.345a.53.53 0 0 1-.77.56L12 16.005l-4.8 2.524a.53.53 0 0 1-.77-.56l.917-5.345L3.464 8.84a.53.53 0 0 1 .294-.904l5.366-.78z"/>',
+      folder: '<path d="M20 20a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-8l-2-3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/>',
+      image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+      pdf: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h2a2 2 0 1 1 0 4H8zm6 4v-4h1a2 2 0 1 1 0 4zm5-4h-2v4m0-2h2"/>',
+      archive: '<path d="m21 8-2-4H5L3 8"/><path d="M3 8h18v12H3z"/><path d="M10 12h4"/>',
+      video: '<path d="m16 13 5 3V8l-5 3"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+      audio: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+      code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6m6-16-4 20"/>',
+      file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/>',
+      'more-horizontal': '<circle class="icon-dot" cx="12" cy="12" r="1.4"/><circle class="icon-dot" cx="19" cy="12" r="1.4"/><circle class="icon-dot" cx="5" cy="12" r="1.4"/>',
+      check: '<path d="m5 12 5 5L20 7"/>',
+      x: '<path d="m6 6 12 12M18 6 6 18"/>',
+      play: '<path d="M7 4v16l13-8z"/>',
+      pause: '<path d="M8 5v14M16 5v14"/>',
+      next: '<path d="M18 5v14M5 5l10 7-10 7z"/>',
+      prev: '<path d="M6 5v14M19 5 9 12l10 7z"/>',
+      volume: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
+      mute: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>'
+    };
+    return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[type] || paths.file}</svg>`;
+  }
+
+  function splitName(fullName) {
+    const i = fullName.lastIndexOf('.');
+    if (i <= 0 || i === fullName.length - 1) return {base: fullName, ext: ''};
+    return {base: fullName.slice(0, i), ext: fullName.slice(i + 1).toLowerCase()};
+  }
+
+  function fileIcon(n) {
+    const x = n.split('.').pop().toLowerCase();
+    let t = 'file';
+    if (['jpg','jpeg','png','gif','webp','svg','avif'].includes(x)) t = 'image';
+    else if (x === 'pdf') t = 'pdf';
+    else if (['zip','rar','7z','tar','gz'].includes(x)) t = 'archive';
+    else if (['mp4','webm','mov','mkv'].includes(x)) t = 'video';
+    else if (AUDIO_EXT.includes(x)) t = 'audio';
+    else if (['json','js','html','css','xml','csv','md'].includes(x)) t = 'code';
+    return svgIcon(t);
+  }
+  function isAudio(name) { return AUDIO_EXT.includes(name.split('.').pop().toLowerCase()); }
+
+  function formatSize(n) {
+    if (n == null) return '—';
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+    return (n / 1073741824).toFixed(2) + ' GB';
+  }
+  function fmtTime(s) {
+    s = Number(s) || 0;
+    return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  }
+
+  /* ---------- ID3v2 parser ---------- */
+  function decodeTextFrame(frame, utf8, latin1) {
+    const enc = frame[0];
+    let text = frame.subarray(1);
+    while (text.length && text[text.length - 1] === 0) text = text.subarray(0, text.length - 1);
+    try {
+      if (enc === 0) return latin1.decode(text);
+      if (enc === 1) return new TextDecoder('utf-16').decode(text).replace(/^\uFEFF/, '');
+      if (enc === 2) return new TextDecoder('utf-16be').decode(text);
+      if (enc === 3) return utf8.decode(text);
+    } catch {}
+    return '';
+  }
+  function readID3FromBytes(bytes) {
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    if (bytes.length < 10 || bytes[0] !== 0x49 || bytes[1] !== 0x44 || bytes[2] !== 0x33) return null;
+    const verMajor = bytes[3];
+    const flags = bytes[5];
+    const tagSize = ((bytes[6] & 0x7f) << 21) | ((bytes[7] & 0x7f) << 14) | ((bytes[8] & 0x7f) << 7) | (bytes[9] & 0x7f);
+    let pos = 10;
+    if (flags & 0x40) {
+      const extSize = verMajor === 4
+        ? ((bytes[pos] & 0x7f) << 21) | ((bytes[pos+1] & 0x7f) << 14) | ((bytes[pos+2] & 0x7f) << 7) | (bytes[pos+3] & 0x7f)
+        : dv.getUint32(pos);
+      pos += extSize;
+    }
+    const out = {};
+    const utf8 = new TextDecoder('utf-8');
+    const latin1 = new TextDecoder('latin1');
+    let coverBlob = null;
+    while (pos + 10 <= bytes.length && pos < 10 + tagSize) {
+      const id = String.fromCharCode(bytes[pos], bytes[pos+1], bytes[pos+2], bytes[pos+3]);
+      if (!/^[A-Z0-9]{4}$/.test(id)) break;
+      let size;
+      if (verMajor === 4) size = ((bytes[pos+4] & 0x7f) << 21) | ((bytes[pos+5] & 0x7f) << 14) | ((bytes[pos+6] & 0x7f) << 7) | (bytes[pos+7] & 0x7f);
+      else size = dv.getUint32(pos + 4);
+      const dataStart = pos + 10;
+      if (size <= 0 || dataStart + size > bytes.length) break;
+      const frame = bytes.subarray(dataStart, dataStart + size);
+      if (id === 'TIT2') out.title = decodeTextFrame(frame, utf8, latin1);
+      else if (id === 'TPE1') out.artist = decodeTextFrame(frame, utf8, latin1);
+      else if (id === 'TALB') out.album = decodeTextFrame(frame, utf8, latin1);
+      else if (id === 'TRCK') out.track = decodeTextFrame(frame, utf8, latin1);
+      else if (id === 'TYER' || id === 'TDRC') out.year = decodeTextFrame(frame, utf8, latin1);
+      else if (id === 'TCON') out.genre = decodeTextFrame(frame, utf8, latin1);
+      else if (id === 'APIC') {
+        try {
+          let p = 0;
+          const enc = frame[p++];
+          let mimeEnd = p;
+          while (mimeEnd < frame.length && frame[mimeEnd] !== 0) mimeEnd++;
+          const mime = new TextDecoder('latin1').decode(frame.subarray(p, mimeEnd)) || 'image/jpeg';
+          p = mimeEnd + 1; p += 1;
+          if (enc === 1 || enc === 2) {
+            while (p + 1 < frame.length && !(frame[p] === 0 && frame[p+1] === 0)) p += 2;
+            p += 2;
+          } else {
+            while (p < frame.length && frame[p] !== 0) p++;
+            p += 1;
+          }
+          if (p < frame.length) coverBlob = new Blob([frame.subarray(p)], {type: mime});
+        } catch {}
+      }
+      pos = dataStart + size;
+    }
+    if (coverBlob) out._coverBlob = coverBlob;
+    return out;
+  }
+
+  async function signed(o, expires = 3600) {
+    return getSignedUrl(client, new GetObjectCommand({Bucket: currentBucket, Key: o.key}), {expiresIn: expires});
+  }
+
+  async function fetchID3(object) {
+    const cacheKey = currentBucket + '/' + object.key;
+    if (tagCache.has(cacheKey)) return tagCache.get(cacheKey);
+    if (tagLoading.has(cacheKey)) return null;
+    tagLoading.add(cacheKey);
+    try {
+      const url = await signed(object, 300);
+      let tags = null;
+      try {
+        const res = await fetch(url, {headers: {Range: 'bytes=0-262143'}});
+        if (res.ok) tags = readID3FromBytes(new Uint8Array(await res.arrayBuffer()));
+      } catch {}
+      if (!tags && (object.Size || 0) < 15 * 1024 * 1024) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) tags = readID3FromBytes(new Uint8Array(await res.arrayBuffer()));
+        } catch {}
+      }
+      if (tags) {
+        if (tags._coverBlob) tags.coverUrl = URL.createObjectURL(tags._coverBlob);
+        tagCache.set(cacheKey, tags);
+        return tags;
+      }
+      return null;
+    } catch (e) { logError('fetchID3', e); return null; }
+    finally { tagLoading.delete(cacheKey); }
+  }
+
+  function tagSummary(tags, fallbackName) {
+    if (!tags) return '';
+    const a = tags.artist || '', t = tags.title || '';
+    if (a && t) return `${a} — ${t}`;
+    return a || t || fallbackName;
+  }
+
+  function applyTagsToDOM(key, tags, fallbackName) {
+    const summary = tagSummary(tags, fallbackName);
+    document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .tag-line`).forEach(el => {
+      el.textContent = summary; el.classList.remove('hidden');
+    });
+    if (tags.coverUrl) {
+      document.querySelectorAll(`[data-key="${CSS.escape(key)}"] .card-cover`).forEach(img => {
+        img.src = tags.coverUrl; img.classList.remove('hidden');
+      });
+    }
+  }
+
+  async function ensureTags(o) {
+    if (!settings.readTags) return;
+    const name = o.key.split('/').pop();
+    if (!isAudio(name)) return;
+    const cacheKey = currentBucket + '/' + o.key;
+    if (tagCache.has(cacheKey)) { applyTagsToDOM(o.key, tagCache.get(cacheKey), name); return; }
+    if (tagLoading.has(cacheKey)) return;
+    fetchID3(o).then(tags => { if (tags) applyTagsToDOM(o.key, tags, name); });
+  }
+
+  /* ---------- S3 ops ---------- */
+  async function refreshBuckets() {
+    setStatus('Проверка списка бакетов…');
+    try {
+      const r = await client.send(new ListBucketsCommand({}));
+      allBuckets = r.Buckets || [];
+      setStatus('Подключено');
+      activeView = 'buckets'; currentBucket = ''; prefix = '';
+      renderBuckets(); setNav();
+    } catch (err) {
+      logError('refreshBuckets', err);
+      throw new Error(explainS3Error(err, 'Не удалось получить список бакетов. Если ключ имеет доступ только к одному бакету, укажите его имя в поле Bucket.'));
+    }
+  }
+  function setNav() { document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === activeView)); }
+
+  function renderBuckets() {
+    $('pageTitle').textContent = 'Бакеты';
+    $('crumb').textContent = 'Все доступные бакеты';
+    $('toolbar').classList.add('hidden');
+    $('bulkbar').classList.add('hidden');
+    $('listing').innerHTML = allBuckets.length
+      ? `<div class="gridfiles">${allBuckets.map(b => `
+          <div class="filecard" data-bucket="${esc(b.Name)}">
+            <div class="bigico">${svgIcon('archive')}</div>
+            <div class="fname">${esc(b.Name)}</div>
+            <div class="meta">Создан ${b.CreationDate ? new Date(b.CreationDate).toLocaleDateString() : '—'}</div>
+          </div>`).join('')}</div>`
+      : '<div class="empty"><b>Бакеты не найдены</b>В аккаунте нет доступных бакетов.</div>';
+    $('listing').querySelectorAll('[data-bucket]').forEach(el => {
+      el.onclick = () => openBucket(el.dataset.bucket).catch(e => notify('Ошибка', e.message));
+    });
+  }
+  async function openBucket(name) {
+    currentBucket = name; prefix = ''; activeView = 'files'; selected.clear();
+    await refreshObjects(); setNav();
+  }
+  async function refreshObjects() {
+    if (!currentBucket) return;
+    setStatus('Загрузка…');
+    try {
+      let token, rows = [];
+      do {
+        const r = await client.send(new ListObjectsV2Command({Bucket: currentBucket, Prefix: prefix, Delimiter: '/', ContinuationToken: token}));
+        rows.push(
+          ...(r.CommonPrefixes || []).filter(x => typeof x?.Prefix === 'string' && x.Prefix.length).map(x => ({kind: 'folder', key: x.Prefix})),
+          ...(r.Contents || []).filter(x => typeof x?.Key === 'string' && x.Key !== prefix).map(x => ({kind: 'file', ...x, key: x.Key}))
+        );
+        token = r.IsTruncated ? r.NextContinuationToken : null;
+      } while (token);
+      objects = rows; selected.clear();
+      setStatus('Подключено'); renderObjects();
+    } catch (err) {
+      setStatus('Ошибка'); logError('refreshObjects', err);
+      throw new Error(explainS3Error(err, 'Не удалось загрузить содержимое бакета'));
+    }
+  }
+
+  function visibleRows() {
+    const q = $('search').value.toLowerCase();
+    const sort = $('sortSelect').value;
+    let a = objects.filter(o => {
+      const fullName = o.kind === 'folder' ? o.key.slice(prefix.length).replace(/\/$/, '') : o.key.slice(prefix.length);
+      if (!settings.showHidden && fullName.startsWith('.')) return false;
+      const {base} = o.kind === 'folder' ? {base: fullName} : splitName(fullName);
+      return base.toLowerCase().includes(q) || fullName.toLowerCase().includes(q);
+    });
+    if (activeView === 'favorites') a = a.filter(o => favorites.has(currentBucket + '/' + o.key));
+    a.sort((x, y) => {
+      if (x.kind !== y.kind) return x.kind === 'folder' ? -1 : 1;
+      if (sort === 'size') return (y.Size || 0) - (x.Size || 0);
+      if (sort === 'date') return new Date(y.LastModified || 0) - new Date(x.LastModified || 0);
+      return x.key.localeCompare(y.key, undefined, {numeric: true, sensitivity: 'base'});
+    });
+    return a;
+  }
+  const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
+
+  function renderObjects() {
+    $('pageTitle').textContent = currentBucket || 'Мои файлы';
+    const crumbParts = prefix ? prefix.split('/').filter(Boolean).map((p, i) =>
+      `<button data-crumb="${esc(prefix.split('/').slice(0, i + 1).join('/') + '/')}">${esc(p)}</button>`).join(' / ') : '';
+    $('crumb').innerHTML = `<button id="toBuckets">Бакеты</button> / ${esc(currentBucket)}${crumbParts ? ' / ' + crumbParts : ''}`;
+    $('toBuckets').onclick = async () => { try { await refreshBuckets(); } catch (e) { await notify('Ошибка', e.message); } };
+    $('crumb').querySelectorAll('[data-crumb]').forEach(b => b.onclick = () => {
+      prefix = b.dataset.crumb; refreshObjects().catch(e => notify('Ошибка', e.message));
+    });
+
+    $('toolbar').classList.remove('hidden');
+    const rows = visibleRows();
+    const visibleKeys = new Set(rows.map(o => o.key));
+    [...selected].forEach(k => { if (!visibleKeys.has(k)) selected.delete(k); });
+    $('itemCount').textContent = `${rows.length} объектов`;
+    $('bulkbar').classList.toggle('hidden', selected.size === 0);
+    $('selectedCount').textContent = `Выбрано: ${selected.size}`;
+
+    if (!rows.length) {
+      $('listing').innerHTML = `<div class="empty"><b>${activeView === 'favorites' ? 'Избранное пока пусто' : 'Здесь пока пусто'}</b>${activeView === 'favorites' ? 'Добавляйте файлы в избранное через меню действий.' : 'Загрузите файл или создайте папку.'}</div>`;
+      return;
+    }
+
+    if (layout === 'grid') {
+      $('listing').innerHTML = `<div class="gridfiles">${rows.map((o, i) => {
+        const key = o.key;
+        const fullName = o.kind === 'folder' ? key.slice(prefix.length).replace(/\/$/, '') : key.slice(prefix.length);
+        const {base, ext} = o.kind === 'folder' ? {base: fullName, ext: ''} : splitName(fullName);
+        const id = esc(key);
+        const fav = favorites.has(currentBucket + '/' + key);
+        const audio = o.kind === 'file' && isAudio(fullName);
+        const cachedTags = audio ? tagCache.get(currentBucket + '/' + key) : null;
+        return `<div class="filecard ${selected.has(key) ? 'selected' : ''}" data-card="${i}" data-key="${id}">
+          <input class="pick" type="checkbox" data-select="${id}" ${selected.has(key) ? 'checked' : ''} aria-label="Выбрать">
+          <div class="bigico">${o.kind === 'folder' ? svgIcon('folder') : fileIcon(fullName)}</div>
+          <img class="card-cover hidden" alt="" style="position:absolute;top:44px;right:12px;width:28px;height:28px;border-radius:6px;object-fit:cover">
+          <div class="fname" title="${esc(fullName)}">${esc(base)}</div>
+          <div class="meta">${o.kind === 'folder' ? 'Папка' : formatSize(o.Size)}${ext ? `<span class="ext-badge">${esc(ext.toUpperCase())}</span>` : ''}</div>
+          <div class="tag-line hidden">${cachedTags ? esc(tagSummary(cachedTags, fullName)) : ''}</div>
+          <div class="meta">${fav ? svgIcon('star') + ' В избранном' : ''}</div>
+          ${audio ? `<button class="play-btn" data-play="${i}" title="Играть" aria-label="Играть">${svgIcon('play')}</button>` : ''}
+          <button class="menu-btn" data-menu="${id}" title="Действия" aria-label="Действия">${svgIcon('more-horizontal')}</button>
+        </div>`;
+      }).join('')}</div>`;
+    } else {
+      $('listing').innerHTML = `<table class="table">
+        <thead><tr>
+          <th><input type="checkbox" id="selectAll" aria-label="Выбрать всё"></th>
+          <th>Имя</th><th>Размер</th><th>Изменён</th><th></th>
+        </tr></thead><tbody>
+        ${rows.map((o, i) => {
+          const fullName = o.kind === 'folder' ? o.key.slice(prefix.length).replace(/\/$/, '') : o.key.slice(prefix.length);
+          const {base, ext} = o.kind === 'folder' ? {base: fullName, ext: ''} : splitName(fullName);
+          const key = esc(o.key);
+          const fav = favorites.has(currentBucket + '/' + o.key);
+          const audio = o.kind === 'file' && isAudio(fullName);
+          const cachedTags = audio ? tagCache.get(currentBucket + '/' + o.key) : null;
+          return `<tr>
+            <td><input type="checkbox" data-select="${key}" ${selected.has(o.key) ? 'checked' : ''}></td>
+            <td><div class="name">
+              <span class="fileico">${o.kind === 'folder' ? svgIcon('folder') : fileIcon(fullName)}</span>
+              <div class="name-wrap">
+                ${o.kind === 'folder'
+                  ? `<button class="filename" data-open="${i}">${esc(base)}</button>`
+                  : `<button class="filename" data-preview="${i}" title="${esc(fullName)}">${esc(base)}${ext ? `<span class="ext-badge">${esc(ext.toUpperCase())}</span>` : ''}</button>`}
+                ${audio ? `<div class="tag-line table-tag ${cachedTags ? '' : 'hidden'}">${cachedTags ? esc(tagSummary(cachedTags, fullName)) : ''}</div>` : ''}
+              </div>
+              ${fav ? `<span class="muted">${svgIcon('star')}</span>` : ''}
+            </div></td>
+            <td class="muted">${o.kind === 'folder' ? '—' : formatSize(o.Size)}</td>
+            <td class="muted">${o.LastModified ? new Date(o.LastModified).toLocaleString() : '—'}</td>
+            <td class="right">
+              ${audio ? `<button class="iconbtn ghost" data-play="${i}" aria-label="Играть" title="Играть">${svgIcon('play')}</button>` : ''}
+              <button class="iconbtn ghost" data-menu="${key}" aria-label="Действия">${svgIcon('more-horizontal')}</button>
+            </td>
+          </tr>`;
+        }).join('')}
+        </tbody></table>`;
+
+      const all = $('selectAll');
+      if (all) {
+        all.checked = rows.length > 0 && rows.every(o => selected.has(o.key));
+        all.onchange = () => { selected = all.checked ? new Set(rows.map(o => o.key)) : new Set(); renderObjects(); };
+      }
+      $('listing').querySelectorAll('[data-open]').forEach(b => b.onclick = () => {
+        prefix = rows[+b.dataset.open].key; activeView = 'files';
+        refreshObjects().catch(e => notify('Ошибка', e.message));
+      });
+      $('listing').querySelectorAll('[data-preview]').forEach(b => b.onclick = () => {
+        const o = rows[+b.dataset.preview];
+        const name = o.key.split('/').pop();
+        if (isAudio(name) && settings.miniPlayer) player.open(o, rows);
+        else preview(o).catch(e => notify('Ошибка', e.message));
+      });
+    }
+
+    $('listing').querySelectorAll('[data-select]').forEach(c => c.onchange = () => {
+      const k = c.dataset.select;
+      c.checked ? selected.add(k) : selected.delete(k);
+      renderObjects();
+    });
+    $('listing').querySelectorAll('[data-menu]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      showActions(rows.find(o => o.key === b.dataset.menu));
+    });
+    $('listing').querySelectorAll('[data-play]').forEach(b => b.onclick = e => {
+      e.stopPropagation();
+      player.open(rows[+b.dataset.play], rows);
+    });
+
+    const cards = $('listing').querySelectorAll('[data-card]');
+    cards.forEach(c => {
+      c.ondblclick = () => {
+        const o = rows[+c.dataset.card];
+        if (o.kind === 'folder') { prefix = o.key; activeView = 'files'; refreshObjects().catch(e => notify('Ошибка', e.message)); }
+        else {
+          const name = o.key.split('/').pop();
+          if (isAudio(name) && settings.miniPlayer) player.open(o, rows);
+          else preview(o).catch(e => notify('Ошибка', e.message));
+        }
+      };
+      c.onclick = e => {
+        if (e.target.closest('button,input')) return;
+        const o = rows[+c.dataset.card];
+        if (isTouch() && settings.touchOpenFolders && o.kind === 'folder') {
+          prefix = o.key; activeView = 'files';
+          refreshObjects().catch(e => notify('Ошибка', e.message));
+          return;
+        }
+        if (selected.has(o.key)) selected.delete(o.key); else selected.add(o.key);
+        renderObjects();
+      };
+    });
+
+    rows.forEach(o => {
+      const name = o.key.split('/').pop();
+      if (o.kind === 'file' && isAudio(name) && settings.readTags) ensureTags(o);
+    });
+  }
+
+  /* ---------- Preview ---------- */
+  async function preview(o) {
+    try {
+      const url = await signed(o);
+      const name = o.key.split('/').pop();
+      const ext = name.split('.').pop().toLowerCase();
+      let body = '';
+      if (['png','jpg','jpeg','gif','webp','svg','avif'].includes(ext)) body = `<div class="previewbox"><img src="${url}" alt="${esc(name)}"></div>`;
+      else if (['mp4','webm','mov'].includes(ext)) body = `<div class="previewbox"><video src="${url}" controls autoplay></video></div>`;
+      else if (AUDIO_EXT.includes(ext)) {
+        let meta = '';
+        try {
+          const tags = tagCache.get(currentBucket + '/' + o.key) || await fetchID3(o);
+          if (tags) {
+            const cover = (tags.coverUrl && settings.showCover)
+              ? `<img class="tag-cover" src="${tags.coverUrl}" alt="">`
+              : `<div class="tag-cover placeholder">${svgIcon('audio')}</div>`;
+            const parts = [tags.album, tags.year, tags.genre].filter(Boolean).join(' · ');
+            meta = `<div class="tag-info">${cover}<div class="tag-text"><b>${esc(tags.title || name)}</b>${esc(tags.artist || '')}${parts ? ' · ' + esc(parts) : ''}</div></div>`;
+          }
+        } catch {}
+        body = meta + `<div class="previewbox"><audio src="${url}" controls></audio></div>`;
+      } else if (ext === 'pdf') body = `<div class="previewbox"><iframe src="${url}" title="${esc(name)}" style="width:100%;height:62vh"></iframe></div>`;
+      else if (['txt','md','json','csv','xml','html','css','js','log'].includes(ext)) {
+        body = '<div class="previewbox">Загрузка текста…</div>';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Не удалось загрузить файл: HTTP ${res.status}`);
+        const txt = await res.text();
+        body = `<div class="previewbox"><pre>${esc(txt.slice(0, 500000))}${txt.length > 500000 ? '\n… Файл обрезан для предпросмотра' : ''}</pre></div>`;
+      } else body = '<p>Предпросмотр для этого формата недоступен. Можно скачать файл.</p>';
+
+      const action = await modal({title: name, body, wide: true, confirmText: 'Скачать'});
+      if (action) { const a = document.createElement('a'); a.href = url; a.download = name; a.rel = 'noopener'; a.click(); }
+    } catch (err) {
+      logError('preview', err);
+      await notify('Ошибка предпросмотра', explainS3Error(err, 'Не удалось открыть предпросмотр'));
+    }
+  }
+
+  /* ---------- Custom Audio Player ---------- */
+  const player = (() => {
+    const ov = $('playerOverlay');
+    const audio = $('playerAudio');
+    const cover = $('playerCover');
+    const titleEl = $('playerTitle');
+    const artistEl = $('playerArtist');
+    const extraEl = $('playerExtra');
+    const bar = $('playerBar');
+    const fill = $('playerBarFill');
+    const curEl = $('playerCurrent');
+    const durEl = $('playerDuration');
+    const playBtn = $('playerPlay');
+    const playIcon = $('playerPlayIcon');
+    const prevBtn = $('playerPrev');
+    const nextBtn = $('playerNext');
+    const closeBtn = $('playerClose');
+    const volEl = $('playerVolume');
+    const muteBtn = $('playerMute');
+    const errEl = $('playerError');
+
+    let queue = [], index = -1, currentObject = null, currentUrl = null, dragging = false, lastVolume = 1;
+    function setError(msg) { errEl.textContent = msg || ''; }
+    function setPlayIcon(playing) {
+      playIcon.innerHTML = playing ? '<path d="M8 5v14M16 5v14"/>' : '<path d="M7 4v16l13-8z"/>';
+      playBtn.setAttribute('aria-label', playing ? 'Пауза' : 'Играть');
+    }
+    function setMuteIcon() {
+      const muted = audio.muted || audio.volume === 0;
+      muteBtn.innerHTML = muted
+        ? '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/>'
+        : '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>';
+    }
+    function setCover(url) {
+      if (url && settings.showCover) {
+        cover.src = url; cover.classList.remove('placeholder');
+        cover.onerror = () => { cover.removeAttribute('src'); cover.classList.add('placeholder'); cover.innerHTML = svgIcon('audio'); };
+      } else { cover.removeAttribute('src'); cover.classList.add('placeholder'); cover.innerHTML = svgIcon('audio'); }
+    }
+    function setMeta(o, tags) {
+      const fullName = o.key.split('/').pop();
+      const {base} = splitName(fullName);
+      titleEl.textContent = tags?.title || base;
+      artistEl.textContent = tags?.artist || '—';
+      const chips = [];
+      if (tags?.album) chips.push(tags.album);
+      if (tags?.year) chips.push(tags.year);
+      if (tags?.genre) chips.push(tags.genre);
+      extraEl.innerHTML = chips.map(c => `<span>${esc(c)}</span>`).join('');
+      if (tags?.coverUrl && settings.showCover) setCover(tags.coverUrl); else setCover(null);
+    }
+    async function load(o, tags, autoplay = true) {
+      setError('');
+      currentObject = o;
+      const fullName = o.key.split('/').pop();
+      if (!tags && settings.readTags && isAudio(fullName)) { try { tags = await fetchID3(o); } catch {} }
+      setMeta(o, tags);
+      try {
+        currentUrl = await signed(o, 3600);
+        audio.src = currentUrl; audio.load();
+        fill.style.width = '0%'; curEl.textContent = '0:00'; durEl.textContent = '0:00';
+        if (autoplay) { try { await audio.play(); setPlayIcon(true); } catch { setPlayIcon(false); } }
+        else setPlayIcon(false);
+      } catch (e) { logError('player.load', e); setError(explainS3Error(e, 'Не удалось получить ссылку на аудио')); }
+    }
+    async function open(o, list) {
+      queue = (list || []).filter(x => x.kind === 'file' && isAudio(x.key.split('/').pop()));
+      index = queue.findIndex(x => x.key === o.key);
+      if (index < 0) { queue = [o]; index = 0; }
+      ov.classList.remove('hidden'); lock();
+      await load(o, null, true);
+    }
+    function close() { try { audio.pause(); } catch {} ov.classList.add('hidden'); unlock(); }
+    function playPause() {
+      if (audio.paused) audio.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
+      else { audio.pause(); setPlayIcon(false); }
+    }
+    async function next() { if (queue.length < 2) return; index = (index + 1) % queue.length; await load(queue[index], null, true); }
+    async function prev() {
+      if (queue.length < 2) return;
+      if (audio.currentTime > 3) { audio.currentTime = 0; return; }
+      index = (index - 1 + queue.length) % queue.length;
+      await load(queue[index], null, true);
+    }
+    function updateBar() {
+      const d = audio.duration || 0, c = audio.currentTime || 0;
+      if (!dragging && d > 0) fill.style.width = Math.min(100, c / d * 100) + '%';
+      curEl.textContent = fmtTime(c);
+      durEl.textContent = d ? fmtTime(d) : '0:00';
+    }
+    function seekFromEvent(e) {
+      const rect = bar.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const ratio = Math.max(0, Math.min(1, x / rect.width));
+      if (audio.duration) {
+        audio.currentTime = ratio * audio.duration;
+        fill.style.width = (ratio * 100) + '%';
+        curEl.textContent = fmtTime(audio.currentTime);
+      }
+    }
+    bar.addEventListener('pointerdown', e => { dragging = true; bar.setPointerCapture(e.pointerId); seekFromEvent(e); });
+    bar.addEventListener('pointermove', e => { if (dragging) seekFromEvent(e); });
+    bar.addEventListener('pointerup', e => { dragging = false; try { bar.releasePointerCapture(e.pointerId); } catch {} });
+    bar.addEventListener('pointercancel', () => { dragging = false; });
+
+    playBtn.onclick = playPause;
+    nextBtn.onclick = () => next();
+    prevBtn.onclick = () => prev();
+    closeBtn.onclick = close;
+    ov.onclick = e => { if (e.target === ov) close(); };
+
+    audio.addEventListener('timeupdate', updateBar);
+    audio.addEventListener('loadedmetadata', updateBar);
+    audio.addEventListener('play', () => setPlayIcon(true));
+    audio.addEventListener('pause', () => setPlayIcon(false));
+    audio.addEventListener('ended', () => { setPlayIcon(false); if (settings.autoNext && queue.length > 1) next(); });
+    audio.addEventListener('error', async () => {
+      if (!currentObject) return;
+      setError('Ссылка истекла или недоступна. Обновление…');
+      try {
+        const newUrl = await signed(currentObject, 3600);
+        const wasPlaying = !audio.paused, t = audio.currentTime;
+        currentUrl = newUrl; audio.src = newUrl; audio.load(); audio.currentTime = t;
+        if (wasPlaying) await audio.play();
+        setError('');
+      } catch (e) { logError('player.error', e); setError(explainS3Error(e, 'Ошибка воспроизведения')); }
+    });
+    volEl.oninput = () => {
+      audio.volume = Number(volEl.value);
+      if (audio.volume > 0) { audio.muted = false; lastVolume = audio.volume; }
+      setMuteIcon();
+    };
+    muteBtn.onclick = () => {
+      if (audio.muted || audio.volume === 0) { audio.muted = false; audio.volume = lastVolume || 1; volEl.value = audio.volume; }
+      else { lastVolume = audio.volume; audio.muted = true; }
+      setMuteIcon();
+    };
+    return {open, close};
+  })();
+
+  /* ---------- Actions ---------- */
+  async function showActions(o) {
+    const key = o.key;
+    const fullName = key.split('/').filter(Boolean).pop();
+    const {base, ext} = splitName(fullName);
+    const folder = o.kind === 'folder';
+    const audio = !folder && isAudio(fullName);
+    const favKey = currentBucket + '/' + key;
+    const ov = $('modalOverlay'), dlg = $('modalDialog');
+    const prevFocus = document.activeElement;
+
+    $('modalTitle').textContent = base;
+    dlg.classList.remove('wide');
+    $('modalBody').innerHTML = `
+      <p>${folder ? 'Папка' : 'Файл'} · ${folder ? '' : formatSize(o.Size)}${!folder && ext ? ' · ' + esc(ext.toUpperCase()) : ''}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button data-action="${folder ? 'open' : (audio && settings.miniPlayer ? 'play' : 'preview')}">${folder ? 'Открыть' : (audio && settings.miniPlayer ? 'Играть' : 'Предпросмотр')}</button>
+        <button data-action="download">Скачать</button>
+        <button data-action="rename">Переименовать</button>
+        <button data-action="favorite">${favorites.has(favKey) ? 'Убрать из избранного' : 'В избранное'}</button>
+        <button data-action="link">Копировать ссылку</button>
+        ${audio ? `<button data-action="refreshTags">Обновить теги</button>` : ''}
+        <button class="danger" data-action="delete">Удалить</button>
+      </div>`;
+    $('modalFoot').innerHTML = '<button type="button" class="ghost" id="actionDone">Закрыть</button>';
+    ov.classList.remove('hidden'); lock();
+    const release = trapFocus(dlg);
+    const close = () => {
+      release(); ov.classList.add('hidden'); unlock();
+      ov.onclick = null; $('modalX').onclick = null; $('modalFoot').innerHTML = '';
+      if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch {}
+    };
+    $('modalX').onclick = close;
+    $('actionDone').onclick = close;
+    ov.onclick = e => { if (e.target === ov) close(); };
+
+    $('modalBody').querySelectorAll('[data-action]').forEach(b => b.onclick = async () => {
+      const act = b.dataset.action; close();
+      try {
+        if (act === 'open' && folder) { prefix = key; activeView = 'files'; await refreshObjects(); }
+        if (act === 'play' && audio) player.open(o, visibleRows());
+        if (act === 'preview' && !folder) await preview(o);
+        if (act === 'download') await downloadObject(o);
+        if (act === 'rename') await renameObject(o);
+        if (act === 'favorite') {
+          favorites.has(favKey) ? favorites.delete(favKey) : favorites.add(favKey);
+          localStorage.setItem('cloud-favorites', JSON.stringify([...favorites]));
+          renderObjects();
+          toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
+        }
+        if (act === 'link') await createLink(o);
+        if (act === 'refreshTags') {
+          const k = currentBucket + '/' + o.key;
+          const old = tagCache.get(k);
+          if (old?.coverUrl) URL.revokeObjectURL(old.coverUrl);
+          tagCache.delete(k);
+          const tags = await fetchID3(o);
+          if (tags) { applyTagsToDOM(o.key, tags, fullName); toast('Теги обновлены'); }
+          else toast('Теги не найдены');
+        }
+        if (act === 'delete') await deleteObject(o);
+      } catch (e) { logError('action.' + act, e); await notify('Ошибка', explainS3Error(e, 'Действие не выполнено')); }
+    });
+  }
+
+  async function downloadObject(o) {
+    const url = await signed(o);
+    const a = document.createElement('a');
+    a.href = url; a.download = o.key.split('/').pop(); a.rel = 'noopener'; a.click();
+  }
+  async function createLink(o) {
+    const v = await modal({title: 'Временная ссылка', body: '<p>Ссылка будет действовать выбранное количество времени.</p>', fields: [{label: 'Срок действия (секунд)', value: '3600', type: 'number', required: true}], confirmText: 'Создать'});
+    if (!v) return;
+    const sec = Math.max(60, Math.min(604800, Number(v[0]) || 3600));
+    const url = await signed(o, sec);
+    try { await navigator.clipboard.writeText(url); toast(`Ссылка скопирована (действует ${sec} сек.)`); }
+    catch { await modal({title: 'Временная ссылка', body: `<label class="field"><span>Скопируйте ссылку</span><input id="copyUrl" value="${esc(url)}" readonly></label>`, confirmText: 'Закрыть'}); }
+  }
+  async function renameObject(o) {
+    const old = o.key.split('/').filter(Boolean).pop();
+    const {base: oldBase, ext} = o.kind === 'folder' ? {base: old, ext: ''} : splitName(old);
+    const v = await modal({title: 'Переименовать', body: ext ? `<p>Расширение <b>.${esc(ext)}</b> сохранится автоматически.</p>` : '', fields: [{label: 'Новое имя', value: oldBase, required: true}], confirmText: 'Переименовать'});
+    if (!v || !v[0].trim()) return;
+    let next = v[0].trim().replace(/[\\/]/g, '');
+    if (o.kind !== 'folder' && ext && !next.toLowerCase().endsWith('.' + ext)) next += '.' + ext;
+    if (next === old) return;
+    const dest = prefix + next + (o.kind === 'folder' ? '/' : '');
+    if (o.kind === 'folder') {
+      let token, items = [];
+      do {
+        const res = await client.send(new ListObjectsV2Command({Bucket: currentBucket, Prefix: o.key, ContinuationToken: token}));
+        items.push(...(res.Contents || []).filter(x => typeof x?.Key === 'string' && x.Key.startsWith(o.key)));
+        token = res.IsTruncated ? res.NextContinuationToken : null;
+      } while (token);
+      if (!items.length) { await notify('Папка пуста', 'Нечего переименовывать.'); return; }
+      const copied = [];
+      try {
+        for (const x of items) {
+          const newKey = dest + x.Key.slice(o.key.length);
+          await client.send(new CopyObjectCommand({Bucket: currentBucket, Key: newKey, CopySource: encodeURIComponent(currentBucket + '/' + x.Key).replace(/%2F/g, '/')}));
+          copied.push(newKey);
+        }
+        await deleteKeys(items.map(x => x.Key));
+      } catch (err) { if (copied.length) { try { await deleteKeys(copied); } catch {} } throw err; }
+    } else {
+      await client.send(new CopyObjectCommand({Bucket: currentBucket, Key: dest, CopySource: encodeURIComponent(currentBucket + '/' + o.key).replace(/%2F/g, '/')}));
+      await client.send(new DeleteObjectCommand({Bucket: currentBucket, Key: o.key}));
+    }
+    await refreshObjects();
+  }
+  async function deleteKeys(keys) {
+    const clean = [...new Set(keys.filter(k => typeof k === 'string' && k.length))];
+    for (let i = 0; i < clean.length; i += 1000) {
+      const r = await client.send(new DeleteObjectsCommand({Bucket: currentBucket, Delete: {Objects: clean.slice(i, i + 1000).map(Key => ({Key})), Quiet: true}}));
+      if (r.Errors?.length) {
+        const first = r.Errors[0];
+        throw new Error(`S3 не удалил ${r.Errors.length} объект(ов): ${first.Key || 'неизвестный объект'} — ${first.Message || first.Code || 'ошибка удаления'}`);
+      }
+    }
+  }
+  async function deleteObject(o) {
+    if (!await askDelete('Удалить объект?', o.kind === 'folder' ? 'Будут удалены все объекты внутри папки. Это действие необратимо.' : 'Файл будет безвозвратно удалён.')) return;
+    if (o.kind === 'folder') {
+      let token, keys = [];
+      do {
+        const r = await client.send(new ListObjectsV2Command({Bucket: currentBucket, Prefix: o.key, ContinuationToken: token}));
+        keys.push(...(r.Contents || []).map(x => x?.Key).filter(k => typeof k === 'string' && k));
+        token = r.IsTruncated ? r.NextContinuationToken : null;
+      } while (token);
+      await deleteKeys(keys);
+    } else await deleteKeys([o.key]);
+    await refreshObjects();
+  }
+  async function createFolder() {
+    if (!currentBucket) return notify('Нет бакета', 'Сначала откройте бакет.');
+    const v = await modal({title: 'Новая папка', fields: [{label: 'Название папки', placeholder: 'Новая папка', required: true}], confirmText: 'Создать'});
+    if (!v || !v[0].trim()) return;
+    const n = v[0].trim().replace(/^\/+|\/+$/g, '');
+    if (!n) return notify('Некорректное имя', 'Укажите название папки.');
+    await client.send(new PutObjectCommand({Bucket: currentBucket, Key: prefix + n + '/', Body: ''}));
+    await refreshObjects();
+  }
+
+  function progressItem(name) {
+    const el = document.createElement('div');
+    el.className = 'progressitem';
+    el.innerHTML = `<div class="progresshead"><span>${esc(name)}</span><span class="pct">Подготовка…</span><button data-cancel title="Отменить">${svgIcon('x')}</button></div><div class="progressbar"><i></i></div>`;
+    $('progresslist').prepend(el);
+    const update = (p, t) => { el.querySelector('i').style.width = p + '%'; el.querySelector('.pct').textContent = t || p + '%'; };
+    let onCancel = null;
+    el.querySelector('[data-cancel]').onclick = () => { if (onCancel) onCancel(); };
+    update._setCancel = fn => { onCancel = fn; };
+    update._cleanup = () => { setTimeout(() => el.remove(), 4000); };
+    return update;
+  }
+
+  async function uploadFiles(files) {
+    if (!currentBucket) return notify('Нет бакета', 'Сначала откройте бакет.');
+    const limit = Math.max(1, Math.min(4, Number(settings.parallelUploads) || 2));
+    const queue = [...files];
+    const workers = [];
+    for (let w = 0; w < limit; w++) {
+      workers.push((async () => {
+        while (queue.length) {
+          const f = queue.shift();
+          if (f.size > MAX_SINGLE_PUT) {
+            await notify('Файл слишком большой', `«${f.name}» (${formatSize(f.size)}) превышает 5 ГБ. Для больших файлов требуется multipart upload, который в этой версии не поддерживается.`);
+            continue;
+          }
+          const update = progressItem(f.name);
+          const xhrRef = {x: null};
+          update._setCancel(() => { if (xhrRef.x) xhrRef.x.abort(); update(0, 'Отменено'); update._cleanup(); });
+          try {
+            const contentType = f.type || 'application/octet-stream';
+            const cmd = new PutObjectCommand({Bucket: currentBucket, Key: prefix + f.name, ContentType: contentType});
+            const url = await getSignedUrl(client, cmd, {expiresIn: 900});
+            await new Promise((resolve, reject) => {
+              const xhr = new XMLHttpRequest();
+              xhrRef.x = xhr;
+              xhr.open('PUT', url);
+              xhr.setRequestHeader('Content-Type', contentType);
+              xhr.timeout = settings.requestTimeout;
+              xhr.upload.onprogress = e => { if (e.lengthComputable) update(Math.round(e.loaded / e.total * 100)); };
+              xhr.onload = () => xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`HTTP ${xhr.status}${xhr.statusText ? ' ' + xhr.statusText : ''}: ${(xhr.responseText || '').slice(0, 160)}`));
+              xhr.onerror = () => reject(new Error('Ошибка сети или CORS. Проверьте CORS для PUT и заголовка Content-Type.'));
+              xhr.onabort = () => reject(new Error('Загрузка отменена'));
+              xhr.ontimeout = () => reject(new Error('Таймаут загрузки'));
+              xhr.send(f);
+            });
+            update(100, 'Готово');
+          } catch (e) { logError('upload', e); update(0, 'Ошибка: ' + (e.message || e)); }
+          finally { update._cleanup(); }
+        }
+      })());
+    }
+    await Promise.all(workers);
+    await refreshObjects();
+  }
+
+  /* ---------- Provider presets ---------- */
+  const PROVIDERS = {
+    aws: {endpoint: '', region: 'us-east-1', hint: 'https://s3.<region>.amazonaws.com'},
+    minio: {endpoint: 'http://localhost:9000', region: 'us-east-1'},
+    r2: {endpoint: 'https://<accountid>.r2.cloudflarestorage.com', region: 'auto'},
+    b2: {endpoint: 'https://s3.<region>.backblazeb2.com', region: 'us-west-004'},
+    do: {endpoint: 'https://<region>.digitaloceanspaces.com', region: 'nyc3'},
+    yandex: {endpoint: 'https://storage.yandexcloud.net', region: 'ru-central1'},
+    selectel: {endpoint: 'https://s3.ru-1.storage.selcloud.ru', region: 'ru-1'}
+  };
+  $('providerPreset').onchange = e => {
+    const p = PROVIDERS[e.target.value];
+    if (!p) return;
+    if (p.endpoint) $('endpoint').value = p.endpoint;
+    if (p.region) $('region').value = p.region;
+    if (p.hint) $('endpoint').placeholder = p.hint;
+  };
+
+  /* ---------- Connect (кнопка type="button", без submit формы) ---------- */
+  function makeClient() {
+    const endpoint = $('endpoint').value.trim();
+    const region = $('region').value.trim();
+    const accessKeyId = $('access').value.trim();
+    const secretAccessKey = $('secret').value;
+    const bucket = $('bucket').value.trim();
+    if (!endpoint || !region || !accessKeyId || !secretAccessKey)
+      throw Error('Заполните Endpoint, Region, Access Key и Secret Key.');
+    let u;
+    try { u = new URL(endpoint); } catch { throw Error('Укажите корректный Endpoint с https:// или http://'); }
+    if (!['https:', 'http:'].includes(u.protocol)) throw Error('Endpoint должен начинаться с https:// или http://');
+    if (u.username || u.password || u.search || u.hash) throw Error('Endpoint не должен содержать логин, пароль, параметры или #.');
+    const cleanEndpoint = u.href.replace(/\/+$/, '');
+    cfg = {endpoint: cleanEndpoint, region, accessKeyId, secretAccessKey, bucket};
+    client = new S3Client({
+      region, endpoint: cfg.endpoint,
+      forcePathStyle: settings.forcePathStyle,
+      credentials: {accessKeyId, secretAccessKey},
+      maxAttempts: settings.maxAttempts
+    });
+  }
+
+  let connecting = false;
+  async function connectSubmit() {
+    if (connecting) return;
+    connecting = true;
+    setError('');
+    const btn = $('connectSubmit');
+    const oldText = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Подключение…';
+    try {
+      makeClient();
+      if ($('remember').checked) {
+        localStorage.setItem('tw-s3-config', JSON.stringify({
+          endpoint: cfg.endpoint, region: cfg.region, bucket: cfg.bucket,
+          access: cfg.accessKeyId, secret: cfg.secretAccessKey
+        }));
+      } else localStorage.removeItem('tw-s3-config');
+
+      if (cfg.bucket) {
+        setStatus('Проверка бакета…');
+        try { await openBucket(cfg.bucket); }
+        catch (err) { throw new Error(explainS3Error(err, 'Не удалось открыть бакет «' + cfg.bucket + '»')); }
+        hideConnect();
+      } else {
+        await refreshBuckets();
+        hideConnect();
+      }
+    } catch (err) {
+      logError('connect', err);
+      setStatus('Ошибка');
+      setError(err?.message || err?.name || String(err));
+    } finally {
+      connecting = false;
+      btn.disabled = false; btn.textContent = oldText;
+    }
+  }
+
+  $('connectSubmit').addEventListener('click', connectSubmit);
+  $('connectForm').addEventListener('submit', e => { e.preventDefault(); connectSubmit(); });
+
+  /* ---------- Settings ---------- */
+  function renderSettings() {
+    const panes = $('settingsPanes');
+    const maskedKey = cfg?.accessKeyId ? cfg.accessKeyId.slice(0, 4) + '…' + cfg.accessKeyId.slice(-4) : '—';
+    const stored = !!localStorage.getItem('tw-s3-config');
+    const isHttp = cfg?.endpoint?.startsWith('http://');
+
+    panes.innerHTML = `
+      <div class="settings-pane active" data-pane="connection">
+        <div class="settings-section">
+          <h3>Текущее подключение</h3>
+          <dl class="kv">
+            <dt>Статус</dt><dd>${client ? 'Подключено' : 'Не подключено'}</dd>
+            <dt>Endpoint</dt><dd>${esc(cfg?.endpoint || '—')}</dd>
+            <dt>Region</dt><dd>${esc(cfg?.region || '—')}</dd>
+            <dt>Bucket</dt><dd>${esc(currentBucket || '—')}</dd>
+            <dt>Access Key</dt><dd>${esc(maskedKey)}</dd>
+          </dl>
+          <div class="btn-row">
+            <button type="button" class="ghost" id="setPing">Проверить соединение</button>
+            <button type="button" class="ghost" id="setEditConnect">Изменить параметры</button>
+            <button type="button" class="danger" id="setDisconnect">Отключиться</button>
+          </div>
+          <div class="error" id="pingResult" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div class="settings-pane" data-pane="security">
+        <div class="settings-section">
+          <h3>Хранение ключей</h3>
+          <div class="settings-row">
+            <div>Ключи в LocalStorage<div class="desc">${stored ? 'Сохранены в этом браузере' : 'Не сохранены'}</div></div>
+            <button type="button" class="ghost" id="setForgetKeys">Забыть ключи</button>
+          </div>
+          <div class="settings-row">
+            <div>Endpoint по HTTP<div class="desc">${isHttp ? 'Внимание: незащищённое соединение' : 'HTTPS — ок'}</div></div>
+            <span class="pill">${isHttp ? 'HTTP' : 'HTTPS'}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-pane" data-pane="appearance">
+        <div class="settings-section">
+          <h3>Интерфейс</h3>
+          <div class="settings-row"><div>Тема</div>
+            <select id="setTheme">
+              <option value="dark" ${settings.theme === 'dark' ? 'selected' : ''}>Тёмная</option>
+              <option value="light" ${settings.theme === 'light' ? 'selected' : ''}>Светлая</option>
+              <option value="system" ${settings.theme === 'system' ? 'selected' : ''}>Системная</option>
+            </select>
+          </div>
+          <div class="settings-row"><div>Плотность</div>
+            <select id="setDensity">
+              <option value="normal" ${settings.density === 'normal' ? 'selected' : ''}>Обычная</option>
+              <option value="compact" ${settings.density === 'compact' ? 'selected' : ''}>Компактная</option>
+            </select>
+          </div>
+          <div class="settings-row"><div>Вид по умолчанию</div>
+            <select id="setLayout">
+              <option value="list" ${settings.defaultLayout === 'list' ? 'selected' : ''}>Список</option>
+              <option value="grid" ${settings.defaultLayout === 'grid' ? 'selected' : ''}>Сетка</option>
+            </select>
+          </div>
+          <div class="settings-row"><div>Показывать скрытые файлы<div class="desc">Начинающиеся с точки</div></div>
+            <input type="checkbox" id="setHidden" ${settings.showHidden ? 'checked' : ''}>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-pane" data-pane="behavior">
+        <div class="settings-section">
+          <h3>Поведение</h3>
+          <div class="settings-row"><div>Сортировка по умолчанию</div>
+            <select id="setSort">
+              <option value="name" ${settings.defaultSortBy === 'name' ? 'selected' : ''}>По имени</option>
+              <option value="size" ${settings.defaultSortBy === 'size' ? 'selected' : ''}>По размеру</option>
+              <option value="date" ${settings.defaultSortBy === 'date' ? 'selected' : ''}>По дате</option>
+            </select>
+          </div>
+          <div class="settings-row"><div>Подтверждать удаление</div>
+            <input type="checkbox" id="setConfirm" ${settings.confirmDelete ? 'checked' : ''}>
+          </div>
+          <div class="settings-row"><div>Автообновление списка (сек)<div class="desc">0 — выключено</div></div>
+            <input type="number" id="setAuto" min="0" max="300" value="${settings.autoRefresh}">
+          </div>
+          <div class="settings-row"><div>Тап по папке на мобиле<div class="desc">Открывать одиночным тапом</div></div>
+            <input type="checkbox" id="setTouch" ${settings.touchOpenFolders ? 'checked' : ''}>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-pane" data-pane="uploads">
+        <div class="settings-section">
+          <h3>Загрузки</h3>
+          <div class="settings-row"><div>Параллельных загрузок<div class="desc">1–4</div></div>
+            <input type="number" id="setParallel" min="1" max="4" value="${settings.parallelUploads}">
+          </div>
+          <div class="settings-row"><div>Таймаут запроса (мс)</div>
+            <input type="number" id="setTimeout" min="5000" max="120000" step="1000" value="${settings.requestTimeout}">
+          </div>
+          <div class="settings-row"><div>Число повторов</div>
+            <input type="number" id="setAttempts" min="1" max="5" value="${settings.maxAttempts}">
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-pane" data-pane="preview">
+        <div class="settings-section">
+          <h3>Аудио и просмотр</h3>
+          <div class="settings-row"><div>Читать MP3-теги<div class="desc">Title, Artist, Album, Year, Genre</div></div>
+            <input type="checkbox" id="setReadTags" ${settings.readTags ? 'checked' : ''}>
+          </div>
+          <div class="settings-row"><div>Показывать обложку<div class="desc">Из ID3 APIC</div></div>
+            <input type="checkbox" id="setShowCover" ${settings.showCover ? 'checked' : ''}>
+          </div>
+          <div class="settings-row"><div>Автопереход к следующему треку</div>
+            <input type="checkbox" id="setAutoNext" ${settings.autoNext ? 'checked' : ''}>
+          </div>
+          <div class="settings-row"><div>Мини-плеер для аудио<div class="desc">Если выкл — откроется полный предпросмотр</div></div>
+            <input type="checkbox" id="setMini" ${settings.miniPlayer ? 'checked' : ''}>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-pane" data-pane="diagnostics">
+        <div class="settings-section">
+          <h3>Диагностика</h3>
+          <div class="settings-row"><div>Версия</div><span class="pill">${APP_VERSION}</span></div>
+          <div class="settings-row"><div>Браузер</div><span class="pill" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(navigator.userAgent)}">${esc(navigator.userAgent.slice(0, 48))}…</span></div>
+          <div class="settings-row"><div>Лог ошибок<div class="desc">Последние 50 записей</div></div>
+            <button type="button" class="ghost" id="setExportLog">Экспорт</button>
+          </div>
+          <div class="settings-row"><div>Кэш тегов</div>
+            <button type="button" class="ghost" id="setClearTags">Очистить</button>
+          </div>
+          <div class="error" id="corsResult" style="margin-top:8px"></div>
+          <div class="logbox" id="logBox">${errorLog.length ? esc(errorLog.map(e => `${e.t} [${e.where}] ${e.code || ''} ${e.msg}`).join('\n')) : 'Ошибок нет.'}</div>
+        </div>
+      </div>
+    `;
+
+    const bindCheck = (id, key) => { const el = $('set' + id); if (el) el.onchange = () => saveSettings({[key]: el.checked}); };
+    const bindSel = (id, key) => { const el = $('set' + id); if (el) el.onchange = () => saveSettings({[key]: el.value}); };
+    const bindNum = (id, key, min, max) => {
+      const el = $('set' + id); if (!el) return;
+      el.onchange = () => { const v = Math.max(min, Math.min(max, Number(el.value) || min)); el.value = v; saveSettings({[key]: v}); };
+    };
+    bindSel('Theme', 'theme'); bindSel('Density', 'density'); bindSel('Layout', 'defaultLayout');
+    bindCheck('Hidden', 'showHidden'); bindSel('Sort', 'defaultSortBy'); bindCheck('Confirm', 'confirmDelete');
+    bindNum('Auto', 'autoRefresh', 0, 300); bindCheck('Touch', 'touchOpenFolders');
+    bindNum('Parallel', 'parallelUploads', 1, 4); bindNum('Timeout', 'requestTimeout', 5000, 120000);
+    bindNum('Attempts', 'maxAttempts', 1, 5);
+    bindCheck('ReadTags', 'readTags'); bindCheck('ShowCover', 'showCover');
+    bindCheck('AutoNext', 'autoNext'); bindCheck('Mini', 'miniPlayer');
+
+    const pingBtn = $('setPing');
+    if (pingBtn) pingBtn.onclick = async () => {
+      const out = $('pingResult'); out.textContent = '';
+      if (!client) { out.textContent = 'Нет подключения.'; return; }
+      out.textContent = 'Проверка…';
+      const t0 = performance.now();
+      try {
+        if (currentBucket) await client.send(new HeadBucketCommand({Bucket: currentBucket}));
+        else await client.send(new ListBucketsCommand({}));
+        out.textContent = `OK · ${Math.round(performance.now() - t0)} мс`; out.style.color = 'var(--green)';
+      } catch (e) { out.textContent = explainS3Error(e, 'Пинг не удался'); out.style.color = 'var(--red)'; }
+    };
+    const editBtn = $('setEditConnect');
+    if (editBtn) editBtn.onclick = () => { $('settingsOverlay').classList.add('hidden'); unlock(); showConnect(); };
+    const discBtn = $('setDisconnect');
+    if (discBtn) discBtn.onclick = async () => {
+      if (!await modal({title: 'Отключиться?', body: '<p>Параметры подключения будут сброшены. Ключи в LocalStorage останутся, если не нажать «Забыть ключи».</p>', confirmText: 'Отключиться', danger: true})) return;
+      client = null; cfg = null; currentBucket = ''; prefix = ''; objects = [];
+      setStatus('Не подключено');
+      $('settingsOverlay').classList.add('hidden'); unlock(); showConnect();
+    };
+    const forgetBtn = $('setForgetKeys');
+    if (forgetBtn) forgetBtn.onclick = () => { localStorage.removeItem('tw-s3-config'); toast('Сохранённые ключи удалены'); renderSettings(); };
+    const exportBtn = $('setExportLog');
+    if (exportBtn) exportBtn.onclick = () => {
+      const txt = errorLog.map(e => `${e.t} [${e.where}] ${e.code || ''} ${e.msg}`).join('\n') || 'Ошибок нет.';
+      const blob = new Blob([txt], {type: 'text/plain'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cloud-log.txt'; a.click();
+    };
+    const clearTagsBtn = $('setClearTags');
+    if (clearTagsBtn) clearTagsBtn.onclick = () => {
+      tagCache.forEach(t => { if (t.coverUrl) URL.revokeObjectURL(t.coverUrl); });
+      tagCache.clear(); toast('Кэш тегов очищен');
+    };
+    const corsBtn = $('setCorsTest');
+    if (corsBtn) corsBtn.onclick = async () => {
+      const out = $('corsResult'); out.textContent = 'Проверка…'; out.style.color = '';
+      if (!client || !currentBucket) { out.textContent = 'Нужно подключение и открытый бакет.'; out.style.color = 'var(--red)'; return; }
+      try {
+        const r = await client.send(new ListObjectsV2Command({Bucket: currentBucket, MaxKeys: 1}));
+        out.textContent = `OK · объектов получено: ${(r.Contents || []).length}`; out.style.color = 'var(--green)';
+      } catch (e) { out.textContent = explainS3Error(e, 'CORS/доступ'); out.style.color = 'var(--red)'; }
+    };
+  }
+
+  function openSettings(tab = 'connection') {
+    renderSettings();
+    document.querySelectorAll('#settingsTabs .settings-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('#settingsPanes .settings-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === tab));
+    $('settingsOverlay').classList.remove('hidden'); lock();
+  }
+
+  $('settingsTabs').addEventListener('click', e => {
+    const b = e.target.closest('.settings-tab'); if (!b) return;
+    document.querySelectorAll('#settingsTabs .settings-tab').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('#settingsPanes .settings-pane').forEach(p => p.classList.toggle('active', p.dataset.pane === b.dataset.tab));
+  });
+  $('settingsX').onclick = () => { $('settingsOverlay').classList.add('hidden'); unlock(); };
+  $('settingsDone').onclick = () => { $('settingsOverlay').classList.add('hidden'); unlock(); };
+  $('settingsOverlay').onclick = e => { if (e.target === $('settingsOverlay')) { $('settingsOverlay').classList.add('hidden'); unlock(); } };
+  $('settingsReset').onclick = async () => {
+    if (!await modal({title: 'Сбросить настройки?', body: '<p>Все настройки интерфейса вернутся к значениям по умолчанию.</p>', confirmText: 'Сбросить', danger: true})) return;
+    settings = {...DEFAULTS};
+    localStorage.setItem('cloud-settings', JSON.stringify(settings));
+    applySettings(); renderSettings(); toast('Настройки сброшены');
+  };
+
+  /* ---------- Top-level controls ---------- */
+  $('settingsBtn').onclick = () => openSettings('connection');
+  $('uploadBtn').onclick = () => $('fileInput').click();
+  $('fileInput').onchange = async e => { await uploadFiles([...e.target.files]); e.target.value = ''; };
+  $('newFolder').onclick = () => createFolder().catch(e => notify('Ошибка', explainS3Error(e, 'Не удалось создать папку')));
+
+  $('search').oninput = () => { if (currentBucket && activeView !== 'buckets') renderObjects(); };
+  $('sortSelect').onchange = () => { saveSettings({defaultSortBy: $('sortSelect').value}); if (currentBucket && activeView !== 'buckets') renderObjects(); };
+
+  function updateViewToggleLabel() {
+    $('viewToggle').innerHTML = layout === 'list'
+      ? `<svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><path d="M3 5h.01M3 12h.01M3 19h.01"/></svg> Список`
+      : `<svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Сетка`;
+  }
+  $('viewToggle').onclick = () => {
+    layout = layout === 'list' ? 'grid' : 'list';
+    saveSettings({defaultLayout: layout});
+    updateViewToggleLabel();
+    if (currentBucket && activeView !== 'buckets') renderObjects();
+  };
+
+  $('bulkDownload').onclick = async () => {
+    for (const key of selected) {
+      const o = objects.find(x => x.key === key);
+      if (o && o.kind === 'file') { try { await downloadObject(o); } catch { toast('Ошибка скачивания'); } }
+    }
+  };
+  $('bulkDelete').onclick = async () => {
+    if (!selected.size) return;
+    if (!await askDelete('Удалить выбранное?', `Будет удалено объектов: ${selected.size}. Папки удаляются вместе с содержимым.`)) return;
+    try {
+      let keys = [];
+      for (const k of selected) {
+        const o = objects.find(x => x.key === k);
+        if (o?.kind === 'folder') {
+          let token;
+          do {
+            const r = await client.send(new ListObjectsV2Command({Bucket: currentBucket, Prefix: k, ContinuationToken: token}));
+            keys.push(...(r.Contents || []).map(x => x?.Key).filter(k => typeof k === 'string' && k));
+            token = r.IsTruncated ? r.NextContinuationToken : null;
+          } while (token);
+        } else keys.push(k);
+      }
+      await deleteKeys([...new Set(keys)]);
+      await refreshObjects();
+    } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось удалить выбранное')); }
+  };
+  $('clearSelection').onclick = () => { selected.clear(); renderObjects(); };
+
+  document.querySelectorAll('.nav').forEach(b => b.onclick = async () => {
+    if (!client) return showConnect();
+    activeView = b.dataset.view; setNav();
+    try {
+      if (activeView === 'buckets') await refreshBuckets();
+      else if (activeView === 'files') { if (currentBucket) await refreshObjects(); else await refreshBuckets(); }
+      else {
+        if (!currentBucket) {
+          await refreshBuckets();
+          activeView = 'favorites'; setNav();
+          $('pageTitle').textContent = 'Избранное';
+          $('crumb').textContent = 'Выберите бакет, чтобы увидеть избранное';
+          $('toolbar').classList.add('hidden'); $('bulkbar').classList.add('hidden');
+          $('listing').innerHTML = '<div class="empty"><b>Избранное</b>Сначала откройте бакет, затем добавьте файлы в избранное.</div>';
+        } else renderObjects();
+      }
+    } catch (e) { await notify('Ошибка', e.message); }
+  });
+
+  /* Drag & drop */
+  const dz = $('dropzone');
+  const anyModalOpen = () =>
+    !$('modalOverlay').classList.contains('hidden') ||
+    !$('connectOverlay').classList.contains('hidden') ||
+    !$('settingsOverlay').classList.contains('hidden') ||
+    !$('playerOverlay').classList.contains('hidden');
+
+  document.addEventListener('dragover', e => {
+    e.preventDefault();
+    if (!currentBucket || anyModalOpen()) return;
+    dz.classList.add('show');
+  });
+  document.addEventListener('dragleave', e => { if (e.relatedTarget === null) dz.classList.remove('show'); });
+  document.addEventListener('drop', async e => {
+    e.preventDefault(); dz.classList.remove('show');
+    if (anyModalOpen()) return;
+    if (e.dataTransfer?.files?.length) await uploadFiles([...e.dataTransfer.files]);
+  });
+
+  /* Boot S3 part */
+  applySettings();
+  $('sortSelect').value = settings.defaultSortBy;
+  updateViewToggleLabel();
 }
+</script>
+</body>
+</html>
