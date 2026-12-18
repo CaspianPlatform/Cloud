@@ -258,7 +258,7 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
 #modalDialog .guide-copy{margin-top:9px;font-size:12px}
 #modalDialog .guide-warning{color:#f0c674!important}
 
-#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ===== Custom Audio Player ===== */
@@ -269,7 +269,11 @@ html[data-theme="light"] .player-card{color:#111}
 @keyframes playerIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 .player-card.dragging{transition:none}
 .player-card.dismiss{opacity:0;transform:translateY(40px)}
-.player-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.player-bg{position:absolute;inset:-40px;z-index:-1;background-size:cover;background-position:center;filter:blur(60px) saturate(1.4);opacity:.35;transition:background-image .4s,opacity .4s;pointer-events:none}
+.player-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.85))}
+html[data-theme="light"] .player-bg{opacity:.22}
+html[data-theme="light"] .player-bg::after{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.9))}
+.player-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
 .player-head h3{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.7px;text-transform:uppercase;margin:0}
 html[data-theme="light"] .player-head h3{color:rgba(0,0,0,.55)}
 .player-head-actions{display:flex;align-items:center;gap:2px}
@@ -286,7 +290,7 @@ html[data-theme="light"] .player-close{color:#333}
 html[data-theme="light"] .player-close:hover{background:rgba(0,0,0,.06)}
 .player-close:active{transform:scale(.92)}
 .player-close svg{width:20px;height:20px;margin:0}
-.player-cover-wrap{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#151515}
+.player-cover-wrap{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#151515;cursor:pointer}
 html[data-theme="light"] .player-cover-wrap{background:#eef0f3}
 .player-cover{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .25s}
 .player-cover.loaded{opacity:1}
@@ -294,7 +298,7 @@ html[data-theme="light"] .player-cover-wrap{background:#eef0f3}
 html[data-theme="light"] .player-cover.placeholder{background:linear-gradient(135deg,#e5e7eb 0%,#d1d5db 100%);color:#8a8f98}
 .player-cover.placeholder svg{width:38%;height:38%;opacity:.65}
 .player-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
-.player-info{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.player-info{display:flex;align-items:flex-start;gap:12px;min-width:0;position:relative}
 .player-text{min-width:0;flex:1}
 .player-title{font-size:21px;font-weight:800;color:inherit;margin:0 0 4px;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .player-artist{font-size:14px;color:rgba(255,255,255,.62);margin:0;overflow-wrap:anywhere;font-weight:500}
@@ -318,41 +322,60 @@ html[data-theme="light"] .chip-btn{background:#eef0f3;color:#111}
 html[data-theme="light"] .chip-btn:hover{background:#e2e6ec}
 .chip-btn:active{transform:scale(.97)}
 .chip-btn svg{width:18px;height:18px;margin:0}
-.player-progress{padding-top:4px}
+.player-progress{padding-top:4px;position:relative}
 .player-bar{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.18);cursor:pointer;touch-action:none;overflow:visible}
 html[data-theme="light"] .player-bar{background:rgba(0,0,0,.12)}
 .player-buffer{position:absolute;left:0;top:0;height:100%;width:0;border-radius:4px;background:rgba(255,255,255,.22);pointer-events:none;transition:width .15s linear}
 html[data-theme="light"] .player-buffer{background:rgba(0,0,0,.15)}
-.player-bar i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:4px;background:#fff;transition:width .08s linear}
-html[data-theme="light"] .player-bar i{background:#111}
+.player-bar i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:4px;background:var(--accent, #fff);transition:width .08s linear}
+html[data-theme="light"] .player-bar i{background:var(--accent, #111)}
 .player-bar i::after{content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none;transition:transform .12s}
 html[data-theme="light"] .player-bar i::after{background:#111}
 .player-bar:hover i::after{transform:translateY(-50%) scale(1.15)}
 .player-times{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.7);margin-top:9px;font-variant-numeric:tabular-nums;font-weight:500}
 html[data-theme="light"] .player-times{color:rgba(0,0,0,.6)}
-.player-controls{display:flex;align-items:center;justify-content:center;gap:34px;padding:4px 0 0}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:34px;padding:4px 0 0;position:relative}
 .player-btn{width:52px;height:52px;border-radius:50%;background:transparent;border:0;color:#fff;display:grid;place-items:center;padding:0;transition:color .16s,transform .1s,opacity .16s}
 html[data-theme="light"] .player-btn{color:#111}
 .player-btn:hover{opacity:.85}
 .player-btn:active{transform:scale(.92)}
 .player-btn .ui-icon{width:30px;height:30px}
 .player-btn svg{width:28px;height:28px;margin:0}
-.player-btn.primary{width:64px;height:64px;background:transparent;border:0;color:#fff;border-radius:0}
+.player-btn.primary{width:64px;height:64px;background:transparent;border:0;color:#fff;border-radius:50%!important;overflow:hidden}
 html[data-theme="light"] .player-btn.primary{color:#111}
 .player-btn.primary:hover{background:transparent;opacity:.9;transform:scale(1.04)}
 .player-btn.primary:active{background:transparent;transform:scale(.95)}
-.player-btn.primary .ui-icon{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}
-.player-btn.primary .ui-icon svg{width:100%;height:100%;display:block}
-.player-btn.primary.is-play #playerPlayIcon path{fill:currentColor;stroke:none}
-.player-btn.primary.is-pause #playerPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.player-btn.primary .ui-icon{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+.player-btn.primary .ui-icon svg{width:100%;height:100%;display:block;border-radius:50%}
+.player-btn.primary.is-play #playerPlayIcon path{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.player-btn.primary.is-pause #playerPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .player-error{font-size:12px;color:#ff4d4d;min-height:16px;text-align:center}
 #playerToast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);color:#fff;font-size:15px;font-weight:700;padding:12px 18px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
 #playerToast.show{opacity:1}
 
-/* ===== Audio Library (VK-style) ===== */
+/* Очередь в плеере */
+.queue-panel{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;display:none;flex-direction:column;background:rgba(10,10,10,.96);backdrop-filter:blur(10px);border-radius:18px;padding:10px 6px 6px}
+html[data-theme="light"] .queue-panel{background:rgba(255,255,255,.97)}
+.queue-panel.show{display:flex}
+.queue-head{display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px}
+.queue-head h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.queue-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.queue-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;color:inherit}
+.queue-row:hover{background:rgba(255,255,255,.06)}
+.queue-row.current{background:rgba(74,158,255,.14);color:var(--blue)}
+.queue-row .q-num{width:22px;font-size:11px;color:var(--muted);text-align:right;flex:none}
+.queue-row .q-name{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queue-row .q-del{flex:none;width:28px;height:28px;border-radius:50%;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0}
+.queue-row .q-del:hover{background:var(--panel2);color:var(--text)}
+
+/* ===== Audio Library ===== */
 .player-header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .player-header h1{font-size:24px;font-weight:800;margin:0;color:var(--text)}
 .player-header .sub{font-size:12px;color:var(--muted)}
+.player-header .ph-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
+.player-header .ph-btn{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 11px;font-size:13px;font-weight:600}
+.player-header .ph-btn:hover{border-color:var(--blue)}
+.player-header .ph-btn svg{width:16px;height:16px;margin:0}
 
 .player-search{position:relative;margin:0 0 14px}
 .player-search input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px 12px 42px;outline:none;font-size:14px}
@@ -374,11 +397,12 @@ html[data-theme="light"] .player-btn.primary{color:#111}
 .pt-sort-menu button.on{color:var(--blue);font-weight:700}
 
 .audiolist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-.audiorow{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 10px;border:0;border-radius:12px;background:transparent;cursor:pointer;position:relative;transition:background .16s}
+.audiorow{display:grid;grid-template-columns:28px 56px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:12px;background:transparent;cursor:pointer;position:relative;transition:background .16s}
 .audiorow:hover{background:rgba(255,255,255,.04)}
 html[data-theme="light"] .audiorow:hover{background:rgba(0,0,0,.035)}
 .audiorow.current{background:rgba(74,158,255,.10)}
 .audiorow.current::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--blue)}
+.audiorow .a-check{width:18px;height:18px;accent-color:var(--blue);flex:none}
 .audiorow-cover{width:56px;height:56px;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.75);background:linear-gradient(135deg,#3a3a3a,#1f1f1f);flex:none}
 html[data-theme="light"] .audiorow-cover{color:rgba(0,0,0,.55);background:linear-gradient(135deg,#d6d9de,#eef0f3)}
 .audiorow-cover img{width:100%;height:100%;object-fit:cover;display:block}
@@ -393,21 +417,23 @@ html[data-theme="light"] .audiorow-cover{color:rgba(0,0,0,.55);background:linear
 .audiorow-actions button{width:38px;height:38px;border-radius:50%;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0}
 .audiorow-actions button:hover{background:var(--panel2);color:var(--text)}
 .audiorow-actions button .ui-icon{width:20px;height:20px;margin:0}
-.audiorow-actions button.playing{color:var(--blue)}
-.audiorow-actions button.playing .ui-icon path{fill:currentColor;stroke:none}
 .audiolist-empty{text-align:center;padding:64px 20px;color:var(--muted)}
 .audiolist-empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}
 
-/* Mini player — поднят выше таббара */
+.audio-bulkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.audio-bulkbar .spacer{flex:1}
+
+/* Mini player */
 .mini-player{
   position:fixed;left:10px;right:10px;
   bottom:calc(84px + env(safe-area-inset-bottom));
   z-index:16;display:flex;align-items:center;gap:10px;
-  padding:8px 10px 8px 8px;
+  padding:8px 10px 10px 8px;
   border:1px solid var(--line);border-radius:16px;
   background:rgba(22,22,22,.97);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   box-shadow:0 12px 32px rgba(0,0,0,.5);
+  overflow:hidden;
 }
 html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
 .mini-cover{width:44px;height:44px;border-radius:10px;flex:none;overflow:hidden;background:var(--panel2);display:grid;place-items:center;color:var(--muted)}
@@ -422,15 +448,15 @@ html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
 .mini-btn .ui-icon{width:20px;height:20px;margin:0}
 .mini-btn.primary,
 .mini-btn.primary:hover,
-.mini-btn.primary:active{
-  background:transparent !important;
-  box-shadow:none;
-  color:var(--blue);
-  width:44px;height:44px;
-}
-.mini-btn.primary .ui-icon{width:26px;height:26px}
-.mini-btn.primary.is-play #miniPlayIcon path{fill:currentColor;stroke:none}
-.mini-btn.primary.is-pause #miniPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.mini-btn.primary:active{background:transparent!important;box-shadow:none;color:var(--blue);width:44px;height:44px;border-radius:50%!important;overflow:hidden}
+.mini-btn.primary .ui-icon{width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.mini-btn.primary svg{width:100%;height:100%;display:block;border-radius:50%}
+.mini-btn.primary.is-play #miniPlayIcon path{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mini-btn.primary.is-pause #miniPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* прогресс-линия внизу мини-плеера */
+.mini-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.12);pointer-events:none}
+html[data-theme="light"] .mini-progress{background:rgba(0,0,0,.1)}
+.mini-progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .15s linear}
 
 /* Прячем лишнее во вкладке «Плеер» */
 body[data-view="player"] .heading .actions,
@@ -725,9 +751,15 @@ body[data-view="player"] .content{padding-top:18px}
 
 <div class="overlay hidden" id="playerOverlay" role="dialog" aria-modal="true" aria-label="Аудиоплеер">
   <div class="player-card" id="playerCard">
+    <div class="player-bg" id="playerBg"></div>
     <div class="player-head" id="playerHead">
       <h3>Сейчас играет</h3>
       <div class="player-head-actions">
+        <button class="player-mode" id="playerQueueBtn" aria-label="Очередь" title="Очередь">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>
+          </svg>
+        </button>
         <button class="player-mode" id="playerShuffle" aria-label="Перемешать" title="Перемешать">
           <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/>
@@ -803,6 +835,17 @@ body[data-view="player"] .content{padding-top:18px}
 
     <div class="player-error" id="playerError"></div>
     <div id="playerToast"></div>
+
+    <div class="queue-panel" id="queuePanel">
+      <div class="queue-head">
+        <h4>Очередь</h4>
+        <button class="player-close" id="queueClose" aria-label="Закрыть очередь">
+          <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="queue-list" id="queueList"></div>
+    </div>
+
     <audio id="playerAudio" preload="metadata" playsinline></audio>
   </div>
 </div>
@@ -831,6 +874,7 @@ body[data-view="player"] .content{padding-top:18px}
   <button class="mini-btn" id="miniClose" aria-label="Закрыть">
     <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
+  <div class="mini-progress"><i id="miniProgressFill"></i></div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -974,25 +1018,30 @@ document.addEventListener('keydown', e => {
   if (!$('modalOverlay').classList.contains('hidden')) { const btn = $('modalX'); if (btn) btn.click(); return; }
 });
 
+/* Автоподключение при загрузке — форма не показывается, если ключи есть */
 (function bootConnectUI() {
-  try {
-    const x = JSON.parse(lsGet('tw-s3-config', 'null'));
-    if (x) {
-      if (x.endpoint) $('endpoint').value = x.endpoint;
-      if (x.region) $('region').value = x.region;
-      if (x.bucket) $('bucket').value = x.bucket;
-      if (x.access) $('access').value = x.access;
-      if (x.secret) $('secret').value = x.secret;
-      $('remember').checked = true;
-    }
-  } catch {}
-  showConnect();
+  let x = null;
+  try { x = JSON.parse(lsGet('tw-s3-config', 'null')); } catch {}
+  if (x) {
+    if (x.endpoint) $('endpoint').value = x.endpoint;
+    if (x.region) $('region').value = x.region;
+    if (x.bucket) $('bucket').value = x.bucket;
+    if (x.access) $('access').value = x.access;
+    if (x.secret) $('secret').value = x.secret;
+    $('remember').checked = true;
+    $('connectOverlay').classList.add('hidden');
+    setConnectOpen(false);
+    unlock();
+    window.__autoConnect = true;
+  } else {
+    showConnect();
+  }
 })();
 
 /* ===== AWS SDK ===== */
 let S3Client, ListBucketsCommand, ListObjectsV2Command, PutObjectCommand,
     DeleteObjectCommand, DeleteObjectsCommand, CopyObjectCommand,
-    GetObjectCommand, HeadBucketCommand, getSignedUrl;
+    GetObjectCommand, HeadBucketCommand, HeadObjectCommand, PutObjectAclCommand, getSignedUrl;
 let sdkError = null;
 try {
   const s3 = await import('https://cdn.jsdelivr.net/npm/@aws-sdk/client-s3@3.750.0/+esm');
@@ -1005,6 +1054,8 @@ try {
   CopyObjectCommand = s3.CopyObjectCommand;
   GetObjectCommand = s3.GetObjectCommand;
   HeadBucketCommand = s3.HeadBucketCommand;
+  HeadObjectCommand = s3.HeadObjectCommand;
+  PutObjectAclCommand = s3.PutObjectAclCommand;
   const pres = await import('https://cdn.jsdelivr.net/npm/@aws-sdk/s3-request-presigner@3.750.0/+esm');
   getSignedUrl = pres.getSignedUrl;
 } catch (err) {
@@ -1017,7 +1068,7 @@ try {
 if (S3Client) {
   const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-  const APP_VERSION = '1.9.0';
+  const APP_VERSION = '2.0.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -1033,6 +1084,7 @@ if (S3Client) {
   let audioLibrary = [];
   let audioLibraryLoadedFor = '';
   let audioLibraryLoading = false;
+  let audioSelected = new Set();
 
   const itunesCache = new Map();
   const itunesQueue = [];
@@ -1223,7 +1275,8 @@ if (S3Client) {
       next: '<path d="M18 5v14M5 5l10 7-10 7z"/>',
       prev: '<path d="M6 5v14M19 5 9 12l10 7z"/>',
       heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>',
-      download: '<path d="M12 4v11m-4-4 4 4 4-4"/><path d="M5 20h14"/>'
+      download: '<path d="M12 4v11m-4-4 4 4 4-4"/><path d="M5 20h14"/>',
+      queue: '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>'
     };
     return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[type] || paths.file}</svg>`;
   }
@@ -1332,6 +1385,14 @@ if (S3Client) {
     if (coverBlob) out._coverBlob = coverBlob;
     return out;
   }
+  function blobToDataURL(blob) {
+    return new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => res(fr.result);
+      fr.onerror = rej;
+      fr.readAsDataURL(blob);
+    });
+  }
   async function signed(o, expires = 3600) {
     return getSignedUrl(client, new GetObjectCommand({Bucket: currentBucket, Key: o.key}), {expiresIn: expires});
   }
@@ -1343,21 +1404,43 @@ if (S3Client) {
     try {
       const url = await signed(object, 300);
       let tags = null;
+
+      // 1) 10 байт — ID3-заголовок, затем весь тег
       try {
-        const res = await fetch(url, {headers: {Range: 'bytes=0-262143'}});
-        if (res.ok) tags = readID3FromBytes(new Uint8Array(await res.arrayBuffer()));
+        const headRes = await fetch(url, {headers: {Range: 'bytes=0-9'}});
+        if (headRes.ok) {
+          const head = new Uint8Array(await headRes.arrayBuffer());
+          if (head.length >= 10 && head[0] === 0x49 && head[1] === 0x44 && head[2] === 0x33) {
+            const tagSize = ((head[6] & 0x7f) << 21) | ((head[7] & 0x7f) << 14) | ((head[8] & 0x7f) << 7) | (head[9] & 0x7f);
+            const end = Math.min(10 + tagSize, (object.Size || 0) - 1);
+            const bodyRes = await fetch(url, {headers: {Range: `bytes=0-${end}`}});
+            if (bodyRes.ok) tags = readID3FromBytes(new Uint8Array(await bodyRes.arrayBuffer()));
+          }
+        }
       } catch {}
+
+      if (!tags) {
+        try {
+          const res = await fetch(url, {headers: {Range: 'bytes=0-262143'}});
+          if (res.ok) tags = readID3FromBytes(new Uint8Array(await res.arrayBuffer()));
+        } catch {}
+      }
       if (!tags && (object.Size || 0) < 15 * 1024 * 1024) {
         try {
           const res = await fetch(url);
           if (res.ok) tags = readID3FromBytes(new Uint8Array(await res.arrayBuffer()));
         } catch {}
       }
+
       if (tags) {
-        if (tags._coverBlob) tags.coverUrl = URL.createObjectURL(tags._coverBlob);
+        if (tags._coverBlob) {
+          tags.coverUrl = URL.createObjectURL(tags._coverBlob);
+          try { tags.coverDataUrl = await blobToDataURL(tags._coverBlob); } catch {}
+        }
         tagCache.set(cacheKey, tags);
         return tags;
       }
+      logError('fetchID3', {message: 'no ID3', code: 'NO_ID3'});
       return null;
     } catch (e) { logError('fetchID3', e); return null; }
     finally { tagLoading.delete(cacheKey); }
@@ -1393,14 +1476,16 @@ if (S3Client) {
     const rows = document.querySelectorAll(`.audiorow[data-key="${CSS.escape(key)}"]`);
     if (rows.length) {
       const name = fallbackName || (key.split('/').pop() || '');
-      const cover = rows[0].querySelector('.audiorow-cover');
-      if (cover && tags?.coverUrl) cover.innerHTML = `<img src="${tags.coverUrl}" alt="">`;
-      const titleEl = rows[0].querySelector('.audiorow-title');
-      if (titleEl) titleEl.textContent = tags?.title || splitName(name).base;
-      const subEl = rows[0].querySelector('.audiorow-sub');
-      if (subEl) subEl.textContent = tags?.artist || '';
-      const durEl = rows[0].querySelector('.audiorow-dur');
-      if (durEl && tags?.durationMs) durEl.textContent = fmtTime(Math.round(tags.durationMs / 1000));
+      rows.forEach(row => {
+        const cover = row.querySelector('.audiorow-cover');
+        if (cover && tags?.coverUrl) cover.innerHTML = `<img src="${tags.coverUrl}" alt="">`;
+        const titleEl = row.querySelector('.audiorow-title');
+        if (titleEl) titleEl.textContent = tags?.title || splitName(name).base;
+        const subEl = row.querySelector('.audiorow-sub');
+        if (subEl) subEl.textContent = tags?.artist || '';
+        const durEl = row.querySelector('.audiorow-dur');
+        if (durEl && tags?.durationMs) durEl.textContent = fmtTime(Math.round(tags.durationMs / 1000));
+      });
     }
   }
     /* ---------- iTunes fallback ---------- */
@@ -1423,6 +1508,17 @@ if (S3Client) {
       }
     } finally { itunesBusy = false; }
   }
+  function scoreItunesHit(hit, q) {
+    const ql = (q || '').toLowerCase();
+    const t = (hit.trackName || '').toLowerCase();
+    const a = (hit.artistName || '').toLowerCase();
+    let s = 0;
+    if (t === ql) s += 10;
+    else if (t.includes(ql) || ql.includes(t)) s += 6;
+    if (a && ql.includes(a.split(' ')[0])) s += 3;
+    if (hit.artworkUrl100) s += 2;
+    return s;
+  }
   async function lookupItunes(query) {
     if (!query) return null;
     const key = query.toLowerCase().trim();
@@ -1435,8 +1531,10 @@ if (S3Client) {
         if (!res.ok) { itunesCache.set(key, null); return null; }
         const json = await res.json();
         const results = json.results || [];
-        const hit = results.find(r => r.trackName && r.artistName) || null;
-        if (!hit) { itunesCache.set(key, null); return null; }
+        const hits = results.filter(r => r.trackName && (r.artistName || r.collectionName));
+        if (!hits.length) { itunesCache.set(key, null); return null; }
+        hits.sort((a, b) => scoreItunesHit(b, key) - scoreItunesHit(a, key));
+        const hit = hits[0];
         const out = {
           title: hit.trackName || '',
           artist: hit.artistName || '',
@@ -1507,6 +1605,7 @@ if (S3Client) {
   function setNav() {
     document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === activeView));
     document.body.dataset.view = activeView;
+    lsSet('cloud-last-view', activeView);
   }
 
   function renderBuckets() {
@@ -1530,7 +1629,7 @@ if (S3Client) {
   async function openBucket(name) {
     const prevBucket = currentBucket, prevPrefix = prefix, prevView = activeView;
     currentBucket = name; prefix = ''; activeView = 'files'; selected.clear();
-    audioLibraryLoadedFor = '';
+    audioLibraryLoadedFor = ''; audioSelected.clear();
     try { await refreshObjects(); setNav(); }
     catch (e) {
       currentBucket = prevBucket; prefix = prevPrefix; activeView = prevView;
@@ -1797,6 +1896,7 @@ if (S3Client) {
       } while (token);
       audioLibrary = all;
       audioLibraryLoadedFor = currentBucket;
+      audioSelected.clear();
       setStatus('Подключено');
       renderAudioLibrary();
     } catch (err) {
@@ -1857,11 +1957,20 @@ if (S3Client) {
     }
 
     const rows = audioSortList();
+    const selCount = audioSelected.size;
 
     $('listing').innerHTML = `
       <div class="player-header">
         <h1>Плеер</h1>
         <span class="sub">${audioLibrary.length} треков</span>
+        <div class="ph-actions">
+          <button class="ph-btn" id="audioResumeBtn" title="Продолжить с последнего места">
+            ${svgIcon('play')}<span>Продолжить</span>
+          </button>
+          <button class="ph-btn" id="audioDownloadAll" title="Скачать всё">
+            ${svgIcon('download')}<span>Скачать всё</span>
+          </button>
+        </div>
       </div>
       <div class="player-search">
         <svg class="ui-icon ps-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
@@ -1892,16 +2001,26 @@ if (S3Client) {
           </div>
         </div>
       </div>
+      ${selCount ? `<div class="audio-bulkbar">
+        <span class="muted">Выбрано: ${selCount}</span>
+        <span class="spacer"></span>
+        <button class="ghost" id="audioBulkDownload">Скачать</button>
+        <button class="ghost" id="audioBulkFav">В избранное</button>
+        <button class="danger" id="audioBulkDelete">Удалить</button>
+        <button class="ghost" id="audioBulkClear">Снять</button>
+      </div>` : ''}
       <div class="audiolist">
         ${rows.map(o => {
           const name = o.key.split('/').pop();
           const cached = tagCache.get(currentBucket + '/' + o.key);
           const isCur = player.currentKey && player.currentKey() === o.key;
+          const checked = audioSelected.has(o.key);
           const dur = cached?.durationMs ? fmtTime(Math.round(cached.durationMs / 1000)) : '';
           const cover = cached?.coverUrl
             ? `<img src="${cached.coverUrl}" alt="">`
             : `<span style="display:block;width:100%;height:100%;background:${hashGradient(o.key)};display:grid;place-items:center">${svgIcon('audio')}</span>`;
           return `<div class="audiorow ${isCur ? 'current' : ''}" data-key="${esc(o.key)}" data-idx="${audioLibrary.indexOf(o)}">
+            <input class="a-check" type="checkbox" data-audio-select="${esc(o.key)}" ${checked ? 'checked' : ''} aria-label="Выбрать трек">
             <div class="audiorow-cover">${cover}</div>
             <div class="audiorow-text">
               <div class="audiorow-title">${esc(cached?.title || splitName(name).base)}</div>
@@ -1954,9 +2073,49 @@ if (S3Client) {
     };
     $('audioShuffleToggle').classList.toggle('on', player.getShuffle && player.getShuffle());
 
+    $('audioResumeBtn').onclick = () => resumeLastPlace();
+    $('audioDownloadAll').onclick = async () => {
+      if (!audioLibrary.length) return;
+      if (audioLibrary.length > 5) toast('Браузер может запросить разрешение на множественные загрузки');
+      for (const o of audioLibrary) { try { await downloadObject(o); } catch { toast('Ошибка скачивания'); } }
+    };
+
+    if (selCount) {
+      $('audioBulkDownload').onclick = async () => {
+        for (const key of audioSelected) {
+          const o = audioLibrary.find(x => x.key === key);
+          if (o) { try { await downloadObject(o); } catch {} }
+        }
+      };
+      $('audioBulkFav').onclick = () => {
+        for (const key of audioSelected) favorites.add(currentBucket + '/' + key);
+        lsSet('cloud-favorites', JSON.stringify([...favorites]));
+        audioSelected.clear();
+        renderAudioLibrary();
+        toast('Добавлено в избранное');
+      };
+      $('audioBulkDelete').onclick = async () => {
+        if (!await askDelete('Удалить выбранное?', `Будет удалено треков: ${audioSelected.size}.`)) return;
+        try {
+          await deleteKeys([...audioSelected]);
+          audioSelected.clear();
+          audioLibraryLoadedFor = '';
+          await loadAudioLibrary(true);
+        } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось удалить')); }
+      };
+      $('audioBulkClear').onclick = () => { audioSelected.clear(); renderAudioLibrary(); };
+    }
+
+    $('listing').querySelectorAll('[data-audio-select]').forEach(c => c.onchange = e => {
+      e.stopPropagation();
+      const k = c.dataset.audioSelect;
+      c.checked ? audioSelected.add(k) : audioSelected.delete(k);
+      renderAudioLibrary();
+    });
+
     $('listing').querySelectorAll('.audiorow').forEach(row => {
       row.onclick = e => {
-        if (e.target.closest('button')) return;
+        if (e.target.closest('button,input')) return;
         const key = row.dataset.key;
         if (player.currentKey && player.currentKey() === key) player.toggle();
         else {
@@ -2039,6 +2198,7 @@ if (S3Client) {
     const audio = $('playerAudio');
     const cover = $('playerCover');
     const card = $('playerCard');
+    const bgEl = $('playerBg');
     const titleEl = $('playerTitle');
     const artistEl = $('playerArtist');
     const extraEl = $('playerExtra');
@@ -2056,6 +2216,10 @@ if (S3Client) {
     const downloadBtn = $('playerDownload');
     const shuffleBtn = $('playerShuffle');
     const repeatBtn = $('playerRepeat');
+    const queueBtn = $('playerQueueBtn');
+    const queuePanel = $('queuePanel');
+    const queueList = $('queueList');
+    const queueClose = $('queueClose');
     const errEl = $('playerError');
     const toastEl = $('playerToast');
 
@@ -2068,15 +2232,17 @@ if (S3Client) {
     const miniPrev = $('miniPrev');
     const miniNext = $('miniNext');
     const miniClose = $('miniClose');
+    const miniProgressFill = $('miniProgressFill');
 
     let queue = [], index = -1, currentObject = null, currentUrl = null;
     let dragging = false, lastPosUpdate = 0, retrying = false;
     let shuffle = false, repeatMode = 'off';
     let fadeTimer = null;
     let targetVolume = 1;
+    let lastClickTs = 0;
 
-    const ICON_PLAY = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14l11-7z"/></svg>';
-    const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14M16 5v14"/></svg>';
+    const ICON_PLAY = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8.5 5.5v13a1.5 1.5 0 0 0 2.3 1.25l9.5-6.5a1.5 1.5 0 0 0 0-2.5l-9.5-6.5A1.5 1.5 0 0 0 8.5 5.5Z"/></svg>';
+    const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M9 6v12M15 6v12"/></svg>';
     const FADE_MS = 250;
 
     function setError(msg) { errEl.textContent = msg || ''; }
@@ -2118,7 +2284,31 @@ if (S3Client) {
         img.onerror = () => showPlaceholder();
         img.alt = '';
         img.src = url;
-      } else showPlaceholder();
+        bgEl.style.backgroundImage = `url("${url}")`;
+      } else {
+        showPlaceholder();
+        bgEl.style.backgroundImage = '';
+      }
+    }
+
+    function updateAccentFromCover() {
+      if (!cover || !settings.showCover) { card.style.removeProperty('--accent'); return; }
+      const img = cover.querySelector('img');
+      if (!img || !img.complete || !img.naturalWidth) { card.style.removeProperty('--accent'); return; }
+      try {
+        const c = document.createElement('canvas');
+        const size = 24;
+        c.width = c.height = size;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, size, size);
+        const data = ctx.getImageData(0, 0, size, size).data;
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let i = 0; i < data.length; i += 4) { r += data[i]; g += data[i+1]; b += data[i+2]; n++; }
+        r = Math.round(r/n); g = Math.round(g/n); b = Math.round(b/n);
+        const max = Math.max(r, g, b) || 1;
+        r = Math.round(r/max*255); g = Math.round(g/max*255); b = Math.round(b/max*255);
+        card.style.setProperty('--accent', `rgb(${r},${g},${b})`);
+      } catch { card.style.removeProperty('--accent'); }
     }
 
     function updateLike() {
@@ -2168,13 +2358,24 @@ if (S3Client) {
       c.width = c.height = 512;
       const ctx = c.getContext('2d');
       const g = ctx.createLinearGradient(0, 0, 512, 512);
-      g.addColorStop(0, '#1f1f1f'); g.addColorStop(1, '#0a0a0a');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 512);
-      ctx.strokeStyle = '#4a9eff'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(200, 360); ctx.lineTo(200, 160); ctx.lineTo(350, 130); ctx.lineTo(350, 330); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(165, 370, 45, 32, -0.3, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(315, 340, 45, 32, -0.3, 0, Math.PI * 2); ctx.stroke();
-      return new Promise(r => c.toBlob(b => r(b ? URL.createObjectURL(b) : null), 'image/png'));
+      g.addColorStop(0, '#2a2a2a');
+      g.addColorStop(1, '#1a1a1a');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = '#7a7a7a';
+      ctx.lineWidth = 18;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const s = v => v / 24 * 512;
+      ctx.beginPath();
+      ctx.moveTo(s(9), s(18));
+      ctx.lineTo(s(9), s(5));
+      ctx.lineTo(s(21), s(3));
+      ctx.lineTo(s(21), s(16));
+      ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(s(6), s(18), s(3), s(3), 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(s(18), s(16), s(3), s(3), 0, 0, Math.PI * 2); ctx.stroke();
+      return c.toDataURL('image/png');
     }
 
     function setMeta(o, tags) {
@@ -2203,15 +2404,24 @@ if (S3Client) {
         showPlaceholder();
         miniCover.innerHTML = svgIcon('audio');
       }
-      return {title, artist, album: tags?.album || '', coverUrl: tags?.coverUrl || null};
+      return {title, artist, album: tags?.album || '', coverUrl: tags?.coverUrl || '', coverDataUrl: tags?.coverDataUrl || ''};
     }
 
     async function updateMediaSession(meta) {
       if (!('mediaSession' in navigator)) return;
       try {
         let artwork = [];
-        if (meta.coverUrl) artwork = [{src: meta.coverUrl, sizes: '512x512', type: 'image/jpeg'}];
-        else { const ph = await makePlaceholderArtwork(); if (ph) artwork = [{src: ph, sizes: '512x512', type: 'image/png'}]; }
+        if (meta.coverDataUrl) {
+          artwork = [{src: meta.coverDataUrl, sizes: '512x512', type: 'image/png'}];
+        } else if (meta.coverUrl && /^https:\/\//i.test(meta.coverUrl)) {
+          artwork = [{src: meta.coverUrl, sizes: '600x600', type: 'image/jpeg'}];
+        } else if (meta.coverUrl && meta.coverUrl.startsWith('blob:')) {
+          artwork = [{src: meta.coverUrl, sizes: '512x512', type: 'image/jpeg'}];
+        }
+        if (!artwork.length) {
+          const dataUrl = await makePlaceholderArtwork();
+          if (dataUrl) artwork = [{src: dataUrl, sizes: '512x512', type: 'image/png'}];
+        }
         navigator.mediaSession.metadata = new MediaMetadata({
           title: meta.title || '',
           artist: meta.artist && meta.artist !== '—' ? meta.artist : '',
@@ -2275,6 +2485,43 @@ if (S3Client) {
       return -1;
     }
 
+    function renderQueue() {
+      if (!queue.length) {
+        queueList.innerHTML = '<div class="audiolist-empty"><b>Очередь пуста</b></div>';
+        return;
+      }
+      queueList.innerHTML = queue.map((o, i) => {
+        const name = o.key.split('/').pop();
+        const cached = tagCache.get(currentBucket + '/' + o.key);
+        const title = cached?.title || splitName(name).base;
+        return `<div class="queue-row ${i === index ? 'current' : ''}" data-qidx="${i}">
+          <span class="q-num">${i + 1}</span>
+          <span class="q-name">${esc(title)}</span>
+          <button class="q-del" data-qdel="${i}" aria-label="Удалить из очереди">${svgIcon('x')}</button>
+        </div>`;
+      }).join('');
+      queueList.querySelectorAll('.queue-row').forEach(row => {
+        row.onclick = e => {
+          if (e.target.closest('[data-qdel]')) return;
+          const i = +row.dataset.qidx;
+          if (i >= 0 && i < queue.length) { index = i; load(queue[index], null, true); }
+        };
+      });
+      queueList.querySelectorAll('[data-qdel]').forEach(b => b.onclick = e => {
+        e.stopPropagation();
+        const i = +b.dataset.qdel;
+        if (i < 0 || i >= queue.length) return;
+        queue.splice(i, 1);
+        if (i < index) index--;
+        else if (i === index) {
+          if (index >= queue.length) index = queue.length - 1;
+          if (index >= 0) load(queue[index], null, true);
+          else { currentObject = null; close(); }
+        }
+        renderQueue();
+      });
+    }
+
     async function load(o, tags, autoplay = true) {
       setError('');
       retrying = false;
@@ -2321,6 +2568,7 @@ if (S3Client) {
         if (autoplay) {
           try { await audio.play(); setPlayIcon(true); fadeIn(); } catch { setPlayIcon(false); }
         } else setPlayIcon(false);
+        renderQueue();
       } catch (e) {
         logError('player.load', e);
         setError(explainS3Error(e, 'Не удалось получить ссылку на аудио'));
@@ -2341,6 +2589,7 @@ if (S3Client) {
       if (!sameTrack) await load(o, null, true);
       else setPlayIcon(!audio.paused);
       if (activeView === 'player') renderAudioLibrary();
+      renderQueue();
     }
 
     function close() {
@@ -2351,6 +2600,7 @@ if (S3Client) {
         card.classList.remove('dismiss');
         card.style.transform = '';
         mini.classList.add('hidden');
+        queuePanel.classList.remove('show');
         unlock();
       }, 180);
       if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'none'; } catch {} }
@@ -2362,6 +2612,7 @@ if (S3Client) {
         ov.classList.add('hidden');
         card.classList.remove('dismiss');
         card.style.transform = '';
+        queuePanel.classList.remove('show');
         unlock();
         if (currentObject) mini.classList.remove('hidden');
       }, 180);
@@ -2402,9 +2653,11 @@ if (S3Client) {
 
     function updateBar() {
       const d = audio.duration || 0, c = audio.currentTime || 0;
-      if (!dragging && d > 0) fill.style.width = Math.min(100, c / d * 100) + '%';
+      const pct = d > 0 ? Math.min(100, c / d * 100) : 0;
+      if (!dragging && d > 0) fill.style.width = pct + '%';
       curEl.textContent = fmtTime(c);
       remainEl.textContent = fmtRemain(d, c);
+      miniProgressFill.style.width = pct + '%';
       updateBuffer();
       updatePositionState();
     }
@@ -2434,6 +2687,14 @@ if (S3Client) {
     });
     bar.addEventListener('pointercancel', () => { dragging = false; });
 
+    bar.addEventListener('dblclick', e => {
+      const rect = bar.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      if (!audio.duration) return;
+      if (x < rect.width / 2) { audio.currentTime = Math.max(0, audio.currentTime - 10); showToast('−10 сек'); }
+      else { audio.currentTime = Math.min(audio.duration, audio.currentTime + 10); showToast('+10 сек'); }
+    });
+
     playBtn.onclick = playPause;
     nextBtn.onclick = () => { buzz(6); next(); };
     prevBtn.onclick = () => { buzz(6); prev(); };
@@ -2444,6 +2705,8 @@ if (S3Client) {
       updateModeUI(); buzz(6);
       showToast(repeatMode === 'off' ? 'Повтор выкл' : repeatMode === 'all' ? 'Повтор всех' : 'Повтор одного');
     };
+    queueBtn.onclick = () => { queuePanel.classList.toggle('show'); renderQueue(); };
+    queueClose.onclick = () => queuePanel.classList.remove('show');
 
     function toggleFavorite() {
       if (!currentObject) return;
@@ -2467,6 +2730,14 @@ if (S3Client) {
     };
 
     ov.onclick = e => { if (e.target === ov) minimize(); };
+
+    cover.addEventListener('click', () => {
+      const now = Date.now();
+      if (now - lastClickTs < 300) return;
+      lastClickTs = now;
+      playPause();
+    });
+    cover.addEventListener('dblclick', e => e.preventDefault());
 
     miniPlay.onclick = playPause;
     miniNext.onclick = () => { buzz(6); next(); };
@@ -2571,7 +2842,17 @@ if (S3Client) {
       toggle: playPause,
       currentKey: () => currentObject ? currentObject.key : null,
       setShuffle: v => { shuffle = !!v; updateModeUI(); },
-      getShuffle: () => shuffle
+      getShuffle: () => shuffle,
+      addToQueue: (o, mode) => {
+        if (!o) return;
+        if (mode === 'next' && index >= 0) queue.splice(index + 1, 0, o);
+        else queue.push(o);
+        renderQueue();
+        showToast(mode === 'next' ? 'Играть следующим' : 'В конец очереди');
+      },
+      getQueue: () => queue.slice(),
+      currentTime: () => audio.currentTime || 0,
+      duration: () => audio.duration || 0
     };
   })();
 
@@ -2595,8 +2876,11 @@ if (S3Client) {
         <button data-action="${folder ? 'open' : (audio && settings.miniPlayer ? 'play' : 'preview')}">${folder ? 'Открыть' : (audio && settings.miniPlayer ? 'Играть' : 'Предпросмотр')}</button>
         <button data-action="download">Скачать</button>
         <button data-action="rename">Переименовать</button>
+        <button data-action="move">Переместить…</button>
         <button data-action="favorite">${favorites.has(favKey) ? 'Убрать из избранного' : 'В избранное'}</button>
         <button data-action="link">Копировать ссылку</button>
+        ${audio ? `<button data-action="playNext">Играть следующим</button><button data-action="queueEnd">В конец очереди</button>` : ''}
+        <button data-action="acl">Сделать публичной</button>
         ${audio ? `<button data-action="refreshTags">Обновить теги</button>` : ''}
         <button class="danger" data-action="delete">Удалить</button>
       </div>`;
@@ -2620,6 +2904,7 @@ if (S3Client) {
         if (act === 'preview' && !folder) await preview(o);
         if (act === 'download') await downloadObject(o);
         if (act === 'rename') await renameObject(o);
+        if (act === 'move') await moveObject(o);
         if (act === 'favorite') {
           favorites.has(favKey) ? favorites.delete(favKey) : favorites.add(favKey);
           lsSet('cloud-favorites', JSON.stringify([...favorites]));
@@ -2628,6 +2913,9 @@ if (S3Client) {
           toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
         }
         if (act === 'link') await createLink(o);
+        if (act === 'playNext' && audio) player.addToQueue(o, 'next');
+        if (act === 'queueEnd' && audio) player.addToQueue(o, 'end');
+        if (act === 'acl') await makePublic(o);
         if (act === 'refreshTags') {
           const k = currentBucket + '/' + o.key;
           const old = tagCache.get(k);
@@ -2660,6 +2948,47 @@ if (S3Client) {
       const inp = $('copyUrl');
       if (inp) { inp.focus(); inp.select(); }
     }
+  }
+  async function makePublic(o) {
+    try {
+      await client.send(new PutObjectAclCommand({Bucket: currentBucket, Key: o.key, ACL: 'public-read'}));
+      toast('Объект сделан публичным');
+    } catch (e) { throw new Error(explainS3Error(e, 'Не удалось изменить ACL')); }
+  }
+  async function moveObject(o) {
+    const v = await modal({
+      title: 'Переместить',
+      body: '<p>Укажите папку назначения (путь внутри бакета, без ведущего /). Пусто — корень бакета.</p>',
+      fields: [{label: 'Папка', value: prefix, placeholder: 'например, music/2026'}],
+      confirmText: 'Переместить'
+    });
+    if (!v) return;
+    let destPrefix = v[0].trim().replace(/^\/+/, '');
+    if (destPrefix && !destPrefix.endsWith('/')) destPrefix += '/';
+    const name = o.key.split('/').filter(Boolean).pop();
+    const dest = destPrefix + name + (o.kind === 'folder' ? '/' : '');
+    if (dest === o.key) return;
+    if (o.kind === 'folder') {
+      let token, items = [];
+      do {
+        const res = await client.send(new ListObjectsV2Command({Bucket: currentBucket, Prefix: o.key, ContinuationToken: token}));
+        items.push(...(res.Contents || []).filter(x => typeof x?.Key === 'string' && x.Key.startsWith(o.key)));
+        token = res.IsTruncated ? res.NextContinuationToken : null;
+      } while (token);
+      for (const x of items) {
+        const newKey = dest + x.Key.slice(o.key.length);
+        await client.send(new CopyObjectCommand({Bucket: currentBucket, Key: newKey, CopySource: encodeURIComponent(currentBucket + '/' + x.Key).replace(/%2F/g, '/')}));
+      }
+      await deleteKeys(items.map(x => x.Key));
+      invalidateTagsWithPrefix(o.key);
+    } else {
+      await client.send(new CopyObjectCommand({Bucket: currentBucket, Key: dest, CopySource: encodeURIComponent(currentBucket + '/' + o.key).replace(/%2F/g, '/')}));
+      await client.send(new DeleteObjectCommand({Bucket: currentBucket, Key: o.key}));
+      invalidateTag(o.key);
+    }
+    audioLibraryLoadedFor = '';
+    await refreshObjects();
+    toast('Перемещено');
   }
   async function renameObject(o) {
     const old = o.key.split('/').filter(Boolean).pop();
@@ -2833,13 +3162,14 @@ if (S3Client) {
   }
 
   let connecting = false;
-  async function connectSubmit() {
+  async function connectSubmit(opts = {}) {
     if (connecting) return;
     connecting = true;
-    setError('');
+    const silent = !!opts.silent;
+    if (!silent) setError('');
     const btn = $('connectSubmit');
-    const oldText = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Подключение…';
+    const oldText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Подключение…'; }
     try {
       makeClient();
       if ($('remember').checked) {
@@ -2862,15 +3192,17 @@ if (S3Client) {
           logError('connect.listBuckets', err);
           const is403 = err?.$metadata?.httpStatusCode === 403 || err?.Code === 'AccessDenied' || err?.name === 'AccessDenied';
           if (is403) {
-            setError('Ключ не имеет права s3:ListAllMyBuckets. Укажите Bucket в поле «Bucket» и нажмите «Подключиться» ещё раз.');
+            if (!silent) setError('Ключ не имеет права s3:ListAllMyBuckets. Укажите Bucket в поле «Bucket» и нажмите «Подключиться» ещё раз.');
             setStatus('Нужен Bucket');
+            if (silent) showConnect();
             return;
           }
           throw new Error(explainS3Error(err, 'Не удалось получить список бакетов'));
         }
         if (!allBuckets.length) {
-          setError('В аккаунте нет доступных бакетов. Укажите Bucket в поле «Bucket».');
+          if (!silent) setError('В аккаунте нет доступных бакетов. Укажите Bucket в поле «Bucket».');
           setStatus('Нет бакетов');
+          if (silent) showConnect();
           return;
         }
         setStatus('Подключено');
@@ -2879,17 +3211,31 @@ if (S3Client) {
         renderBuckets(); setNav();
         hideConnect();
       }
+
+      // восстановление последней вкладки
+      try {
+        const lastView = lsGet('cloud-last-view', 'files');
+        if (lastView && ['files','buckets','player','favorites'].includes(lastView) && lastView !== activeView) {
+          if (lastView === 'player' && currentBucket) { activeView = 'player'; setNav(); await loadAudioLibrary(false); }
+          else if (lastView === 'favorites' && currentBucket) { activeView = 'favorites'; setNav(); renderObjects(); }
+        }
+      } catch {}
     } catch (err) {
       logError('connect', err);
       setStatus('Ошибка');
-      setError(err?.message || err?.name || String(err));
+      if (silent) {
+        showConnect();
+        setError(err?.message || err?.name || String(err));
+      } else {
+        setError(err?.message || err?.name || String(err));
+      }
     } finally {
       connecting = false;
-      btn.disabled = false; btn.textContent = oldText;
+      if (btn) { btn.disabled = false; btn.textContent = oldText; }
     }
   }
 
-  $('connectSubmit').addEventListener('click', connectSubmit);
+  $('connectSubmit').addEventListener('click', () => connectSubmit());
   $('connectForm').addEventListener('submit', e => { e.preventDefault(); connectSubmit(); });
 
   /* ---------- Settings ---------- */
@@ -3033,6 +3379,9 @@ if (S3Client) {
           <div class="settings-row"><div>Проверка CORS/доступа</div>
             <button type="button" class="ghost" id="setCorsTest">Проверить</button>
           </div>
+          <div class="settings-row"><div>Проверить права</div>
+            <button type="button" class="ghost" id="setPermTest">Проверить</button>
+          </div>
           <div class="settings-row"><div>Лог ошибок<div class="desc">Последние 50 записей</div></div>
             <button type="button" class="ghost" id="setExportLog">Экспорт</button>
           </div>
@@ -3123,6 +3472,29 @@ if (S3Client) {
         await probe('ListObjectsV2', () => client.send(new ListObjectsV2Command({Bucket: cfg.bucket, MaxKeys: 1})));
       }
       await probe('ListBuckets', () => client.send(new ListBucketsCommand({})));
+      out.style.color = lines.some(l => l.startsWith('✗')) ? 'var(--red)' : 'var(--green)';
+    };
+    const permBtn = $('setPermTest');
+    if (permBtn) permBtn.onclick = async () => {
+      const out = $('corsResult');
+      out.style.whiteSpace = 'pre-wrap';
+      out.style.color = '';
+      if (!client || !currentBucket) { out.textContent = 'Нужно подключение и открытый бакет.'; out.style.color = 'var(--red)'; return; }
+      const lines = [];
+      const probe = async (label, fn) => {
+        try { await fn(); lines.push(`✓ ${label}`); }
+        catch (e) { lines.push(`✗ ${label} — ${String(e?.Code || e?.name || e?.message || e)}`); }
+      };
+      await probe('ListObjects', () => client.send(new ListObjectsV2Command({Bucket: currentBucket, MaxKeys: 1})));
+      await probe('GetObject (HeadObject первого файла)', async () => {
+        const list = await client.send(new ListObjectsV2Command({Bucket: currentBucket, MaxKeys: 1}));
+        const k = list.Contents?.[0]?.Key;
+        if (!k) throw new Error('нет файлов');
+        await client.send(new HeadObjectCommand({Bucket: currentBucket, Key: k}));
+      });
+      await probe('PutObject (тест)', () => client.send(new PutObjectCommand({Bucket: currentBucket, Key: prefix + '.cloud-perm-test', Body: ''})));
+      await probe('DeleteObject (тест)', () => client.send(new DeleteObjectCommand({Bucket: currentBucket, Key: prefix + '.cloud-perm-test'})));
+      out.textContent = lines.join('\n');
       out.style.color = lines.some(l => l.startsWith('✗')) ? 'var(--red)' : 'var(--green)';
     };
   }
@@ -3248,6 +3620,35 @@ if (S3Client) {
     } catch (e) { await notify('Ошибка', e.message); }
   });
 
+  /* Шорткаты в списке «Плеер» */
+  document.addEventListener('keydown', e => {
+    if (activeView !== 'player') return;
+    if (!$('playerOverlay').classList.contains('hidden')) return;
+    if (e.target.closest('input,textarea,select')) return;
+    const k = e.key;
+    if (k === ' ' || k === 'Spacebar') { e.preventDefault(); player.toggle(); return; }
+    if (k === 'Enter') {
+      const cur = player.currentKey();
+      if (cur) { const o = audioLibrary.find(x => x.key === cur); if (o) player.open(o, audioLibrary); }
+      return;
+    }
+    if (k === 'f' || k === 'F') {
+      const cur = player.currentKey();
+      if (cur) {
+        const favKey = currentBucket + '/' + cur;
+        if (favorites.has(favKey)) favorites.delete(favKey); else favorites.add(favKey);
+        lsSet('cloud-favorites', JSON.stringify([...favorites]));
+        renderAudioLibrary();
+      }
+      return;
+    }
+    if (k === 'Delete' || k === 'Backspace') {
+      if (!audioSelected.size) return;
+      e.preventDefault();
+      $('audioBulkDelete')?.click();
+    }
+  });
+
   const dz = $('dropzone');
   const anyModalOpen = () =>
     !$('modalOverlay').classList.contains('hidden') ||
@@ -3267,10 +3668,40 @@ if (S3Client) {
     if (e.dataTransfer?.files?.length) await uploadFiles([...e.dataTransfer.files]);
   });
 
+  /* ---------- Продолжить с последнего места ---------- */
+  const LAST_KEY = 'cloud-last-track';
+  function saveLastPlace() {
+    const key = player.currentKey();
+    if (!key) return;
+    const t = player.currentTime();
+    if (!t || t < 1) return;
+    lsSet(LAST_KEY, JSON.stringify({bucket: currentBucket, key, time: t, ts: Date.now()}));
+  }
+  setInterval(saveLastPlace, 5000);
+  window.addEventListener('beforeunload', saveLastPlace);
+
+  async function resumeLastPlace() {
+    try {
+      const x = JSON.parse(lsGet(LAST_KEY, 'null'));
+      if (!x || !x.key || x.bucket !== currentBucket) { toast('Нет сохранённого трека'); return; }
+      if (Date.now() - (x.ts || 0) > 7 * 24 * 3600 * 1000) { toast('Слишком старая запись'); return; }
+      const o = audioLibrary.find(t => t.key === x.key);
+      if (!o) { toast('Трек не найден в библиотеке'); return; }
+      await player.open(o, audioLibrary);
+      const a = $('playerAudio');
+      if (x.time > 0 && a.duration > x.time) a.currentTime = x.time;
+    } catch { toast('Не удалось восстановить'); }
+  }
+
   applySettings();
   $('sortSelect').value = settings.defaultSortBy;
   updateSortDirLabel();
   updateViewToggleLabel();
+
+  if (window.__autoConnect) {
+    window.__autoConnect = false;
+    setTimeout(() => { try { connectSubmit({silent: true}); } catch {} }, 0);
+  }
 }
 </script>
 </body>
