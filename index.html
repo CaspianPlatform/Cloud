@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a" id="themeColorMeta">
-<title>Cloud — S3 File Manager</title>
+<title>Cloud</title>
 <style>
 :root{
   color-scheme:dark;
@@ -258,7 +258,7 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
 #modalDialog .guide-copy{margin-top:9px;font-size:12px}
 #modalDialog .guide-warning{color:#f0c674!important}
 
-#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ===== Custom Audio Player ===== */
@@ -350,66 +350,85 @@ html[data-theme="light"] .player-btn.primary{color:#111}
 #playerToast.show{opacity:1}
 
 /* ===== Audio Library (VK-style) ===== */
-.player-header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.player-header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .player-header h1{font-size:24px;font-weight:800;margin:0;color:var(--text)}
 .player-header .sub{font-size:12px;color:var(--muted)}
-.player-search{position:relative;margin:0 0 10px}
-.player-search input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 14px 11px 40px;outline:none;font-size:14px}
+
+.player-search{position:relative;margin:0 0 14px}
+.player-search input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px 12px 42px;outline:none;font-size:14px}
 .player-search input:focus{border-color:var(--blue)}
-.player-search .ps-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.player-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:0 2px}
-.player-toolbar .pt-left,.player-toolbar .pt-right{display:flex;align-items:center;gap:6px}
-.pt-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;color:var(--blue);font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px;transition:background .16s,color .16s}
+.player-search .ps-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;width:18px;height:18px}
+
+.player-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:0 2px}
+.player-toolbar .pt-left,.player-toolbar .pt-right{display:flex;align-items:center;gap:4px}
+.pt-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;color:var(--blue);font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px;transition:background .16s,color .16s}
 .pt-btn:hover{background:rgba(74,158,255,.10)}
 .pt-btn.on{color:var(--blue);background:rgba(74,158,255,.14)}
 .pt-btn svg{width:18px;height:18px;margin:0}
 .pt-btn .caret{width:14px;height:14px;opacity:.8}
 .pt-sort-wrap{position:relative}
-.pt-sort-menu{position:absolute;top:calc(100% + 4px);right:0;z-index:5;min-width:200px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.45);padding:6px;display:none}
+.pt-sort-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:5;min-width:210px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.5);padding:6px;display:none}
 .pt-sort-menu.show{display:block}
-.pt-sort-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-radius:6px;padding:9px 10px;font-size:13px;font-weight:500}
+.pt-sort-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:transparent;color:var(--text);border:0;border-radius:8px;padding:10px 12px;font-size:13px;font-weight:500}
 .pt-sort-menu button:hover{background:var(--panel2)}
 .pt-sort-menu button.on{color:var(--blue);font-weight:700}
 
-.audiolist{display:flex;flex-direction:column;margin-top:4px}
-.audiorow{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 6px;border:0;border-radius:10px;background:transparent;cursor:pointer;position:relative;transition:background .16s}
+.audiolist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.audiorow{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 10px;border:0;border-radius:12px;background:transparent;cursor:pointer;position:relative;transition:background .16s}
 .audiorow:hover{background:rgba(255,255,255,.04)}
 html[data-theme="light"] .audiorow:hover{background:rgba(0,0,0,.035)}
-.audiorow.current{background:rgba(74,158,255,.08)}
-.audiorow.current::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--blue)}
-.audiorow-cover{width:56px;height:56px;border-radius:8px;overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.75);background:linear-gradient(135deg,#3a3a3a,#1f1f1f);flex:none}
+.audiorow.current{background:rgba(74,158,255,.10)}
+.audiorow.current::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--blue)}
+.audiorow-cover{width:56px;height:56px;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.75);background:linear-gradient(135deg,#3a3a3a,#1f1f1f);flex:none}
 html[data-theme="light"] .audiorow-cover{color:rgba(0,0,0,.55);background:linear-gradient(135deg,#d6d9de,#eef0f3)}
 .audiorow-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .audiorow-cover .ui-icon{width:24px;height:24px}
 .audiorow-text{min-width:0}
 .audiorow-title{font-size:15px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .audiorow.current .audiorow-title{color:var(--blue)}
-.audiorow-sub{font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audiorow-sub{font-size:13px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .audiorow-sub:empty{display:none}
-.audiorow-dur{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none;padding:0 4px}
+.audiorow-dur{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none;padding:0 6px}
 .audiorow-actions{display:flex;align-items:center;gap:2px;flex:none}
-.audiorow-actions button{width:36px;height:36px;border-radius:50%;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0}
+.audiorow-actions button{width:38px;height:38px;border-radius:50%;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0}
 .audiorow-actions button:hover{background:var(--panel2);color:var(--text)}
 .audiorow-actions button .ui-icon{width:20px;height:20px;margin:0}
 .audiorow-actions button.playing{color:var(--blue)}
 .audiorow-actions button.playing .ui-icon path{fill:currentColor;stroke:none}
-.audiolist-empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.audiolist-empty{text-align:center;padding:64px 20px;color:var(--muted)}
 .audiolist-empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}
 
-/* Mini player */
-.mini-player{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:16;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+/* Mini player — поднят выше таббара */
+.mini-player{
+  position:fixed;left:10px;right:10px;
+  bottom:calc(84px + env(safe-area-inset-bottom));
+  z-index:16;display:flex;align-items:center;gap:10px;
+  padding:8px 10px 8px 8px;
+  border:1px solid var(--line);border-radius:16px;
+  background:rgba(22,22,22,.97);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 12px 32px rgba(0,0,0,.5);
+}
 html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
-.mini-cover{width:42px;height:42px;border-radius:8px;flex:none;overflow:hidden;background:var(--panel2);display:grid;place-items:center;color:var(--muted)}
+.mini-cover{width:44px;height:44px;border-radius:10px;flex:none;overflow:hidden;background:var(--panel2);display:grid;place-items:center;color:var(--muted)}
 .mini-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .mini-cover .ui-icon{width:20px;height:20px}
 .mini-text{min-width:0;flex:1}
-.mini-title{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini-artist{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini-btn{width:36px;height:36px;border-radius:50%;background:transparent;border:0;color:var(--text);display:grid;place-items:center;padding:0;flex:none}
+.mini-title{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-artist{font-size:12px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-btn{width:38px;height:38px;border-radius:50%;background:transparent;border:0;color:var(--text);display:grid;place-items:center;padding:0;flex:none;transition:background .16s,transform .1s,color .16s}
 .mini-btn:hover{background:var(--panel2)}
-.mini-btn.primary{color:var(--blue)}
+.mini-btn:active{transform:scale(.92)}
 .mini-btn .ui-icon{width:20px;height:20px;margin:0}
-.mini-btn.primary .ui-icon{width:24px;height:24px}
+.mini-btn.primary,
+.mini-btn.primary:hover,
+.mini-btn.primary:active{
+  background:transparent !important;
+  box-shadow:none;
+  color:var(--blue);
+  width:44px;height:44px;
+}
+.mini-btn.primary .ui-icon{width:26px;height:26px}
 .mini-btn.primary.is-play #miniPlayIcon path{fill:currentColor;stroke:none}
 .mini-btn.primary.is-pause #miniPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 
@@ -421,15 +440,14 @@ body[data-view="player"] #bulkbar,
 body[data-view="player"] .notice{display:none!important}
 body[data-view="player"] .heading{display:none}
 body[data-view="player"] .content{padding-top:18px}
-body[data-view="player"] #listing > .player-header{margin-top:0}
 
 @media(max-width:760px){
-  .mini-player{bottom:calc(66px + env(safe-area-inset-bottom))}
-  .content{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
-  body[data-view="player"] .content{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  .mini-player{left:8px;right:8px;bottom:calc(82px + env(safe-area-inset-bottom))}
+  .content{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
+  body[data-view="player"] .content{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
 }
 @media(min-width:761px){
-  .content{padding-bottom:90px}
+  .content{padding-bottom:96px}
 }
 
 @media(max-width:480px){
@@ -461,7 +479,7 @@ body[data-view="player"] #listing > .player-header{margin-top:0}
   .nav.active{background:rgba(74,158,255,.15);border-color:rgba(74,158,255,.25);color:var(--blue)}
   .nav:active{transform:scale(.97)}
   .sidebottom{display:none}
-  .content{padding:18px 13px calc(140px + env(safe-area-inset-bottom))}
+  .content{padding:18px 13px calc(168px + env(safe-area-inset-bottom))}
   .heading h1{font-size:19px}
   .actions{width:100%;margin:10px 0 0}
   .actions button{flex:1;min-height:42px}
@@ -951,7 +969,7 @@ $('cancelConnect').addEventListener('click', hideConnect);
 
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (!$('playerOverlay').classList.contains('hidden') && typeof player !== 'undefined') { player.close(); return; }
+  if (!$('playerOverlay').classList.contains('hidden') && typeof player !== 'undefined') { player.minimize(); return; }
   if (!$('settingsOverlay').classList.contains('hidden')) { $('settingsOverlay').classList.add('hidden'); unlock(); return; }
   if (!$('modalOverlay').classList.contains('hidden')) { const btn = $('modalX'); if (btn) btn.click(); return; }
 });
@@ -999,7 +1017,7 @@ try {
 if (S3Client) {
   const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-  const APP_VERSION = '1.8.1';
+  const APP_VERSION = '1.9.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -2310,6 +2328,7 @@ if (S3Client) {
     }
 
     async function open(o, list) {
+      const sameTrack = currentObject && currentObject.key === o.key;
       queue = (list || []).filter(x => x.kind === 'file' && isAudio(x.key.split('/').pop()));
       index = queue.findIndex(x => x.key === o.key);
       if (index < 0) { queue = [o]; index = 0; }
@@ -2319,7 +2338,8 @@ if (S3Client) {
       mini.classList.add('hidden');
       lock();
       bindMediaSessionActions();
-      await load(o, null, true);
+      if (!sameTrack) await load(o, null, true);
+      else setPlayIcon(!audio.paused);
       if (activeView === 'player') renderAudioLibrary();
     }
 
@@ -2330,10 +2350,21 @@ if (S3Client) {
         ov.classList.add('hidden');
         card.classList.remove('dismiss');
         card.style.transform = '';
+        mini.classList.add('hidden');
         unlock();
-        if (currentObject && !audio.paused) mini.classList.remove('hidden');
       }, 180);
       if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'none'; } catch {} }
+    }
+
+    function minimize() {
+      card.classList.add('dismiss');
+      setTimeout(() => {
+        ov.classList.add('hidden');
+        card.classList.remove('dismiss');
+        card.style.transform = '';
+        unlock();
+        if (currentObject) mini.classList.remove('hidden');
+      }, 180);
     }
 
     function playPause() {
@@ -2435,22 +2466,19 @@ if (S3Client) {
       } catch { toast('Ошибка скачивания'); }
     };
 
-    ov.onclick = e => { if (e.target === ov) close(); };
+    ov.onclick = e => { if (e.target === ov) minimize(); };
 
     miniPlay.onclick = playPause;
     miniNext.onclick = () => { buzz(6); next(); };
     miniPrev.onclick = () => { buzz(6); prev(); };
-    miniClose.onclick = () => {
-      try { audio.pause(); } catch {}
-      setPlayIcon(false);
-      mini.classList.add('hidden');
-    };
+    miniClose.onclick = () => close();
     mini.onclick = e => {
       if (e.target.closest('button')) return;
       if (currentObject) {
         ov.classList.remove('hidden');
         mini.classList.add('hidden');
         lock();
+        if (activeView === 'player') renderAudioLibrary();
       }
     };
 
@@ -2484,7 +2512,7 @@ if (S3Client) {
       const dt = performance.now() - t;
       card.classList.remove('dragging'); card.style.transform = '';
       const fast = dt < 350;
-      if (swipe.locked === 'y' && (dy > 80 || (fast && dy > 40))) close();
+      if (swipe.locked === 'y' && (dy > 80 || (fast && dy > 40))) minimize();
       else if (swipe.locked === 'x' && Math.abs(dx) > 60) { if (dx < 0) next(); else prev(); buzz(8); }
       swipe = null;
       try { card.releasePointerCapture(e.pointerId); } catch {}
@@ -2507,7 +2535,7 @@ if (S3Client) {
       if (k === 'm' || k === 'M') { e.preventDefault(); targetVolume = targetVolume > 0 ? 0 : 1; applyVolume(); showToast(targetVolume === 0 ? 'Без звука' : 'Звук вкл'); return; }
       if (k === 's' || k === 'S') { shuffleBtn.click(); return; }
       if (k === 'r' || k === 'R') { repeatBtn.click(); return; }
-      if (k === 'Escape') { e.preventDefault(); close(); return; }
+      if (k === 'Escape') { e.preventDefault(); minimize(); return; }
     });
 
     audio.addEventListener('timeupdate', updateBar);
@@ -2539,7 +2567,7 @@ if (S3Client) {
     });
 
     return {
-      open, close,
+      open, close, minimize,
       toggle: playPause,
       currentKey: () => currentObject ? currentObject.key : null,
       setShuffle: v => { shuffle = !!v; updateModeUI(); },
