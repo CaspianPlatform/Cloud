@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a" id="themeColorMeta">
-<title>Cloud</title>
+<title>Cloud — S3 File Manager</title>
 <style>
 :root{
   color-scheme:dark;
@@ -262,9 +262,9 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ===== Custom Audio Player ===== */
-#playerOverlay{position:fixed;inset:0;z-index:30;background:#070707;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain}
+#playerOverlay{position:fixed;inset:0;z-index:30;background:#070707;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow:hidden;overscroll-behavior:none}
 html[data-theme="light"] #playerOverlay{background:#ffffff}
-.player-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:transparent;border:0;border-radius:0;padding:4px 6px 10px;display:flex;flex-direction:column;gap:14px;color:#fff;animation:playerIn .2s ease-out;transform:translateY(0);transition:transform .18s ease-out,opacity .18s ease-out;opacity:1}
+.player-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 28px);overflow:hidden;background:transparent;border:0;border-radius:0;padding:4px 6px 10px;display:flex;flex-direction:column;gap:14px;color:#fff;animation:playerIn .2s ease-out;transform:translateY(0);transition:transform .18s ease-out,opacity .18s ease-out;opacity:1;touch-action:none}
 html[data-theme="light"] .player-card{color:#111}
 @keyframes playerIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 .player-card.dragging{transition:none}
@@ -341,25 +341,24 @@ html[data-theme="light"] .player-btn{color:#111}
 .player-btn:active{transform:scale(.92)}
 .player-btn .ui-icon{width:30px;height:30px}
 .player-btn svg{width:28px;height:28px;margin:0}
-.player-btn.primary{width:64px;height:64px;background:transparent;border:0;color:#fff;border-radius:50%!important;overflow:hidden}
-html[data-theme="light"] .player-btn.primary{color:#111}
-.player-btn.primary:hover{background:transparent;opacity:.9;transform:scale(1.04)}
-.player-btn.primary:active{background:transparent;transform:scale(.95)}
+.player-btn.primary{width:64px;height:64px;background:transparent!important;border:0;color:currentColor;border-radius:50%!important;overflow:hidden}
+.player-btn.primary:hover{background:transparent!important;opacity:.9;transform:scale(1.04)}
+.player-btn.primary:active{background:transparent!important;transform:scale(.95)}
 .player-btn.primary .ui-icon{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
 .player-btn.primary .ui-icon svg{width:100%;height:100%;display:block;border-radius:50%}
 .player-btn.primary.is-play #playerPlayIcon path{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.player-btn.primary.is-pause #playerPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.player-btn.primary.is-pause #playerPlayIcon path{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .player-error{font-size:12px;color:#ff4d4d;min-height:16px;text-align:center}
 #playerToast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);color:#fff;font-size:15px;font-weight:700;padding:12px 18px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
 #playerToast.show{opacity:1}
 
 /* Очередь в плеере */
-.queue-panel{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;display:none;flex-direction:column;background:rgba(10,10,10,.96);backdrop-filter:blur(10px);border-radius:18px;padding:10px 6px 6px}
+.queue-panel{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;display:none;flex-direction:column;background:rgba(10,10,10,.96);backdrop-filter:blur(10px);border-radius:18px;padding:10px 6px 6px;overflow:hidden}
 html[data-theme="light"] .queue-panel{background:rgba(255,255,255,.97)}
 .queue-panel.show{display:flex}
 .queue-head{display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px}
 .queue-head h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.queue-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.queue-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px;touch-action:pan-y}
 .queue-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;color:inherit}
 .queue-row:hover{background:rgba(255,255,255,.06)}
 .queue-row.current{background:rgba(74,158,255,.14);color:var(--blue)}
@@ -372,10 +371,6 @@ html[data-theme="light"] .queue-panel{background:rgba(255,255,255,.97)}
 .player-header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .player-header h1{font-size:24px;font-weight:800;margin:0;color:var(--text)}
 .player-header .sub{font-size:12px;color:var(--muted)}
-.player-header .ph-actions{margin-left:auto;display:flex;gap:6px;align-items:center}
-.player-header .ph-btn{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 11px;font-size:13px;font-weight:600}
-.player-header .ph-btn:hover{border-color:var(--blue)}
-.player-header .ph-btn svg{width:16px;height:16px;margin:0}
 
 .player-search{position:relative;margin:0 0 14px}
 .player-search input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px 12px 42px;outline:none;font-size:14px}
@@ -397,12 +392,11 @@ html[data-theme="light"] .queue-panel{background:rgba(255,255,255,.97)}
 .pt-sort-menu button.on{color:var(--blue);font-weight:700}
 
 .audiolist{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-.audiorow{display:grid;grid-template-columns:28px 56px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:12px;background:transparent;cursor:pointer;position:relative;transition:background .16s}
+.audiorow{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:12px 10px;border:0;border-radius:12px;background:transparent;cursor:pointer;position:relative;transition:background .16s}
 .audiorow:hover{background:rgba(255,255,255,.04)}
 html[data-theme="light"] .audiorow:hover{background:rgba(0,0,0,.035)}
 .audiorow.current{background:rgba(74,158,255,.10)}
 .audiorow.current::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--blue)}
-.audiorow .a-check{width:18px;height:18px;accent-color:var(--blue);flex:none}
 .audiorow-cover{width:56px;height:56px;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.75);background:linear-gradient(135deg,#3a3a3a,#1f1f1f);flex:none}
 html[data-theme="light"] .audiorow-cover{color:rgba(0,0,0,.55);background:linear-gradient(135deg,#d6d9de,#eef0f3)}
 .audiorow-cover img{width:100%;height:100%;object-fit:cover;display:block}
@@ -420,15 +414,12 @@ html[data-theme="light"] .audiorow-cover{color:rgba(0,0,0,.55);background:linear
 .audiolist-empty{text-align:center;padding:64px 20px;color:var(--muted)}
 .audiolist-empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}
 
-.audio-bulkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-.audio-bulkbar .spacer{flex:1}
-
-/* Mini player */
+/* Mini player — опущен на 3px (было 84/82) */
 .mini-player{
   position:fixed;left:10px;right:10px;
-  bottom:calc(84px + env(safe-area-inset-bottom));
+  bottom:calc(87px + env(safe-area-inset-bottom));
   z-index:16;display:flex;align-items:center;gap:10px;
-  padding:8px 10px 10px 8px;
+  padding:8px 10px 8px 8px;
   border:1px solid var(--line);border-radius:16px;
   background:rgba(22,22,22,.97);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
@@ -446,17 +437,14 @@ html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
 .mini-btn:hover{background:var(--panel2)}
 .mini-btn:active{transform:scale(.92)}
 .mini-btn .ui-icon{width:20px;height:20px;margin:0}
+/* Play/Pause: без синего, currentColor, мягкие скругления */
 .mini-btn.primary,
 .mini-btn.primary:hover,
-.mini-btn.primary:active{background:transparent!important;box-shadow:none;color:var(--blue);width:44px;height:44px;border-radius:50%!important;overflow:hidden}
+.mini-btn.primary:active{background:transparent!important;box-shadow:none;color:currentColor;width:44px;height:44px;border-radius:50%!important;overflow:hidden}
 .mini-btn.primary .ui-icon{width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
 .mini-btn.primary svg{width:100%;height:100%;display:block;border-radius:50%}
 .mini-btn.primary.is-play #miniPlayIcon path{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.mini-btn.primary.is-pause #miniPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-/* прогресс-линия внизу мини-плеера */
-.mini-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.12);pointer-events:none}
-html[data-theme="light"] .mini-progress{background:rgba(0,0,0,.1)}
-.mini-progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .15s linear}
+.mini-btn.primary.is-pause #miniPlayIcon path{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 
 /* Прячем лишнее во вкладке «Плеер» */
 body[data-view="player"] .heading .actions,
@@ -468,7 +456,7 @@ body[data-view="player"] .heading{display:none}
 body[data-view="player"] .content{padding-top:18px}
 
 @media(max-width:760px){
-  .mini-player{left:8px;right:8px;bottom:calc(82px + env(safe-area-inset-bottom))}
+  .mini-player{left:8px;right:8px;bottom:calc(85px + env(safe-area-inset-bottom))}
   .content{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
   body[data-view="player"] .content{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
 }
@@ -874,7 +862,6 @@ body[data-view="player"] .content{padding-top:18px}
   <button class="mini-btn" id="miniClose" aria-label="Закрыть">
     <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
-  <div class="mini-progress"><i id="miniProgressFill"></i></div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1018,7 +1005,6 @@ document.addEventListener('keydown', e => {
   if (!$('modalOverlay').classList.contains('hidden')) { const btn = $('modalX'); if (btn) btn.click(); return; }
 });
 
-/* Автоподключение при загрузке — форма не показывается, если ключи есть */
 (function bootConnectUI() {
   let x = null;
   try { x = JSON.parse(lsGet('tw-s3-config', 'null')); } catch {}
@@ -1068,7 +1054,7 @@ try {
 if (S3Client) {
   const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-  const APP_VERSION = '2.0.0';
+  const APP_VERSION = '2.1.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -1084,7 +1070,6 @@ if (S3Client) {
   let audioLibrary = [];
   let audioLibraryLoadedFor = '';
   let audioLibraryLoading = false;
-  let audioSelected = new Set();
 
   const itunesCache = new Map();
   const itunesQueue = [];
@@ -1393,6 +1378,23 @@ if (S3Client) {
       fr.readAsDataURL(blob);
     });
   }
+  function resizeImageToDataUrl(url, size = 256) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const c = document.createElement('canvas');
+          c.width = c.height = size;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          resolve(c.toDataURL('image/png'));
+        } catch { resolve(''); }
+      };
+      img.onerror = () => resolve('');
+      img.src = url;
+    });
+  }
   async function signed(o, expires = 3600) {
     return getSignedUrl(client, new GetObjectCommand({Bucket: currentBucket, Key: o.key}), {expiresIn: expires});
   }
@@ -1404,8 +1406,6 @@ if (S3Client) {
     try {
       const url = await signed(object, 300);
       let tags = null;
-
-      // 1) 10 байт — ID3-заголовок, затем весь тег
       try {
         const headRes = await fetch(url, {headers: {Range: 'bytes=0-9'}});
         if (headRes.ok) {
@@ -1418,7 +1418,6 @@ if (S3Client) {
           }
         }
       } catch {}
-
       if (!tags) {
         try {
           const res = await fetch(url, {headers: {Range: 'bytes=0-262143'}});
@@ -1431,11 +1430,14 @@ if (S3Client) {
           if (res.ok) tags = readID3FromBytes(new Uint8Array(await res.arrayBuffer()));
         } catch {}
       }
-
       if (tags) {
         if (tags._coverBlob) {
           tags.coverUrl = URL.createObjectURL(tags._coverBlob);
-          try { tags.coverDataUrl = await blobToDataURL(tags._coverBlob); } catch {}
+          try {
+            const small = await resizeImageToDataUrl(tags.coverUrl, 256);
+            if (small) tags.coverDataUrl = small;
+            else tags.coverDataUrl = await blobToDataURL(tags._coverBlob);
+          } catch {}
         }
         tagCache.set(cacheKey, tags);
         return tags;
@@ -1541,7 +1543,7 @@ if (S3Client) {
           album: hit.collectionName || '',
           year: hit.releaseDate ? hit.releaseDate.slice(0, 4) : '',
           genre: hit.primaryGenreName || '',
-          coverUrl: (hit.artworkUrl100 || '').replace('100x100', '600x600') || '',
+          coverUrl: (hit.artworkUrl100 || '').replace('100x100', '256x256') || '',
           durationMs: hit.trackTimeMillis || 0
         };
         itunesCache.set(key, out);
@@ -1577,6 +1579,12 @@ if (S3Client) {
             durationMs: hit.durationMs || 0,
             _fromItunes: true
           };
+          if (!tags.coverDataUrl && hit.coverUrl) {
+            try {
+              const small = await resizeImageToDataUrl(hit.coverUrl, 256);
+              if (small) tags.coverDataUrl = small;
+            } catch {}
+          }
         }
       }
       if (tags) {
@@ -1629,7 +1637,7 @@ if (S3Client) {
   async function openBucket(name) {
     const prevBucket = currentBucket, prevPrefix = prefix, prevView = activeView;
     currentBucket = name; prefix = ''; activeView = 'files'; selected.clear();
-    audioLibraryLoadedFor = ''; audioSelected.clear();
+    audioLibraryLoadedFor = '';
     try { await refreshObjects(); setNav(); }
     catch (e) {
       currentBucket = prevBucket; prefix = prevPrefix; activeView = prevView;
@@ -1896,7 +1904,6 @@ if (S3Client) {
       } while (token);
       audioLibrary = all;
       audioLibraryLoadedFor = currentBucket;
-      audioSelected.clear();
       setStatus('Подключено');
       renderAudioLibrary();
     } catch (err) {
@@ -1957,20 +1964,11 @@ if (S3Client) {
     }
 
     const rows = audioSortList();
-    const selCount = audioSelected.size;
 
     $('listing').innerHTML = `
       <div class="player-header">
         <h1>Плеер</h1>
         <span class="sub">${audioLibrary.length} треков</span>
-        <div class="ph-actions">
-          <button class="ph-btn" id="audioResumeBtn" title="Продолжить с последнего места">
-            ${svgIcon('play')}<span>Продолжить</span>
-          </button>
-          <button class="ph-btn" id="audioDownloadAll" title="Скачать всё">
-            ${svgIcon('download')}<span>Скачать всё</span>
-          </button>
-        </div>
       </div>
       <div class="player-search">
         <svg class="ui-icon ps-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
@@ -2001,26 +1999,16 @@ if (S3Client) {
           </div>
         </div>
       </div>
-      ${selCount ? `<div class="audio-bulkbar">
-        <span class="muted">Выбрано: ${selCount}</span>
-        <span class="spacer"></span>
-        <button class="ghost" id="audioBulkDownload">Скачать</button>
-        <button class="ghost" id="audioBulkFav">В избранное</button>
-        <button class="danger" id="audioBulkDelete">Удалить</button>
-        <button class="ghost" id="audioBulkClear">Снять</button>
-      </div>` : ''}
       <div class="audiolist">
         ${rows.map(o => {
           const name = o.key.split('/').pop();
           const cached = tagCache.get(currentBucket + '/' + o.key);
           const isCur = player.currentKey && player.currentKey() === o.key;
-          const checked = audioSelected.has(o.key);
           const dur = cached?.durationMs ? fmtTime(Math.round(cached.durationMs / 1000)) : '';
           const cover = cached?.coverUrl
             ? `<img src="${cached.coverUrl}" alt="">`
             : `<span style="display:block;width:100%;height:100%;background:${hashGradient(o.key)};display:grid;place-items:center">${svgIcon('audio')}</span>`;
           return `<div class="audiorow ${isCur ? 'current' : ''}" data-key="${esc(o.key)}" data-idx="${audioLibrary.indexOf(o)}">
-            <input class="a-check" type="checkbox" data-audio-select="${esc(o.key)}" ${checked ? 'checked' : ''} aria-label="Выбрать трек">
             <div class="audiorow-cover">${cover}</div>
             <div class="audiorow-text">
               <div class="audiorow-title">${esc(cached?.title || splitName(name).base)}</div>
@@ -2073,49 +2061,9 @@ if (S3Client) {
     };
     $('audioShuffleToggle').classList.toggle('on', player.getShuffle && player.getShuffle());
 
-    $('audioResumeBtn').onclick = () => resumeLastPlace();
-    $('audioDownloadAll').onclick = async () => {
-      if (!audioLibrary.length) return;
-      if (audioLibrary.length > 5) toast('Браузер может запросить разрешение на множественные загрузки');
-      for (const o of audioLibrary) { try { await downloadObject(o); } catch { toast('Ошибка скачивания'); } }
-    };
-
-    if (selCount) {
-      $('audioBulkDownload').onclick = async () => {
-        for (const key of audioSelected) {
-          const o = audioLibrary.find(x => x.key === key);
-          if (o) { try { await downloadObject(o); } catch {} }
-        }
-      };
-      $('audioBulkFav').onclick = () => {
-        for (const key of audioSelected) favorites.add(currentBucket + '/' + key);
-        lsSet('cloud-favorites', JSON.stringify([...favorites]));
-        audioSelected.clear();
-        renderAudioLibrary();
-        toast('Добавлено в избранное');
-      };
-      $('audioBulkDelete').onclick = async () => {
-        if (!await askDelete('Удалить выбранное?', `Будет удалено треков: ${audioSelected.size}.`)) return;
-        try {
-          await deleteKeys([...audioSelected]);
-          audioSelected.clear();
-          audioLibraryLoadedFor = '';
-          await loadAudioLibrary(true);
-        } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось удалить')); }
-      };
-      $('audioBulkClear').onclick = () => { audioSelected.clear(); renderAudioLibrary(); };
-    }
-
-    $('listing').querySelectorAll('[data-audio-select]').forEach(c => c.onchange = e => {
-      e.stopPropagation();
-      const k = c.dataset.audioSelect;
-      c.checked ? audioSelected.add(k) : audioSelected.delete(k);
-      renderAudioLibrary();
-    });
-
     $('listing').querySelectorAll('.audiorow').forEach(row => {
       row.onclick = e => {
-        if (e.target.closest('button,input')) return;
+        if (e.target.closest('button')) return;
         const key = row.dataset.key;
         if (player.currentKey && player.currentKey() === key) player.toggle();
         else {
@@ -2232,7 +2180,6 @@ if (S3Client) {
     const miniPrev = $('miniPrev');
     const miniNext = $('miniNext');
     const miniClose = $('miniClose');
-    const miniProgressFill = $('miniProgressFill');
 
     let queue = [], index = -1, currentObject = null, currentUrl = null;
     let dragging = false, lastPosUpdate = 0, retrying = false;
@@ -2355,18 +2302,18 @@ if (S3Client) {
 
     async function makePlaceholderArtwork() {
       const c = document.createElement('canvas');
-      c.width = c.height = 512;
+      c.width = c.height = 256;
       const ctx = c.getContext('2d');
-      const g = ctx.createLinearGradient(0, 0, 512, 512);
+      const g = ctx.createLinearGradient(0, 0, 256, 256);
       g.addColorStop(0, '#2a2a2a');
       g.addColorStop(1, '#1a1a1a');
       ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillRect(0, 0, 256, 256);
       ctx.strokeStyle = '#7a7a7a';
-      ctx.lineWidth = 18;
+      ctx.lineWidth = 9;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      const s = v => v / 24 * 512;
+      const s = v => v / 24 * 256;
       ctx.beginPath();
       ctx.moveTo(s(9), s(18));
       ctx.lineTo(s(9), s(5));
@@ -2412,15 +2359,15 @@ if (S3Client) {
       try {
         let artwork = [];
         if (meta.coverDataUrl) {
-          artwork = [{src: meta.coverDataUrl, sizes: '512x512', type: 'image/png'}];
+          artwork = [{src: meta.coverDataUrl, sizes: '256x256', type: 'image/png'}];
         } else if (meta.coverUrl && /^https:\/\//i.test(meta.coverUrl)) {
-          artwork = [{src: meta.coverUrl, sizes: '600x600', type: 'image/jpeg'}];
+          artwork = [{src: meta.coverUrl, sizes: '256x256', type: 'image/jpeg'}];
         } else if (meta.coverUrl && meta.coverUrl.startsWith('blob:')) {
-          artwork = [{src: meta.coverUrl, sizes: '512x512', type: 'image/jpeg'}];
+          artwork = [{src: meta.coverUrl, sizes: '256x256', type: 'image/jpeg'}];
         }
         if (!artwork.length) {
           const dataUrl = await makePlaceholderArtwork();
-          if (dataUrl) artwork = [{src: dataUrl, sizes: '512x512', type: 'image/png'}];
+          if (dataUrl) artwork = [{src: dataUrl, sizes: '256x256', type: 'image/png'}];
         }
         navigator.mediaSession.metadata = new MediaMetadata({
           title: meta.title || '',
@@ -2551,6 +2498,12 @@ if (S3Client) {
             durationMs: hit.durationMs || 0,
             _fromItunes: true
           };
+          if (!tags.coverDataUrl && hit.coverUrl) {
+            try {
+              const small = await resizeImageToDataUrl(hit.coverUrl, 256);
+              if (small) tags.coverDataUrl = small;
+            } catch {}
+          }
         }
       }
       if (tags) tagCache.set(cacheKey, tags);
@@ -2657,7 +2610,6 @@ if (S3Client) {
       if (!dragging && d > 0) fill.style.width = pct + '%';
       curEl.textContent = fmtTime(c);
       remainEl.textContent = fmtRemain(d, c);
-      miniProgressFill.style.width = pct + '%';
       updateBuffer();
       updatePositionState();
     }
@@ -2755,7 +2707,7 @@ if (S3Client) {
 
     let swipe = null;
     function canStartSwipe(e) {
-      if (e.target.closest('button,input,.player-bar')) return false;
+      if (e.target.closest('button,input,.player-bar,.queue-panel')) return false;
       if (e.target.closest('.player-head')) return true;
       if (e.target.closest('.player-cover-wrap')) return true;
       return false;
@@ -3212,7 +3164,6 @@ if (S3Client) {
         hideConnect();
       }
 
-      // восстановление последней вкладки
       try {
         const lastView = lsGet('cloud-last-view', 'files');
         if (lastView && ['files','buckets','player','favorites'].includes(lastView) && lastView !== activeView) {
@@ -3620,7 +3571,6 @@ if (S3Client) {
     } catch (e) { await notify('Ошибка', e.message); }
   });
 
-  /* Шорткаты в списке «Плеер» */
   document.addEventListener('keydown', e => {
     if (activeView !== 'player') return;
     if (!$('playerOverlay').classList.contains('hidden')) return;
@@ -3631,21 +3581,6 @@ if (S3Client) {
       const cur = player.currentKey();
       if (cur) { const o = audioLibrary.find(x => x.key === cur); if (o) player.open(o, audioLibrary); }
       return;
-    }
-    if (k === 'f' || k === 'F') {
-      const cur = player.currentKey();
-      if (cur) {
-        const favKey = currentBucket + '/' + cur;
-        if (favorites.has(favKey)) favorites.delete(favKey); else favorites.add(favKey);
-        lsSet('cloud-favorites', JSON.stringify([...favorites]));
-        renderAudioLibrary();
-      }
-      return;
-    }
-    if (k === 'Delete' || k === 'Backspace') {
-      if (!audioSelected.size) return;
-      e.preventDefault();
-      $('audioBulkDelete')?.click();
     }
   });
 
