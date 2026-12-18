@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0a0a0a" id="themeColorMeta">
 <title>Cloud — S3 File Manager</title>
 <style>
 :root{
@@ -48,7 +48,7 @@ html[data-theme="light"] .previewbox pre{color:#1a1c1f}
 html[data-theme="light"] .tag-info{background:#f7f8fa}
 html[data-theme="light"] .tag-info .tag-cover{background:#eef0f3}
 html[data-theme="light"] .player-like.liked{color:#e11d48}
-html[data-theme="light"] #playerOverlay{background:rgba(255,255,255,.7)}
+html[data-theme="light"] #playerOverlay{background:#ffffff}
 
 html[data-density="compact"]{--pad-cell:8px 8px;--card-pad:10px}
 html[data-density="compact"] .table td,html[data-density="compact"] .table th{padding:var(--pad-cell)}
@@ -185,7 +185,6 @@ aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12
 .tag-info .tag-text b{color:var(--text);font-size:14px;display:block;margin-bottom:2px}
 .tag-info .tag-text{min-width:0;overflow-wrap:anywhere}
 
-/* Unified SVG icon system */
 .ui-icon{width:18px;height:18px;display:inline-block;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ui-icon path,.ui-icon circle,.ui-icon rect,.ui-icon line,.ui-icon polyline,.ui-icon polygon{vector-effect:non-scaling-stroke}
 button .ui-icon{margin-right:6px}
@@ -194,7 +193,6 @@ button.iconbtn .ui-icon{margin:0;width:19px;height:19px}
 .bigico .ui-icon{width:32px;height:32px}
 .icon-dot{fill:currentColor;stroke:none}
 
-/* Connect overlay */
 html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavior:none}
 #connectOverlay{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden;overscroll-behavior:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #connectOverlay .dialog{width:min(560px,100%);max-height:100%;height:auto;overflow:auto;padding:22px 22px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 24px 70px rgba(0,0,0,.72);animation:connectAppear .2s ease-out;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:0;align-content:center}
@@ -220,7 +218,6 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
 #connectOverlay .dialogfoot button.ghost{background:var(--panel2);border-color:var(--line);color:var(--text)}
 #connectOverlay .notice{grid-column:1/-1;border-top:1px solid var(--line);padding-top:9px;margin-top:10px;color:var(--muted);font-size:10px;line-height:1.55}
 
-/* Settings modal */
 #settingsDialog .settings-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;min-height:320px}
 #settingsDialog .settings-tabs{display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);padding-right:10px}
 #settingsDialog .settings-tab{display:flex;align-items:center;gap:9px;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:9px 10px;color:var(--muted);font-weight:600;font-size:13px}
@@ -246,7 +243,6 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
   #settingsDialog .settings-tab{white-space:nowrap;flex:none}
 }
 
-/* Guide */
 #modalDialog .guide-section{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
 #modalDialog .guide-section h3{font-size:14px;margin:0 0 8px;color:var(--text)}
 #modalDialog .guide-section p,#modalDialog .guide-section li{font-size:12px;line-height:1.55;color:var(--muted)}
@@ -255,66 +251,156 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
 #modalDialog .guide-copy{margin-top:9px;font-size:12px}
 #modalDialog .guide-warning{color:#f0c674!important}
 
-/* Toast */
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ===== Custom Audio Player ===== */
-#playerOverlay{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow:auto;overscroll-behavior:contain}
-.player-card{position:relative;width:min(400px,100%);max-height:calc(100dvh - 28px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 24px 80px rgba(0,0,0,.65);animation:playerIn .2s ease-out;display:flex;flex-direction:column;gap:12px}
+/* ===== Custom Audio Player — Yandex-style ===== */
+#playerOverlay{
+  position:fixed;inset:0;z-index:30;
+  background:#070707;
+  display:flex;align-items:center;justify-content:center;
+  padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right))
+          max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  overflow:auto;overscroll-behavior:contain;
+}
+html[data-theme="light"] #playerOverlay{background:#ffffff}
+
+.player-card{
+  position:relative;width:min(420px,100%);
+  max-height:calc(100dvh - 28px);overflow:auto;
+  background:transparent;border:0;border-radius:0;
+  padding:4px 6px 10px;
+  display:flex;flex-direction:column;gap:14px;
+  color:#fff;
+  animation:playerIn .2s ease-out;
+}
+html[data-theme="light"] .player-card{color:#111}
 @keyframes playerIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+
 .player-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.player-head h3{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin:0}
-.player-head-actions{display:flex;align-items:center;gap:4px}
-.player-close,.player-like{width:36px;height:36px;border-radius:10px;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0;transition:color .16s,background .16s,transform .1s}
-.player-close:hover,.player-like:hover{color:var(--text);background:var(--panel2)}
-.player-close:active,.player-like:active{transform:scale(.92)}
-.player-like.liked{color:#ff4d6d}
-.player-like.liked svg path{fill:currentColor}
-.player-like svg,.player-close svg{width:20px;height:20px;margin:0}
+.player-head h3{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.7px;text-transform:uppercase;margin:0}
+html[data-theme="light"] .player-head h3{color:rgba(0,0,0,.55)}
+.player-close{width:36px;height:36px;border-radius:50%;background:transparent;border:0;color:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;transition:background .16s,transform .1s}
+html[data-theme="light"] .player-close{color:#333}
+.player-close:hover{background:rgba(255,255,255,.08)}
+html[data-theme="light"] .player-close:hover{background:rgba(0,0,0,.06)}
+.player-close:active{transform:scale(.92)}
+.player-close svg{width:20px;height:20px;margin:0}
 
-.player-cover-wrap{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}
-.player-cover-wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(74,158,255,.18),transparent 60%),radial-gradient(circle at 75% 80%,rgba(74,158,255,.08),transparent 55%);pointer-events:none}
-.player-cover{position:relative;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
+.player-cover-wrap{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#151515}
+html[data-theme="light"] .player-cover-wrap{background:#eef0f3}
+.player-cover{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .25s}
 .player-cover.loaded{opacity:1}
-.player-cover.placeholder{display:grid;place-items:center;color:var(--blue);opacity:1}
-.player-cover.placeholder svg{width:72px;height:72px;opacity:.9}
+.player-cover.placeholder{
+  display:grid;place-items:center;opacity:1;
+  background:linear-gradient(135deg,#2a2a2a 0%,#1a1a1a 100%);
+  color:#7a7a7a;
+}
+html[data-theme="light"] .player-cover.placeholder{
+  background:linear-gradient(135deg,#e5e7eb 0%,#d1d5db 100%);
+  color:#8a8f98;
+}
+.player-cover.placeholder svg{width:38%;height:38%;opacity:.65}
+.player-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 
-.player-meta{min-width:0}
-.player-title{font-size:18px;font-weight:700;color:var(--text);margin:0 0 3px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.player-artist{font-size:13px;color:var(--muted);margin:0;overflow-wrap:anywhere}
-.player-extra{font-size:11px;color:var(--muted);margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
-.player-extra span{padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}
+.player-info{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.player-text{min-width:0;flex:1}
+.player-title{
+  font-size:21px;font-weight:800;color:inherit;
+  margin:0 0 4px;line-height:1.2;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.player-artist{font-size:14px;color:rgba(255,255,255,.62);margin:0;overflow-wrap:anywhere;font-weight:500}
+html[data-theme="light"] .player-artist{color:rgba(0,0,0,.55)}
+.player-check{
+  flex:none;width:46px;height:46px;border-radius:50%;
+  background:#fff;color:#0a0a0a;border:0;padding:0;
+  display:grid;place-items:center;
+  transition:transform .1s,background .16s,color .16s;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+html[data-theme="light"] .player-check{background:#111;color:#fff}
+.player-check:hover{transform:scale(1.05)}
+.player-check:active{transform:scale(.94)}
+.player-check svg{width:22px;height:22px;margin:0}
+.player-check.liked{background:#ff3b30;color:#fff}
+.player-check.liked svg{opacity:1}
 
-/* Компактный прогресс-бар */
-.player-progress{position:relative;padding-top:2px}
-.player-bar{position:relative;height:6px;border-radius:6px;background:var(--panel2);cursor:pointer;touch-action:none}
-.player-bar i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:6px;background:var(--blue);transition:width .08s linear}
-.player-bar::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(74,158,255,.35);pointer-events:none;transition:transform .12s}
-.player-bar:hover::after{transform:translateY(-50%) scale(1.25)}
-.player-times{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.player-chips{display:flex;flex-wrap:wrap;gap:6px}
+.player-chips:empty{display:none}
+.player-chips span{
+  font-size:11px;color:rgba(255,255,255,.6);
+  padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.08);
+}
+html[data-theme="light"] .player-chips span{color:#555;background:#eef0f3;border-color:#d6d9de}
 
-/* Кнопки без фонов */
-.player-controls{display:flex;align-items:center;justify-content:center;gap:24px;padding:2px 0}
-.player-btn{width:44px;height:44px;border-radius:50%;background:transparent;border:0;color:var(--muted);display:grid;place-items:center;padding:0;transition:color .16s,transform .1s}
-.player-btn:hover{color:var(--blue)}
+.player-actions{display:flex;gap:8px;flex-wrap:wrap}
+.chip-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#1c1c1e;color:#fff;border:0;
+  border-radius:14px;padding:11px 16px;font-size:13px;font-weight:600;
+  transition:background .16s,transform .1s;
+}
+html[data-theme="light"] .chip-btn{background:#eef0f3;color:#111}
+.chip-btn:hover{background:#26262a}
+html[data-theme="light"] .chip-btn:hover{background:#e2e6ec}
+.chip-btn:active{transform:scale(.97)}
+.chip-btn svg{width:18px;height:18px;margin:0}
+
+.player-progress{padding-top:4px}
+.player-bar{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.18);cursor:pointer;touch-action:none}
+html[data-theme="light"] .player-bar{background:rgba(0,0,0,.12)}
+.player-bar i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:4px;background:#fff;transition:width .08s linear}
+html[data-theme="light"] .player-bar i{background:#111}
+.player-bar i::after{
+  content:"";position:absolute;right:-7px;top:50%;transform:translateY(-50%);
+  width:14px;height:14px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 4px rgba(0,0,0,.5);
+  pointer-events:none;transition:transform .12s;
+}
+html[data-theme="light"] .player-bar i::after{background:#111}
+.player-bar:hover i::after{transform:translateY(-50%) scale(1.15)}
+.player-times{
+  display:flex;justify-content:space-between;font-size:12px;
+  color:rgba(255,255,255,.7);margin-top:9px;font-variant-numeric:tabular-nums;font-weight:500;
+}
+html[data-theme="light"] .player-times{color:rgba(0,0,0,.6)}
+
+.player-controls{display:flex;align-items:center;justify-content:center;gap:34px;padding:4px 0 0}
+.player-btn{
+  width:52px;height:52px;border-radius:50%;
+  background:transparent;border:0;color:#fff;
+  display:grid;place-items:center;padding:0;
+  transition:color .16s,transform .1s,opacity .16s;
+}
+html[data-theme="light"] .player-btn{color:#111}
+.player-btn:hover{opacity:.85}
 .player-btn:active{transform:scale(.92)}
-.player-btn svg{width:24px;height:24px;margin:0}
-.player-btn.primary{width:56px;height:56px;color:var(--blue)}
-.player-btn.primary:hover{color:#6bb0ff}
-.player-btn.primary svg{width:34px;height:34px}
-.player-btn.primary.is-play .ui-icon path{fill:currentColor;stroke:none}
-.player-btn.primary.is-pause .ui-icon path{fill:none;stroke:currentColor}
+.player-btn svg{width:28px;height:28px;margin:0}
+.player-btn.primary{width:64px;height:64px;background:transparent;color:#fff;border-radius:0}
+html[data-theme="light"] .player-btn.primary{color:#111}
+.player-btn.primary:hover{opacity:.9;transform:scale(1.04)}
+.player-btn.primary:active{transform:scale(.95)}
+.player-btn.primary .ui-icon{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center}
+.player-btn.primary .ui-icon svg{width:100%;height:100%;display:block}
+.player-btn.primary.is-play #playerPlayIcon path{fill:currentColor;stroke:none}
+.player-btn.primary.is-pause #playerPlayIcon path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 
-.player-error{margin-top:2px;font-size:12px;color:var(--red);min-height:16px;text-align:center}
+.player-error{font-size:12px;color:#ff4d4d;min-height:16px;text-align:center}
 
 @media(max-width:480px){
-  .player-card{padding:14px;border-radius:16px;gap:10px}
-  .player-title{font-size:16px}
-  .player-btn{width:40px;height:40px}
-  .player-btn.primary{width:52px;height:52px}
-  .player-btn.primary svg{width:30px;height:30px}
-  .player-cover-wrap{border-radius:12px}
+  .player-card{gap:12px;padding:2px 4px 8px}
+  .player-title{font-size:19px}
+  .player-artist{font-size:13px}
+  .player-check{width:42px;height:42px}
+  .player-check svg{width:20px;height:20px}
+  .player-btn{width:48px;height:48px}
+  .player-btn svg{width:26px;height:26px}
+  .player-btn.primary{width:58px;height:58px}
+  .player-btn.primary .ui-icon{width:36px;height:36px}
+  .player-controls{gap:26px}
+  .chip-btn{padding:9px 13px;font-size:12px;border-radius:12px}
 }
 
 @media(max-width:760px){
@@ -439,6 +525,10 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
     <div class="toolbar" id="toolbar">
       <span class="muted" id="itemCount"></span>
       <span class="spacer"></span>
+      <button id="sortDirToggle" class="ghost" title="Направление сортировки" aria-label="Направление сортировки">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M7 4v16m0 0-3-3m3 3 3-3"/><path d="M17 20V4m0 0-3 3m3-3 3 3"/></svg>
+        <span id="sortDirLabel">A→Z</span>
+      </button>
       <button id="viewToggle" class="ghost" title="Вид">
         <svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13"/><path d="M3 5h.01M3 12h.01M3 19h.01"/></svg>
         Список
@@ -466,9 +556,8 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
   </section>
 </main>
 
-<!-- Connect overlay -->
 <div class="overlay" id="connectOverlay">
-  <form class="dialog" id="connectForm" novalidate onsubmit="return false">
+  <form class="dialog" id="connectForm" novalidate>
     <div class="connect-logo" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M7 18.5h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9a4.8 4.8 0 0 0 1 9.5Z"/>
@@ -527,7 +616,6 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
   </form>
 </div>
 
-<!-- Generic modal -->
 <div class="overlay hidden" id="modalOverlay">
   <div class="dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="dialoghead">
@@ -541,7 +629,6 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
   </div>
 </div>
 
-<!-- Settings modal -->
 <div class="overlay hidden" id="settingsOverlay">
   <div class="dialog wide" id="settingsDialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="dialoghead">
@@ -574,41 +661,60 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
   <div class="player-card" id="playerCard">
     <div class="player-head">
       <h3>Сейчас играет</h3>
-      <div class="player-head-actions">
-        <button class="player-like" id="playerLike" aria-label="В избранное" title="В избранное">
-          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
-        </button>
-        <button class="player-close" id="playerClose" aria-label="Закрыть">
-          <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
-        </button>
-      </div>
+      <button class="player-close" id="playerClose" aria-label="Закрыть">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
     </div>
+
     <div class="player-cover-wrap">
-      <img id="playerCover" class="player-cover" alt="">
+      <div id="playerCover" class="player-cover placeholder"></div>
     </div>
-    <div class="player-meta">
-      <p class="player-title" id="playerTitle">—</p>
-      <p class="player-artist" id="playerArtist">—</p>
-      <div class="player-extra" id="playerExtra"></div>
+
+    <div class="player-info">
+      <div class="player-text">
+        <p class="player-title" id="playerTitle">—</p>
+        <p class="player-artist" id="playerArtist">—</p>
+      </div>
+      <button class="player-check" id="playerLike" aria-label="В избранное" title="В избранное">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+      </button>
     </div>
+
+    <div class="player-chips" id="playerExtra"></div>
+
+    <div class="player-actions">
+      <button class="chip-btn" id="playerDownload" aria-label="Скачать">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4"/><path d="M5 20h14"/></svg>
+        <span>Скачать</span>
+      </button>
+      <button class="chip-btn" id="playerFavBtn" aria-label="В плейлист">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 7h11M4 12h8M4 17h6"/><path d="M17 13v6m-3-3h6"/></svg>
+        <span>В плейлист</span>
+      </button>
+    </div>
+
     <div class="player-progress">
       <div class="player-bar" id="playerBar"><i id="playerBarFill"></i></div>
       <div class="player-times">
         <span id="playerCurrent">0:00</span>
-        <span id="playerDuration">0:00</span>
+        <span id="playerRemain">-0:00</span>
       </div>
     </div>
+
     <div class="player-controls">
       <button class="player-btn" id="playerPrev" aria-label="Предыдущий">
         <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 5a1 1 0 0 1 1 1v12a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1Zm11.5 1.2v11.6a1 1 0 0 1-1.5.86l-9.2-5.8a1 1 0 0 1 0-1.72l9.2-5.8a1 1 0 0 1 1.5.86Z"/></svg>
       </button>
       <button class="player-btn primary is-play" id="playerPlay" aria-label="Играть">
-        <svg class="ui-icon" id="playerPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <span class="ui-icon" id="playerPlayIcon">
+          <svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14l11-7z"/></svg>
+        </span>
       </button>
       <button class="player-btn" id="playerNext" aria-label="Следующий">
         <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17 5a1 1 0 0 1 1 1v12a1 1 0 0 1-2 0V6a1 1 0 0 1 1-1ZM5.5 6.2a1 1 0 0 1 1.5-.86l9.2 5.8a1 1 0 0 1 0 1.72l-9.2 5.8a1 1 0 0 1-1.5-.86V6.2Z"/></svg>
       </button>
     </div>
+
     <div class="player-error" id="playerError"></div>
     <audio id="playerAudio" preload="metadata" playsinline></audio>
   </div>
@@ -653,7 +759,19 @@ function toast(msg, ms = 2000) {
   toast._t = setTimeout(() => el.classList.remove('show'), ms);
 }
 
-/* ---------- Guide modal (без SDK) ---------- */
+/* safe localStorage */
+function lsGet(key, fallback = null) {
+  try { const v = localStorage.getItem(key); return v == null ? fallback : v; }
+  catch { return fallback; }
+}
+function lsSet(key, value) {
+  try { localStorage.setItem(key, value); return true; } catch { return false; }
+}
+function lsRemove(key) {
+  try { localStorage.removeItem(key); } catch {}
+}
+
+/* ---------- Guide modal ---------- */
 const corsGuide = `[
   {
     "AllowedOrigins": ["https://wwwdigital.github.io"],
@@ -746,20 +864,16 @@ async function openGuide() {
 $('connectionHelp').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openGuide(); });
 $('connectionHelp').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGuide(); } });
 $('cancelConnect').addEventListener('click', hideConnect);
-$('settingsBtn').addEventListener('click', () => {
-  if (typeof openSettings === 'function') openSettings('connection');
-  else showConnect();
-});
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('playerOverlay').classList.contains('hidden') && typeof player !== 'undefined') { player.close(); return; }
   if (!$('settingsOverlay').classList.contains('hidden')) { $('settingsOverlay').classList.add('hidden'); unlock(); return; }
-  if (!$('modalOverlay').classList.contains('hidden')) { $('modalX').click(); return; }
+  if (!$('modalOverlay').classList.contains('hidden')) { const btn = $('modalX'); if (btn) btn.click(); return; }
 });
 
 (function bootConnectUI() {
   try {
-    const x = JSON.parse(localStorage.getItem('tw-s3-config') || 'null');
+    const x = JSON.parse(lsGet('tw-s3-config', 'null'));
     if (x) {
       if (x.endpoint) $('endpoint').value = x.endpoint;
       if (x.region) $('region').value = x.region;
@@ -772,10 +886,11 @@ document.addEventListener('keydown', e => {
   showConnect();
 })();
 
-/* ===== Импорт AWS SDK ===== */
+/* ===== AWS SDK ===== */
 let S3Client, ListBucketsCommand, ListObjectsV2Command, PutObjectCommand,
     DeleteObjectCommand, DeleteObjectsCommand, CopyObjectCommand,
     GetObjectCommand, HeadBucketCommand, getSignedUrl;
+let sdkError = null;
 try {
   const s3 = await import('https://cdn.jsdelivr.net/npm/@aws-sdk/client-s3@3.750.0/+esm');
   S3Client = s3.S3Client;
@@ -791,6 +906,7 @@ try {
   getSignedUrl = pres.getSignedUrl;
 } catch (err) {
   console.error('SDK load failed', err);
+  sdkError = err;
   const fe = document.getElementById('formError');
   if (fe) fe.textContent = 'Не удалось загрузить AWS SDK. Проверьте сеть и обновите страницу.';
 }
@@ -798,17 +914,19 @@ try {
 if (S3Client) {
   const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-  const APP_VERSION = '1.4.0';
+  const APP_VERSION = '1.5.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
   let favorites = new Set((() => {
-    try { const v = JSON.parse(localStorage.getItem('cloud-favorites') || '[]'); return Array.isArray(v) ? v : []; }
+    try { const v = JSON.parse(lsGet('cloud-favorites', '[]')); return Array.isArray(v) ? v : []; }
     catch { return []; }
   })());
   const tagCache = new Map();
   const tagLoading = new Set();
   const errorLog = [];
+  let autoRefreshTimer = null;
+  let clientBuildKey = '';
 
   const DEFAULTS = {
     theme: 'dark', density: 'normal', defaultLayout: 'list',
@@ -820,31 +938,67 @@ if (S3Client) {
   };
   let settings = {...DEFAULTS};
   try {
-    const s = JSON.parse(localStorage.getItem('cloud-settings') || '{}');
+    const s = JSON.parse(lsGet('cloud-settings', '{}'));
     if (s && typeof s === 'object') settings = {...DEFAULTS, ...s};
   } catch {}
   layout = settings.defaultLayout === 'grid' ? 'grid' : 'list';
 
   function saveSettings(patch) {
     Object.assign(settings, patch);
-    localStorage.setItem('cloud-settings', JSON.stringify(settings));
+    lsSet('cloud-settings', JSON.stringify(settings));
     applySettings();
   }
-  function applySettings() {
-    document.documentElement.dataset.theme = settings.theme === 'system'
+  function rebuildClientIfNeeded() {
+    if (!client || !cfg) return;
+    const key = JSON.stringify({
+      region: cfg.region, endpoint: cfg.endpoint,
+      ak: cfg.accessKeyId, sk: cfg.secretAccessKey,
+      fps: settings.forcePathStyle, ma: settings.maxAttempts
+    });
+    if (key === clientBuildKey) return;
+    clientBuildKey = key;
+    client = new S3Client({
+      region: cfg.region,
+      endpoint: cfg.endpoint,
+      forcePathStyle: settings.forcePathStyle,
+      credentials: {accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey},
+      maxAttempts: settings.maxAttempts
+    });
+  }
+  function applyTheme() {
+    const t = settings.theme === 'system'
       ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
       : settings.theme;
+    document.documentElement.dataset.theme = t;
+    const meta = document.getElementById('themeColorMeta');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f5f6f8' : '#0a0a0a');
+  }
+  function applySettings() {
+    applyTheme();
     document.documentElement.dataset.density = settings.density;
-    if (client && cfg) {
-      client = new S3Client({
-        region: cfg.region,
-        endpoint: cfg.endpoint,
-        forcePathStyle: settings.forcePathStyle,
-        credentials: {accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey},
-        maxAttempts: settings.maxAttempts
-      });
+    rebuildClientIfNeeded();
+    setupAutoRefresh();
+  }
+  function setupAutoRefresh() {
+    if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
+    const sec = Number(settings.autoRefresh) || 0;
+    if (sec > 0 && client && currentBucket && activeView === 'files') {
+      autoRefreshTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (!client || !currentBucket) return;
+        if (!$('modalOverlay').classList.contains('hidden')) return;
+        if (!$('playerOverlay').classList.contains('hidden')) return;
+        refreshObjects().catch(() => {});
+      }, sec * 1000);
     }
   }
+  try {
+    const mm = window.matchMedia('(prefers-color-scheme: light)');
+    const onChange = () => { if (settings.theme === 'system') applyTheme(); };
+    if (mm.addEventListener) mm.addEventListener('change', onChange);
+    else if (mm.addListener) mm.addListener(onChange);
+  } catch {}
+
   function logError(where, err) {
     errorLog.push({t: new Date().toISOString(), where, msg: String(err?.message || err || ''), code: err?.Code || err?.code || err?.name || ''});
     if (errorLog.length > 50) errorLog.shift();
@@ -858,8 +1012,10 @@ if (S3Client) {
     const status = err?.$metadata?.httpStatusCode || err?.statusCode;
     const requestId = err?.$metadata?.requestId;
     const raw = String(err?.message || err || 'Неизвестная ошибка');
-    if (/Failed to fetch|Load failed|NetworkError|fetch failed/i.test(raw))
+    if (/Failed to fetch|Load failed|NetworkError|NetworkError when attempting to fetch resource|fetch failed/i.test(raw))
       return 'Браузер не смог получить ответ от S3 Endpoint (Load failed). Проверьте Endpoint и CORS. Деталь: ' + raw;
+    if (code === 'NotFound' || code === 'NoSuchBucket' || status === 404)
+      return context + ': ресурс не найден (404). Проверьте имя бакета и ключ.';
     if (code === 'SignatureDoesNotMatch' || /SignatureDoesNotMatch/i.test(raw))
       return context + ': неверный Secret Access Key или регион.';
     if (code === 'AccessDenied' || status === 403)
@@ -984,7 +1140,14 @@ if (S3Client) {
   }
   function fmtTime(s) {
     s = Number(s) || 0;
+    if (!isFinite(s)) return '0:00';
+    if (s < 0) s = 0;
     return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  }
+  function fmtRemain(dur, cur) {
+    if (!dur || !isFinite(dur)) return '-0:00';
+    const r = Math.max(0, dur - (cur || 0));
+    return '-' + fmtTime(r);
   }
 
   /* ---------- ID3 ---------- */
@@ -1085,6 +1248,21 @@ if (S3Client) {
     } catch (e) { logError('fetchID3', e); return null; }
     finally { tagLoading.delete(cacheKey); }
   }
+  function invalidateTag(key) {
+    const k = currentBucket + '/' + key;
+    const t = tagCache.get(k);
+    if (t?.coverUrl) URL.revokeObjectURL(t.coverUrl);
+    tagCache.delete(k);
+  }
+  function invalidateTagsWithPrefix(p) {
+    const full = currentBucket + '/' + p;
+    for (const [k, t] of [...tagCache.entries()]) {
+      if (k.startsWith(full)) {
+        if (t?.coverUrl) URL.revokeObjectURL(t.coverUrl);
+        tagCache.delete(k);
+      }
+    }
+  }
   function tagSummary(tags, fallbackName) {
     if (!tags) return '';
     const a = tags.artist || '', t = tags.title || '';
@@ -1146,8 +1324,14 @@ if (S3Client) {
     });
   }
   async function openBucket(name) {
+    const prevBucket = currentBucket, prevPrefix = prefix, prevView = activeView;
     currentBucket = name; prefix = ''; activeView = 'files'; selected.clear();
-    await refreshObjects(); setNav();
+    try {
+      await refreshObjects(); setNav();
+    } catch (e) {
+      currentBucket = prevBucket; prefix = prevPrefix; activeView = prevView;
+      throw e;
+    }
   }
   async function refreshObjects() {
     if (!currentBucket) return;
@@ -1173,6 +1357,7 @@ if (S3Client) {
   function visibleRows() {
     const q = $('search').value.toLowerCase();
     const sort = $('sortSelect').value;
+    const dir = settings.defaultSortDir === 'desc' ? -1 : 1;
     let a = objects.filter(o => {
       const fullName = o.kind === 'folder' ? o.key.slice(prefix.length).replace(/\/$/, '') : o.key.slice(prefix.length);
       if (!settings.showHidden && fullName.startsWith('.')) return false;
@@ -1182,9 +1367,9 @@ if (S3Client) {
     if (activeView === 'favorites') a = a.filter(o => favorites.has(currentBucket + '/' + o.key));
     a.sort((x, y) => {
       if (x.kind !== y.kind) return x.kind === 'folder' ? -1 : 1;
-      if (sort === 'size') return (y.Size || 0) - (x.Size || 0);
-      if (sort === 'date') return new Date(y.LastModified || 0) - new Date(x.LastModified || 0);
-      return x.key.localeCompare(y.key, undefined, {numeric: true, sensitivity: 'base'});
+      if (sort === 'size') return ((y.Size || 0) - (x.Size || 0)) * dir;
+      if (sort === 'date') return (new Date(y.LastModified || 0) - new Date(x.LastModified || 0)) * dir;
+      return x.key.localeCompare(y.key, undefined, {numeric: true, sensitivity: 'base'}) * dir;
     });
     return a;
   }
@@ -1205,8 +1390,7 @@ if (S3Client) {
     const visibleKeys = new Set(rows.map(o => o.key));
     [...selected].forEach(k => { if (!visibleKeys.has(k)) selected.delete(k); });
     $('itemCount').textContent = `${rows.length} объектов`;
-    $('bulkbar').classList.toggle('hidden', selected.size === 0);
-    $('selectedCount').textContent = `Выбрано: ${selected.size}`;
+    updateBulkBar();
 
     if (!rows.length) {
       $('listing').innerHTML = `<div class="empty"><b>${activeView === 'favorites' ? 'Избранное пока пусто' : 'Здесь пока пусто'}</b>${activeView === 'favorites' ? 'Добавляйте файлы в избранное через меню действий.' : 'Загрузите файл или создайте папку.'}</div>`;
@@ -1249,7 +1433,7 @@ if (S3Client) {
           const fav = favorites.has(currentBucket + '/' + o.key);
           const audio = o.kind === 'file' && isAudio(fullName);
           const cachedTags = audio ? tagCache.get(currentBucket + '/' + o.key) : null;
-          return `<tr>
+          return `<tr data-row="${i}">
             <td><input type="checkbox" data-select="${key}" ${selected.has(o.key) ? 'checked' : ''}></td>
             <td><div class="name">
               <span class="fileico">${o.kind === 'folder' ? svgIcon('folder') : fileIcon(fullName)}</span>
@@ -1291,7 +1475,11 @@ if (S3Client) {
     $('listing').querySelectorAll('[data-select]').forEach(c => c.onchange = () => {
       const k = c.dataset.select;
       c.checked ? selected.add(k) : selected.delete(k);
-      renderObjects();
+      updateBulkBar();
+      const card = c.closest('.filecard');
+      if (card) card.classList.toggle('selected', c.checked);
+      const all = $('selectAll');
+      if (all) all.checked = rows.length > 0 && rows.every(o => selected.has(o.key));
     });
     $('listing').querySelectorAll('[data-menu]').forEach(b => b.onclick = e => {
       e.stopPropagation();
@@ -1322,7 +1510,10 @@ if (S3Client) {
           return;
         }
         if (selected.has(o.key)) selected.delete(o.key); else selected.add(o.key);
-        renderObjects();
+        c.classList.toggle('selected', selected.has(o.key));
+        const cb = c.querySelector('[data-select]');
+        if (cb) cb.checked = selected.has(o.key);
+        updateBulkBar();
       };
     });
 
@@ -1331,8 +1522,11 @@ if (S3Client) {
       if (o.kind === 'file' && isAudio(name) && settings.readTags) ensureTags(o);
     });
   }
-
-  /* ---------- Preview ---------- */
+  function updateBulkBar() {
+    $('bulkbar').classList.toggle('hidden', selected.size === 0);
+    $('selectedCount').textContent = `Выбрано: ${selected.size}`;
+  }
+    /* ---------- Preview ---------- */
   async function preview(o) {
     try {
       const url = await signed(o);
@@ -1340,7 +1534,7 @@ if (S3Client) {
       const ext = name.split('.').pop().toLowerCase();
       let body = '';
       if (['png','jpg','jpeg','gif','webp','svg','avif'].includes(ext)) body = `<div class="previewbox"><img src="${url}" alt="${esc(name)}"></div>`;
-      else if (['mp4','webm','mov'].includes(ext)) body = `<div class="previewbox"><video src="${url}" controls autoplay></video></div>`;
+      else if (['mp4','webm','mov'].includes(ext)) body = `<div class="previewbox"><video src="${url}" controls autoplay playsinline></video></div>`;
       else if (AUDIO_EXT.includes(ext)) {
         let meta = '';
         try {
@@ -1354,7 +1548,7 @@ if (S3Client) {
           }
         } catch {}
         body = meta + `<div class="previewbox"><audio src="${url}" controls></audio></div>`;
-      } else if (ext === 'pdf') body = `<div class="previewbox"><iframe src="${url}" title="${esc(name)}" style="width:100%;height:62vh"></iframe></div>`;
+      } else if (ext === 'pdf') body = `<div class="previewbox"><iframe src="${url}" title="${esc(name)}" sandbox style="width:100%;height:62vh"></iframe></div>`;
       else if (['txt','md','json','csv','xml','html','css','js','log'].includes(ext)) {
         body = '<div class="previewbox">Загрузка текста…</div>';
         const res = await fetch(url);
@@ -1371,7 +1565,7 @@ if (S3Client) {
     }
   }
 
-  /* ---------- Custom Audio Player + MediaSession ---------- */
+  /* ---------- Custom Audio Player (Yandex-style) ---------- */
   const player = (() => {
     const ov = $('playerOverlay');
     const audio = $('playerAudio');
@@ -1382,20 +1576,22 @@ if (S3Client) {
     const bar = $('playerBar');
     const fill = $('playerBarFill');
     const curEl = $('playerCurrent');
-    const durEl = $('playerDuration');
+    const remainEl = $('playerRemain');
     const playBtn = $('playerPlay');
     const playIcon = $('playerPlayIcon');
     const prevBtn = $('playerPrev');
     const nextBtn = $('playerNext');
     const closeBtn = $('playerClose');
     const likeBtn = $('playerLike');
+    const favBtn = $('playerFavBtn');
+    const downloadBtn = $('playerDownload');
     const errEl = $('playerError');
 
     let queue = [], index = -1, currentObject = null, currentUrl = null;
-    let dragging = false, lastPosUpdate = 0;
+    let dragging = false, lastPosUpdate = 0, retrying = false;
 
-    const ICON_PLAY = '<path d="M8 5v14l11-7z"/>';
-    const ICON_PAUSE = '<path d="M8 5v14M16 5v14"/>';
+    const ICON_PLAY = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8 5v14l11-7z"/></svg>';
+    const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="100%"><path d="M8 5v14M16 5v14"/></svg>';
 
     function setError(msg) { errEl.textContent = msg || ''; }
 
@@ -1408,7 +1604,6 @@ if (S3Client) {
     }
 
     function showPlaceholder() {
-      cover.removeAttribute('src');
       cover.classList.add('placeholder');
       cover.classList.remove('loaded');
       cover.innerHTML = svgIcon('audio');
@@ -1417,20 +1612,32 @@ if (S3Client) {
     function setCover(url) {
       if (url && settings.showCover) {
         cover.classList.remove('placeholder');
-        cover.innerHTML = '';
-        cover.onload = () => cover.classList.add('loaded');
-        cover.onerror = () => showPlaceholder();
-        cover.src = url;
-      } else showPlaceholder();
+        cover.classList.remove('loaded');
+        const img = new Image();
+        img.onload = () => {
+          cover.innerHTML = '';
+          img.className = 'player-cover-img';
+          cover.appendChild(img);
+          cover.classList.add('loaded');
+        };
+        img.onerror = () => showPlaceholder();
+        img.alt = '';
+        img.src = url;
+      } else {
+        showPlaceholder();
+      }
     }
 
     function updateLike() {
       if (!currentObject) { likeBtn.classList.remove('liked'); return; }
       const favKey = currentBucket + '/' + currentObject.key;
-      likeBtn.classList.toggle('liked', favorites.has(favKey));
-      const label = favorites.has(favKey) ? 'Убрать из избранного' : 'В избранное';
+      const liked = favorites.has(favKey);
+      likeBtn.classList.toggle('liked', liked);
+      const label = liked ? 'Убрать из избранного' : 'В избранное';
       likeBtn.setAttribute('aria-label', label);
       likeBtn.title = label;
+      const favBtnLabel = favBtn.querySelector('span');
+      if (favBtnLabel) favBtnLabel.textContent = liked ? 'В избранном' : 'В плейлист';
     }
 
     async function makePlaceholderArtwork() {
@@ -1450,8 +1657,13 @@ if (S3Client) {
     function setMeta(o, tags) {
       const fullName = o.key.split('/').pop();
       const {base} = splitName(fullName);
-      const title = tags?.title || base;
-      const artist = tags?.artist || '—';
+      let title = tags?.title || base;
+      let artist = tags?.artist || '';
+      if (!artist && / [-—] /.test(title)) {
+        const [a, ...rest] = title.split(/ [-—] /);
+        if (a && rest.length) { artist = a.trim(); title = rest.join(' - ').trim(); }
+      }
+      artist = artist || '—';
       titleEl.textContent = title;
       artistEl.textContent = artist;
       const chips = [];
@@ -1511,6 +1723,7 @@ if (S3Client) {
 
     async function load(o, tags, autoplay = true) {
       setError('');
+      retrying = false;
       currentObject = o;
       const fullName = o.key.split('/').pop();
       if (!tags && settings.readTags && isAudio(fullName)) {
@@ -1525,7 +1738,7 @@ if (S3Client) {
         audio.load();
         fill.style.width = '0%';
         curEl.textContent = '0:00';
-        durEl.textContent = '0:00';
+        remainEl.textContent = '-0:00';
         if (autoplay) { try { await audio.play(); setPlayIcon(true); } catch { setPlayIcon(false); } }
         else setPlayIcon(false);
       } catch (e) {
@@ -1573,7 +1786,7 @@ if (S3Client) {
       const d = audio.duration || 0, c = audio.currentTime || 0;
       if (!dragging && d > 0) fill.style.width = Math.min(100, c / d * 100) + '%';
       curEl.textContent = fmtTime(c);
-      durEl.textContent = d ? fmtTime(d) : '0:00';
+      remainEl.textContent = fmtRemain(d, c);
       updatePositionState();
     }
 
@@ -1585,6 +1798,7 @@ if (S3Client) {
         audio.currentTime = ratio * audio.duration;
         fill.style.width = (ratio * 100) + '%';
         curEl.textContent = fmtTime(audio.currentTime);
+        remainEl.textContent = fmtRemain(audio.duration, audio.currentTime);
         updatePositionState();
       }
     }
@@ -1605,15 +1819,28 @@ if (S3Client) {
     nextBtn.onclick = () => next();
     prevBtn.onclick = () => prev();
     closeBtn.onclick = close;
-    likeBtn.onclick = () => {
+
+    function toggleFavorite() {
       if (!currentObject) return;
       const favKey = currentBucket + '/' + currentObject.key;
-      favorites.has(favKey) ? favorites.delete(favKey) : favorites.add(favKey);
-      localStorage.setItem('cloud-favorites', JSON.stringify([...favorites]));
+      if (favorites.has(favKey)) favorites.delete(favKey); else favorites.add(favKey);
+      lsSet('cloud-favorites', JSON.stringify([...favorites]));
       updateLike();
       renderObjects();
       toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
+    }
+    likeBtn.onclick = toggleFavorite;
+    favBtn.onclick = toggleFavorite;
+
+    downloadBtn.onclick = async () => {
+      if (!currentObject) return;
+      try {
+        const url = await signed(currentObject);
+        const a = document.createElement('a');
+        a.href = url; a.download = currentObject.key.split('/').pop(); a.rel = 'noopener'; a.click();
+      } catch (e) { toast('Ошибка скачивания'); }
     };
+
     ov.onclick = e => { if (e.target === ov) close(); };
 
     audio.addEventListener('timeupdate', updateBar);
@@ -1625,7 +1852,8 @@ if (S3Client) {
       if (settings.autoNext && queue.length > 1) next();
     });
     audio.addEventListener('error', async () => {
-      if (!currentObject) return;
+      if (!currentObject || retrying) return;
+      retrying = true;
       setError('Ссылка истекла или недоступна. Обновление…');
       try {
         const newUrl = await signed(currentObject, 3600);
@@ -1640,6 +1868,8 @@ if (S3Client) {
       } catch (e) {
         logError('player.error', e);
         setError(explainS3Error(e, 'Ошибка воспроизведения'));
+      } finally {
+        retrying = false;
       }
     });
 
@@ -1648,6 +1878,7 @@ if (S3Client) {
 
   /* ---------- Actions ---------- */
   async function showActions(o) {
+    if (!o) return;
     const key = o.key;
     const fullName = key.split('/').filter(Boolean).pop();
     const {base, ext} = splitName(fullName);
@@ -1686,13 +1917,13 @@ if (S3Client) {
       const act = b.dataset.action; close();
       try {
         if (act === 'open' && folder) { prefix = key; activeView = 'files'; await refreshObjects(); }
-        if (act === 'play' && audio) player.open(o, visibleRows());
+        if (act === 'play' && audio) await player.open(o, visibleRows());
         if (act === 'preview' && !folder) await preview(o);
         if (act === 'download') await downloadObject(o);
         if (act === 'rename') await renameObject(o);
         if (act === 'favorite') {
           favorites.has(favKey) ? favorites.delete(favKey) : favorites.add(favKey);
-          localStorage.setItem('cloud-favorites', JSON.stringify([...favorites]));
+          lsSet('cloud-favorites', JSON.stringify([...favorites]));
           renderObjects();
           toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
         }
@@ -1721,8 +1952,14 @@ if (S3Client) {
     if (!v) return;
     const sec = Math.max(60, Math.min(604800, Number(v[0]) || 3600));
     const url = await signed(o, sec);
-    try { await navigator.clipboard.writeText(url); toast(`Ссылка скопирована (действует ${sec} сек.)`); }
-    catch { await modal({title: 'Временная ссылка', body: `<label class="field"><span>Скопируйте ссылку</span><input id="copyUrl" value="${esc(url)}" readonly></label>`, confirmText: 'Закрыть'}); }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast(`Ссылка скопирована (действует ${sec} сек.)`);
+    } catch {
+      await modal({title: 'Временная ссылка', body: `<label class="field"><span>Скопируйте ссылку</span><input id="copyUrl" value="${esc(url)}" readonly></label>`, confirmText: 'Закрыть'});
+      const inp = $('copyUrl');
+      if (inp) { inp.focus(); inp.select(); }
+    }
   }
   async function renameObject(o) {
     const old = o.key.split('/').filter(Boolean).pop();
@@ -1749,10 +1986,12 @@ if (S3Client) {
           copied.push(newKey);
         }
         await deleteKeys(items.map(x => x.Key));
+        invalidateTagsWithPrefix(o.key);
       } catch (err) { if (copied.length) { try { await deleteKeys(copied); } catch {} } throw err; }
     } else {
       await client.send(new CopyObjectCommand({Bucket: currentBucket, Key: dest, CopySource: encodeURIComponent(currentBucket + '/' + o.key).replace(/%2F/g, '/')}));
       await client.send(new DeleteObjectCommand({Bucket: currentBucket, Key: o.key}));
+      invalidateTag(o.key);
     }
     await refreshObjects();
   }
@@ -1765,6 +2004,7 @@ if (S3Client) {
         throw new Error(`S3 не удалил ${r.Errors.length} объект(ов): ${first.Key || 'неизвестный объект'} — ${first.Message || first.Code || 'ошибка удаления'}`);
       }
     }
+    clean.forEach(invalidateTag);
   }
   async function deleteObject(o) {
     if (!await askDelete('Удалить объект?', o.kind === 'folder' ? 'Будут удалены все объекты внутри папки. Это действие необратимо.' : 'Файл будет безвозвратно удалён.')) return;
@@ -1811,23 +2051,25 @@ if (S3Client) {
       workers.push((async () => {
         while (queue.length) {
           const f = queue.shift();
+          const safeName = f.name.replace(/[\\/]/g, '_');
           if (f.size > MAX_SINGLE_PUT) {
-            await notify('Файл слишком большой', `«${f.name}» (${formatSize(f.size)}) превышает 5 ГБ. Для больших файлов требуется multipart upload, который в этой версии не поддерживается.`);
+            await notify('Файл слишком большой', `«${safeName}» (${formatSize(f.size)}) превышает 5 ГБ. Для больших файлов требуется multipart upload, который в этой версии не поддерживается.`);
             continue;
           }
-          const update = progressItem(f.name);
+          const update = progressItem(safeName);
           const xhrRef = {x: null};
           update._setCancel(() => { if (xhrRef.x) xhrRef.x.abort(); update(0, 'Отменено'); update._cleanup(); });
           try {
             const contentType = f.type || 'application/octet-stream';
-            const cmd = new PutObjectCommand({Bucket: currentBucket, Key: prefix + f.name, ContentType: contentType});
+            const cmd = new PutObjectCommand({Bucket: currentBucket, Key: prefix + safeName, ContentType: contentType});
             const url = await getSignedUrl(client, cmd, {expiresIn: 900});
             await new Promise((resolve, reject) => {
               const xhr = new XMLHttpRequest();
               xhrRef.x = xhr;
               xhr.open('PUT', url);
               xhr.setRequestHeader('Content-Type', contentType);
-              xhr.timeout = settings.requestTimeout;
+              // таймаут масштабируется от размера (мин. 30 сек, макс. 30 мин)
+              xhr.timeout = Math.max(settings.requestTimeout, Math.min(30 * 60 * 1000, Math.ceil(f.size / (1024 * 1024)) * 15000 + settings.requestTimeout));
               xhr.upload.onprogress = e => { if (e.lengthComputable) update(Math.round(e.loaded / e.total * 100)); };
               xhr.onload = () => xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`HTTP ${xhr.status}${xhr.statusText ? ' ' + xhr.statusText : ''}: ${(xhr.responseText || '').slice(0, 160)}`));
               xhr.onerror = () => reject(new Error('Ошибка сети или CORS. Проверьте CORS для PUT и заголовка Content-Type.'));
@@ -1878,6 +2120,7 @@ if (S3Client) {
     if (u.username || u.password || u.search || u.hash) throw Error('Endpoint не должен содержать логин, пароль, параметры или #.');
     const cleanEndpoint = u.href.replace(/\/+$/, '');
     cfg = {endpoint: cleanEndpoint, region, accessKeyId, secretAccessKey, bucket};
+    clientBuildKey = '';
     client = new S3Client({
       region, endpoint: cfg.endpoint,
       forcePathStyle: settings.forcePathStyle,
@@ -1897,11 +2140,11 @@ if (S3Client) {
     try {
       makeClient();
       if ($('remember').checked) {
-        localStorage.setItem('tw-s3-config', JSON.stringify({
+        lsSet('tw-s3-config', JSON.stringify({
           endpoint: cfg.endpoint, region: cfg.region, bucket: cfg.bucket,
           access: cfg.accessKeyId, secret: cfg.secretAccessKey
         }));
-      } else localStorage.removeItem('tw-s3-config');
+      } else lsRemove('tw-s3-config');
 
       if (cfg.bucket) {
         setStatus('Проверка бакета…');
@@ -1929,7 +2172,7 @@ if (S3Client) {
   function renderSettings() {
     const panes = $('settingsPanes');
     const maskedKey = cfg?.accessKeyId ? cfg.accessKeyId.slice(0, 4) + '…' + cfg.accessKeyId.slice(-4) : '—';
-    const stored = !!localStorage.getItem('tw-s3-config');
+    const stored = !!lsGet('tw-s3-config');
     const isHttp = cfg?.endpoint?.startsWith('http://');
 
     panes.innerHTML = `
@@ -2004,6 +2247,12 @@ if (S3Client) {
               <option value="date" ${settings.defaultSortBy === 'date' ? 'selected' : ''}>По дате</option>
             </select>
           </div>
+          <div class="settings-row"><div>Направление сортировки</div>
+            <select id="setSortDir">
+              <option value="asc" ${settings.defaultSortDir === 'asc' ? 'selected' : ''}>По возрастанию</option>
+              <option value="desc" ${settings.defaultSortDir === 'desc' ? 'selected' : ''}>По убыванию</option>
+            </select>
+          </div>
           <div class="settings-row"><div>Подтверждать удаление</div>
             <input type="checkbox" id="setConfirm" ${settings.confirmDelete ? 'checked' : ''}>
           </div>
@@ -2054,6 +2303,9 @@ if (S3Client) {
           <h3>Диагностика</h3>
           <div class="settings-row"><div>Версия</div><span class="pill">${APP_VERSION}</span></div>
           <div class="settings-row"><div>Браузер</div><span class="pill" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(navigator.userAgent)}">${esc(navigator.userAgent.slice(0, 48))}…</span></div>
+          <div class="settings-row"><div>Проверка CORS/доступа</div>
+            <button type="button" class="ghost" id="setCorsTest">Проверить</button>
+          </div>
           <div class="settings-row"><div>Лог ошибок<div class="desc">Последние 50 записей</div></div>
             <button type="button" class="ghost" id="setExportLog">Экспорт</button>
           </div>
@@ -2073,7 +2325,8 @@ if (S3Client) {
       el.onchange = () => { const v = Math.max(min, Math.min(max, Number(el.value) || min)); el.value = v; saveSettings({[key]: v}); };
     };
     bindSel('Theme', 'theme'); bindSel('Density', 'density'); bindSel('Layout', 'defaultLayout');
-    bindCheck('Hidden', 'showHidden'); bindSel('Sort', 'defaultSortBy'); bindCheck('Confirm', 'confirmDelete');
+    bindCheck('Hidden', 'showHidden'); bindSel('Sort', 'defaultSortBy'); bindSel('SortDir', 'defaultSortDir');
+    bindCheck('Confirm', 'confirmDelete');
     bindNum('Auto', 'autoRefresh', 0, 300); bindCheck('Touch', 'touchOpenFolders');
     bindNum('Parallel', 'parallelUploads', 1, 4); bindNum('Timeout', 'requestTimeout', 5000, 120000);
     bindNum('Attempts', 'maxAttempts', 1, 5);
@@ -2082,7 +2335,7 @@ if (S3Client) {
 
     const pingBtn = $('setPing');
     if (pingBtn) pingBtn.onclick = async () => {
-      const out = $('pingResult'); out.textContent = '';
+      const out = $('pingResult'); out.textContent = ''; out.style.color = '';
       if (!client) { out.textContent = 'Нет подключения.'; return; }
       out.textContent = 'Проверка…';
       const t0 = performance.now();
@@ -2102,12 +2355,14 @@ if (S3Client) {
       $('settingsOverlay').classList.add('hidden'); unlock(); showConnect();
     };
     const forgetBtn = $('setForgetKeys');
-    if (forgetBtn) forgetBtn.onclick = () => { localStorage.removeItem('tw-s3-config'); toast('Сохранённые ключи удалены'); renderSettings(); };
+    if (forgetBtn) forgetBtn.onclick = () => { lsRemove('tw-s3-config'); toast('Сохранённые ключи удалены'); renderSettings(); };
     const exportBtn = $('setExportLog');
     if (exportBtn) exportBtn.onclick = () => {
       const txt = errorLog.map(e => `${e.t} [${e.where}] ${e.code || ''} ${e.msg}`).join('\n') || 'Ошибок нет.';
       const blob = new Blob([txt], {type: 'text/plain'});
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cloud-log.txt'; a.click();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'cloud-log.txt'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
     const clearTagsBtn = $('setClearTags');
     if (clearTagsBtn) clearTagsBtn.onclick = () => {
@@ -2132,6 +2387,8 @@ if (S3Client) {
     $('settingsOverlay').classList.remove('hidden'); lock();
   }
 
+  $('settingsBtn').addEventListener('click', () => openSettings('connection'));
+
   $('settingsTabs').addEventListener('click', e => {
     const b = e.target.closest('.settings-tab'); if (!b) return;
     document.querySelectorAll('#settingsTabs .settings-tab').forEach(x => x.classList.toggle('active', x === b));
@@ -2143,18 +2400,31 @@ if (S3Client) {
   $('settingsReset').onclick = async () => {
     if (!await modal({title: 'Сбросить настройки?', body: '<p>Все настройки интерфейса вернутся к значениям по умолчанию.</p>', confirmText: 'Сбросить', danger: true})) return;
     settings = {...DEFAULTS};
-    localStorage.setItem('cloud-settings', JSON.stringify(settings));
+    lsSet('cloud-settings', JSON.stringify(settings));
     applySettings(); renderSettings(); toast('Настройки сброшены');
   };
 
   /* ---------- Top-level controls ---------- */
-  $('settingsBtn').onclick = () => openSettings('connection');
   $('uploadBtn').onclick = () => $('fileInput').click();
   $('fileInput').onchange = async e => { await uploadFiles([...e.target.files]); e.target.value = ''; };
   $('newFolder').onclick = () => createFolder().catch(e => notify('Ошибка', explainS3Error(e, 'Не удалось создать папку')));
 
-  $('search').oninput = () => { if (currentBucket && activeView !== 'buckets') renderObjects(); };
-  $('sortSelect').onchange = () => { saveSettings({defaultSortBy: $('sortSelect').value}); if (currentBucket && activeView !== 'buckets') renderObjects(); };
+  let searchTimer = null;
+  $('search').oninput = () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { if (currentBucket && activeView !== 'buckets') renderObjects(); }, 120);
+  };
+  $('sortSelect').onchange = () => { if (currentBucket && activeView !== 'buckets') renderObjects(); };
+
+  function updateSortDirLabel() {
+    const el = $('sortDirLabel');
+    if (el) el.textContent = settings.defaultSortDir === 'desc' ? 'Z→A' : 'A→Z';
+  }
+  $('sortDirToggle').onclick = () => {
+    saveSettings({defaultSortDir: settings.defaultSortDir === 'desc' ? 'asc' : 'desc'});
+    updateSortDirLabel();
+    if (currentBucket && activeView !== 'buckets') renderObjects();
+  };
 
   function updateViewToggleLabel() {
     $('viewToggle').innerHTML = layout === 'list'
@@ -2169,6 +2439,7 @@ if (S3Client) {
   };
 
   $('bulkDownload').onclick = async () => {
+    if (selected.size > 5) toast('Браузер может запросить разрешение на множественные загрузки');
     for (const key of selected) {
       const o = objects.find(x => x.key === key);
       if (o && o.kind === 'file') { try { await downloadObject(o); } catch { toast('Ошибка скачивания'); } }
@@ -2212,6 +2483,7 @@ if (S3Client) {
           $('listing').innerHTML = '<div class="empty"><b>Избранное</b>Сначала откройте бакет, затем добавьте файлы в избранное.</div>';
         } else renderObjects();
       }
+      setupAutoRefresh();
     } catch (e) { await notify('Ошибка', e.message); }
   });
 
@@ -2238,6 +2510,7 @@ if (S3Client) {
   /* Boot S3 part */
   applySettings();
   $('sortSelect').value = settings.defaultSortBy;
+  updateSortDirLabel();
   updateViewToggleLabel();
 }
 </script>
