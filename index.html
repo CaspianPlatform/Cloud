@@ -6,7 +6,16 @@
 <style>
 :root{color-scheme:dark;--bg:#050506;--panel:#0d0d10;--panel2:#151519;--line:#29292f;--text:#f2f3f5;--muted:#92939d;--blue:#8ab4f8;--blue2:#263d5e;--red:#ff8c86;--green:#81c995;--radius:17px}
 *{box-sizing:border-box}html,body{min-height:100%;margin:0;touch-action:manipulation}body{background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}body.modal-open{overflow:hidden!important;overscroll-behavior:none}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:9px 13px;transition:.16s}button:hover{background:#222229;border-color:#42424b}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--blue);color:#07111d;border-color:transparent;font-weight:650}button.primary:hover{background:#a5c7ff}button.ghost{background:transparent}button.danger{color:var(--red)}button.iconbtn{width:36px;height:36px;padding:0;display:inline-grid;place-items:center;font-size:18px}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;background:#08080beF;backdrop-filter:blur(16px);z-index:4}.brand{font-size:20px;font-weight:750;letter-spacing:-.7px;white-space:nowrap}.brand span{color:var(--blue)}.search{margin-left:auto;max-width:560px;width:42%;position:relative}.search input{width:100%;border:1px solid var(--line);background:#151519;border-radius:12px;padding:10px 14px 10px 39px;color:var(--text);outline:none}.search:before{content:'⌕';position:absolute;left:14px;top:5px;font-size:22px;color:var(--muted)}main{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 68px)}aside{border-right:1px solid var(--line);padding:22px 13px}.nav{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;border-radius:11px;padding:12px 14px;color:var(--muted);margin:3px 0}.nav.active{background:#172337;color:var(--blue)}.nav .ico{width:20px;text-align:center;font-size:17px}.sidebottom{margin-top:24px;padding:12px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.content{padding:30px clamp(16px,4vw,54px);min-width:0}.heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading h1{font-size:25px;font-weight:600;letter-spacing:-.5px;margin:0}.status{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}.crumb{color:var(--muted);margin:15px 0 20px}.crumb button{border:0;background:none;padding:0;color:var(--blue);border-radius:0}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.toolbar .spacer{flex:1}.toolbar select,.field input,.field select{background:#08080a;border:1px solid #33333b;border-radius:10px;padding:9px 11px;color:var(--text);width:100%;outline:none}.toolbar select{width:auto}.muted{color:var(--muted)}.table{width:100%;border-collapse:collapse;margin-top:8px}.table th{text-align:left;color:var(--muted);font-weight:550;font-size:12px;border-bottom:1px solid var(--line);padding:12px 10px}.table td{border-bottom:1px solid #1b1b20;padding:12px 10px}.table tr:hover td{background:#0d0d11}.name{display:flex;align-items:center;gap:11px;min-width:0}.fileico{font-size:20px;width:26px;flex:none}.filename{overflow-wrap:anywhere}.right{text-align:right}.empty{text-align:center;padding:72px 20px;color:var(--muted);border:1px dashed #303038;border-radius:16px;margin-top:12px}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:11px;color:var(--muted)}.gridfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}.filecard{border:1px solid var(--line);border-radius:14px;background:#0d0d10;padding:14px;min-width:0;position:relative;cursor:pointer}.filecard:hover{border-color:#526b8b;background:#11151c}.filecard .bigico{font-size:34px;margin:10px 0 12px}.filecard .fname{overflow-wrap:anywhere;font-weight:550}.filecard .meta{font-size:11px;color:var(--muted);margin-top:5px}.filecard .pick{position:absolute;top:10px;right:10px}.filecard.selected{border-color:var(--blue);background:#111b2b}.notice{color:var(--muted);font-size:11px;margin-top:22px}.dropzone{border:1px dashed #46546a;border-radius:14px;padding:22px;text-align:center;color:var(--muted);margin:12px 0;display:none}.dropzone.show{display:block}.progresslist{display:grid;gap:8px;margin-top:12px}.progressitem{background:#111115;border:1px solid var(--line);border-radius:11px;padding:10px}.progresshead{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:7px}.progressbar{height:5px;background:#292930;border-radius:9px;overflow:hidden}.progressbar i{display:block;height:100%;width:0;background:var(--blue);transition:width .1s}.overlay{position:fixed;inset:0;background:#000c;backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20;overflow:auto;overscroll-behavior:contain}.overlay.hidden{display:none!important}.dialog{width:min(500px,100%);max-height:min(90dvh,850px);overflow:auto;background:#101014;border:1px solid #35353d;border-radius:19px;padding:22px;box-shadow:0 24px 90px #000b;overscroll-behavior:contain;animation:pop .16s ease-out}.dialog.wide{width:min(850px,100%)}@keyframes pop{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:none}}.dialog h2{font-size:19px;font-weight:650;margin:0 0 5px}.dialog p{color:var(--muted);margin:0 0 16px}.field{display:block;margin:10px 0}.field span{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}.field input:focus,.field select:focus{border-color:var(--blue)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.check{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:12px;margin:12px 0}.dialogfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;flex-wrap:wrap}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.error{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}.modalbody{color:var(--text)}.previewbox{background:#070709;border:1px solid var(--line);border-radius:12px;min-height:180px;max-height:65vh;display:grid;place-items:center;overflow:auto;padding:8px}.previewbox img,.previewbox video,.previewbox iframe{max-width:100%;max-height:62vh;border:0}.previewbox pre{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;max-height:60vh;overflow:auto;color:#ddd}.mobileonly{display:none}#fileInput{display:none}
-@media(max-width:760px){.top{padding:0 13px;gap:9px}.brand{font-size:18px}.search{width:auto;flex:1}.search input{padding:9px 9px 9px 32px}.top #settingsBtn{padding:8px 10px}main{grid-template-columns:1fr}aside{display:flex;gap:4px;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:7px 10px}.nav{white-space:nowrap;width:auto;padding:9px 11px;margin:0}.nav .ico{width:auto}.sidebottom{display:none}.content{padding:22px 14px}.heading h1{font-size:22px}.actions{width:100%;margin:10px 0 0}.actions button{flex:1}.table th:nth-child(3),.table td:nth-child(3){display:none}.table th:last-child,.table td:last-child{display:none}.formgrid{grid-template-columns:1fr}.dialog{padding:17px;border-radius:17px;max-height:calc(100dvh - 18px)}.overlay{padding:9px;align-items:flex-start}.gridfiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}.filecard{padding:11px}.toolbar select{max-width:130px}}
+@media(max-width:760px){
+.top{height:58px;padding:0 12px;gap:8px}.brand{font-size:18px}.search{width:auto;flex:1;max-width:none}.search input{padding:9px 9px 9px 32px;font-size:13px}.top #settingsBtn{padding:7px 9px}
+main{display:block;min-height:calc(100dvh - 58px)}
+aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible;border:0;border-top:1px solid #303039;background:rgba(12,12,16,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.nav{min-width:0;width:100%;height:48px;margin:0;padding:5px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border:0;border-radius:10px;background:transparent;color:#92939d;font-size:10px;line-height:1.2;white-space:nowrap}
+.nav .ico{width:auto;font-size:19px;line-height:1.1}.nav.active{background:#172337;color:var(--blue)}.nav:active{transform:scale(.97)}.sidebottom{display:none}
+.content{padding:19px 13px calc(88px + env(safe-area-inset-bottom));}.heading{align-items:center}.heading h1{font-size:21px}.actions{width:100%;margin:10px 0 0}.actions button{flex:1;min-height:42px}.table th:nth-child(3),.table td:nth-child(3){display:none}.table th:last-child,.table td:last-child{display:none}.formgrid{grid-template-columns:1fr}.dialog{padding:17px;border-radius:17px;max-height:calc(100dvh - 18px)}.overlay{padding:9px;align-items:flex-start}.gridfiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}.filecard{padding:11px}.toolbar select{max-width:130px}
+}
+@media(max-width:380px){.brand{font-size:16px}.search input{font-size:12px}.nav{font-size:9px}.nav .ico{font-size:18px}.content{padding-left:11px;padding-right:11px}}
+
 @media(max-height:700px){.overlay{align-items:flex-start;padding:8px}.dialog{padding:15px;max-height:calc(100dvh - 16px)}.dialog p{margin-bottom:10px}.field{margin:7px 0}.dialogfoot{margin-top:12px}}
 
 /* xAdmin visual language — login / S3 connection window only */
@@ -138,6 +147,80 @@ body:has(#connectOverlay:not(.hidden)){
   #connectOverlay .dialog .dialogfoot{margin-top:6px}
 }
 
+
+
+/* xAdmin system-wide visual language for Cloud */
+:root{
+ --bg:#0a0a0a;--panel:#141414;--panel2:#1f1f1f;--line:#333;
+ --text:#e8e8e8;--muted:#888;--blue:#4a9eff;--blue2:#243b52;
+ --red:#e74c3c;--green:#2ecc71;--radius:12px;
+ color-scheme:dark;
+}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.top{height:60px;padding:12px 16px;gap:14px;background:var(--panel);border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand{font-size:16px;font-weight:600;letter-spacing:0;color:#fff}
+.brand span{color:var(--blue)}
+.search input{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:#fff}
+.search input:focus{border-color:var(--blue)}
+main{grid-template-columns:220px minmax(0,1fr);background:var(--bg)}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12px}
+.nav{border:1px solid transparent;border-radius:8px;color:var(--muted);font-weight:550;padding:11px 12px;margin:2px 0}
+.nav.active{background:rgba(74,158,255,.13);border-color:rgba(74,158,255,.32);color:var(--blue)}
+.nav .ico{font-size:16px}
+.sidebottom{border-top:1px solid var(--line);color:var(--muted)}
+.content{padding:24px clamp(16px,3vw,36px);background:var(--bg)}
+.heading h1{font-size:20px;font-weight:700;letter-spacing:0;color:#fff}
+.status{font-size:12px;padding:6px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);font-weight:600}
+button{border:0;border-radius:8px;background:var(--panel2);color:#fff;font-weight:600;transition:background .18s,border-color .18s,transform .12s}
+button:hover{background:#2a2a2a;border-color:var(--blue)}
+button:active{transform:scale(.97)}
+button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+button.primary:hover{background:#3b8edb}
+button.ghost{background:var(--panel2);border:1px solid var(--line);color:#eee}
+button.ghost:hover{border-color:var(--blue)}
+button.danger{background:rgba(231,76,60,.13);border:1px solid rgba(231,76,60,.45);color:#ff766b}
+button.iconbtn{border-radius:8px}
+.crumb{color:var(--muted);font-size:13px}
+.crumb button{background:transparent;color:var(--blue);font-weight:600}
+.toolbar select,.field input,.field select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:#fff}
+.toolbar select:focus,.field input:focus,.field select:focus{border-color:var(--blue)}
+.table{border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.table th{background:#191919;color:var(--muted);font-weight:650;border-bottom:1px solid var(--line)}
+.table td{border-bottom:1px solid #292929}
+.table tr:last-child td{border-bottom:0}
+.table tr:hover td{background:#1b1b1b}
+.filecard{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.filecard:hover{background:#191919;border-color:var(--blue)}
+.filecard.selected{background:rgba(74,158,255,.10);border-color:var(--blue)}
+.filecard .bigico{color:var(--blue)}
+.empty{background:var(--panel);border:1px dashed #444;border-radius:10px}
+.empty b{color:#fff}
+.pill{border-radius:8px}
+.dropzone{border-color:var(--blue);border-radius:8px;background:rgba(74,158,255,.06)}
+.progressitem{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.progressbar{background:#333}
+.progressbar i{background:var(--blue)}
+.dialog{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.dialog h2{font-size:17px;font-weight:700;color:#fff}
+.dialog p{color:var(--muted)}
+.field span{color:var(--muted);font-weight:600}
+.dialogfoot button{border-radius:8px;font-weight:600}
+.overlay{background:rgba(0,0,0,.7);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.notice{color:var(--muted)}
+#connectOverlay .dialog{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+@media(max-width:760px){
+ .top{height:58px;padding:10px 12px;gap:8px}
+ main{min-height:calc(100dvh - 58px)}
+ aside{background:rgba(20,20,20,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
+ .nav{border-radius:8px}
+ .nav.active{background:rgba(74,158,255,.15);border-color:rgba(74,158,255,.25)}
+ .content{padding:18px 13px calc(88px + env(safe-area-inset-bottom))}
+ .heading h1{font-size:19px}
+ .actions button{min-height:42px}
+ .table{border:1px solid var(--line)}
+ .filecard{border-radius:9px}
+}
+
 </style>
 </head>
 <body>
@@ -191,7 +274,28 @@ async function deleteKeys(keys){for(let i=0;i<keys.length;i+=1000){await client.
 async function deleteObject(o){if(!await askDelete('Удалить объект?',o.kind==='folder'?'Будут удалены все объекты внутри папки. Это действие необратимо.':'Файл будет безвозвратно удалён.'))return;if(o.kind==='folder'){let token,keys=[];do{const r=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:o.key,ContinuationToken:token}));keys.push(...(r.Contents||[]).map(x=>x.Key));token=r.IsTruncated?r.NextContinuationToken:null;}while(token);await deleteKeys(keys);}else await deleteKeys([o.key]);await refreshObjects();}
 async function createFolder(){if(!currentBucket)return notify('Нет бакета','Сначала откройте бакет.');const v=await modal({title:'Новая папка',fields:[{label:'Название папки',placeholder:'Новая папка',required:true}],confirmText:'Создать'});if(v&&v[0].trim()){const n=v[0].trim().replace(/^\/+|\/+$/g,'');await client.send(new PutObjectCommand({Bucket:currentBucket,Key:prefix+n+'/',Body:''}));await refreshObjects();}}
 function progressItem(name){const el=document.createElement('div');el.className='progressitem';el.innerHTML=`<div class="progresshead"><span>${esc(name)}</span><span class="pct">Подготовка…</span></div><div class="progressbar"><i></i></div>`;$('progresslist').prepend(el);return(p,t)=>{el.querySelector('i').style.width=p+'%';el.querySelector('.pct').textContent=t||p+'%';};}
-async function uploadFiles(files){if(!currentBucket)return notify('Нет бакета','Сначала откройте бакет.');for(const f of files){const update=progressItem(f.name);try{const cmd=new PutObjectCommand({Bucket:currentBucket,Key:prefix+f.name,ContentType:f.type||'application/octet-stream',Body:f});const url=await getSignedUrl(client,cmd,{expiresIn:900});await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open('PUT',url);if(f.type)xhr.setRequestHeader('Content-Type',f.type);xhr.upload.onprogress=e=>{if(e.lengthComputable)update(Math.round(e.loaded/e.total*100));};xhr.onload=()=>xhr.status>=200&&xhr.status<300?resolve():reject(new Error(`HTTP ${xhr.status}: ${xhr.responseText.slice(0,160)}`));xhr.onerror=()=>reject(new Error('Ошибка сети или CORS'));xhr.onabort=()=>reject(new Error('Загрузка отменена'));xhr.send(f);});update(100,'Готово');}catch(e){update(0,'Ошибка: '+(e.message||e));}}await refreshObjects();}
+async function uploadFiles(files){
+ if(!currentBucket)return notify('Нет бакета','Сначала откройте бакет.');
+ for(const f of files){
+  const update=progressItem(f.name);
+  try{
+   const contentType=f.type||'application/octet-stream';
+   // Body не включаем в команду подписи: файл передаётся отдельно через XHR.
+   const cmd=new PutObjectCommand({Bucket:currentBucket,Key:prefix+f.name,ContentType:contentType});
+   const url=await getSignedUrl(client,cmd,{expiresIn:900});
+   await new Promise((resolve,reject)=>{
+    const xhr=new XMLHttpRequest();xhr.open('PUT',url);xhr.setRequestHeader('Content-Type',contentType);
+    xhr.upload.onprogress=e=>{if(e.lengthComputable)update(Math.round(e.loaded/e.total*100));};
+    xhr.onload=()=>xhr.status>=200&&xhr.status<300?resolve():reject(new Error(`HTTP ${xhr.status}${xhr.statusText?` ${xhr.statusText}`:''}: ${(xhr.responseText||'').slice(0,160)}`));
+    xhr.onerror=()=>reject(new Error('Ошибка сети или CORS. Проверьте CORS для PUT и заголовка Content-Type.'));
+    xhr.onabort=()=>reject(new Error('Загрузка отменена'));
+    xhr.send(f);
+   });
+   update(100,'Готово');
+  }catch(e){update(0,'Ошибка: '+(e.message||e));}
+ }
+ await refreshObjects();
+}
 $('connectForm').addEventListener('submit',async e=>{e.preventDefault();setError('');$('connectSubmit').disabled=true;$('connectSubmit').textContent='Подключение…';try{makeClient();if($('remember').checked)localStorage.setItem('tw-s3-config',JSON.stringify({endpoint:cfg.endpoint,region:cfg.region,bucket:cfg.bucket,access:cfg.accessKeyId,secret:cfg.secretAccessKey}));else localStorage.removeItem('tw-s3-config');if(cfg.bucket){setStatus('Проверка бакета…');try{await openBucket(cfg.bucket);}catch(err){throw new Error(explainS3Error(err,'Не удалось открыть бакет «'+cfg.bucket+'»'));}hideConnect();}else{await refreshBuckets();hideConnect();}}catch(err){setStatus('Ошибка');setError(err?.message||err?.name||String(err));}finally{$('connectSubmit').disabled=false;$('connectSubmit').textContent='Подключиться';}});
 $('settingsBtn').onclick=showConnect;$('cancelConnect').onclick=hideConnect;$('uploadBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{await uploadFiles([...e.target.files]);e.target.value='';};$('newFolder').onclick=createFolder;$('search').oninput=()=>{if(currentBucket)renderObjects()};$('sortSelect').onchange=()=>{if(currentBucket)renderObjects()};$('viewToggle').onclick=()=>{layout=layout==='list'?'grid':'list';$('viewToggle').textContent=layout==='list'?'▦ Сетка':'▤ Список';if(currentBucket)renderObjects()};$('bulkDownload').onclick=async()=>{for(const key of selected){const o=objects.find(x=>x.key===key);if(o&&o.kind==='file')await downloadObject(o);}};$('bulkDelete').onclick=async()=>{if(!selected.size)return;if(!await askDelete('Удалить выбранное?',`Будет удалено объектов: ${selected.size}. Папки удаляются вместе с содержимым.`))return;let keys=[];for(const k of selected){const o=objects.find(x=>x.key===k);if(o?.kind==='folder'){let token;do{const r=await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:k,ContinuationToken:token}));keys.push(...(r.Contents||[]).map(x=>x.Key));token=r.IsTruncated?r.NextContinuationToken:null;}while(token);}else keys.push(k);}await deleteKeys([...new Set(keys)]);await refreshObjects();};$('clearSelection').onclick=()=>{selected.clear();renderObjects()};
 document.querySelectorAll('.nav').forEach(b=>b.onclick=async()=>{if(!client)return showConnect();activeView=b.dataset.view;setNav();if(activeView==='buckets')await refreshBuckets();else if(activeView==='files'){if(currentBucket)await refreshObjects();else await refreshBuckets();}else{if(!currentBucket){await refreshBuckets();return;}renderObjects();}});
