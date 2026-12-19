@@ -352,7 +352,7 @@ html[data-theme="light"] .player-btn{color:#111}
 #playerToast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);color:#fff;font-size:15px;font-weight:700;padding:12px 18px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
 #playerToast.show{opacity:1}
 
-/* Очередь в плеере */
+/* Очередь */
 .queue-panel{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;display:none;flex-direction:column;background:rgba(10,10,10,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px;padding:10px 8px 8px;overflow:hidden}
 html[data-theme="light"] .queue-panel{background:rgba(255,255,255,.97)}
 .queue-panel.show{display:flex}
@@ -431,7 +431,7 @@ html[data-theme="light"] .audiorow-cover{color:rgba(0,0,0,.55);background:linear
 .audiolist-empty{text-align:center;padding:64px 20px;color:var(--muted)}
 .audiolist-empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}
 
-/* Mini player — опущен на 3px (87/85) */
+/* Mini player — 87/85 */
 .mini-player{position:fixed;left:10px;right:10px;bottom:calc(87px + env(safe-area-inset-bottom));z-index:16;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:16px;background:rgba(22,22,22,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.5);overflow:hidden}
 html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
 .mini-cover{width:44px;height:44px;border-radius:10px;flex:none;overflow:hidden;background:var(--panel2);display:grid;place-items:center;color:var(--muted)}
@@ -1061,7 +1061,7 @@ try {
 if (S3Client) {
   const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-  const APP_VERSION = '2.2.0';
+  const APP_VERSION = '2.3.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -1082,6 +1082,21 @@ if (S3Client) {
   const itunesQueue = [];
   let itunesBusy = false;
   let itunesLastAt = 0;
+
+  const tagQueue = [];
+  let tagBusy = 0;
+  const TAG_PARALLEL = 2;
+  function enqueueEnsureTags(o) {
+    tagQueue.push(o);
+    drainTagQueue();
+  }
+  function drainTagQueue() {
+    while (tagBusy < TAG_PARALLEL && tagQueue.length) {
+      const o = tagQueue.shift();
+      tagBusy++;
+      ensureTags(o).finally(() => { tagBusy--; drainTagQueue(); });
+    }
+  }
 
   const DEFAULTS = {
     theme: 'dark', density: 'normal', defaultLayout: 'list',
@@ -1377,31 +1392,6 @@ if (S3Client) {
     if (coverBlob) out._coverBlob = coverBlob;
     return out;
   }
-  function blobToDataURL(blob) {
-    return new Promise((res, rej) => {
-      const fr = new FileReader();
-      fr.onload = () => res(fr.result);
-      fr.onerror = rej;
-      fr.readAsDataURL(blob);
-    });
-  }
-  function resizeImageToDataUrl(url, size = 256) {
-    return new Promise(resolve => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        try {
-          const c = document.createElement('canvas');
-          c.width = c.height = size;
-          const ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0, size, size);
-          resolve(c.toDataURL('image/png'));
-        } catch { resolve(''); }
-      };
-      img.onerror = () => resolve('');
-      img.src = url;
-    });
-  }
   async function signed(o, expires = 3600) {
     return getSignedUrl(client, new GetObjectCommand({Bucket: currentBucket, Key: o.key}), {expiresIn: expires});
   }
@@ -1413,39 +1403,35 @@ if (S3Client) {
     try {
       const url = await signed(object, 300);
       let tags = null;
+
+      // 1) один Range 256 КБ
       try {
-        const headRes = await fetch(url, {headers: {Range: 'bytes=0-9'}});
-        if (headRes.ok) {
-          const head = new Uint8Array(await headRes.arrayBuffer());
-          if (head.length >= 10 && head[0] === 0x49 && head[1] === 0x44 && head[2] === 0x33) {
-            const tagSize = ((head[6] & 0x7f) << 21) | ((head[7] & 0x7f) << 14) | ((head[8] & 0x7f) << 7) | (head[9] & 0x7f);
-            const end = Math.min(10 + tagSize, (object.Size || 0) - 1);
-            const bodyRes = await fetch(url, {headers: {Range: `bytes=0-${end}`}});
-            if (bodyRes.ok) tags = readID3FromBytes(new Uint8Array(await bodyRes.arrayBuffer()));
+        const res = await fetch(url, {headers: {Range: 'bytes=0-262143'}});
+        if (res.ok) {
+          const bytes = new Uint8Array(await res.arrayBuffer());
+          if (bytes.length >= 10 && bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) {
+            const tagSize = ((bytes[6] & 0x7f) << 21) | ((bytes[7] & 0x7f) << 14) | ((bytes[8] & 0x7f) << 7) | (bytes[9] & 0x7f);
+            if (10 + tagSize > bytes.length && (object.Size || 0) > bytes.length) {
+              const end = Math.min(10 + tagSize, (object.Size || 0) - 1);
+              const res2 = await fetch(url, {headers: {Range: `bytes=0-${end}`}});
+              if (res2.ok) tags = readID3FromBytes(new Uint8Array(await res2.arrayBuffer()));
+            } else {
+              tags = readID3FromBytes(bytes);
+            }
           }
         }
       } catch {}
-      if (!tags) {
-        try {
-          const res = await fetch(url, {headers: {Range: 'bytes=0-262143'}});
-          if (res.ok) tags = readID3FromBytes(new Uint8Array(await res.arrayBuffer()));
-        } catch {}
-      }
+
+      // 2) маленький файл — целиком
       if (!tags && (object.Size || 0) < 15 * 1024 * 1024) {
         try {
           const res = await fetch(url);
           if (res.ok) tags = readID3FromBytes(new Uint8Array(await res.arrayBuffer()));
         } catch {}
       }
+
       if (tags) {
-        if (tags._coverBlob) {
-          tags.coverUrl = URL.createObjectURL(tags._coverBlob);
-          try {
-            const small = await resizeImageToDataUrl(tags.coverUrl, 256);
-            if (small) tags.coverDataUrl = small;
-            else tags.coverDataUrl = await blobToDataURL(tags._coverBlob);
-          } catch {}
-        }
+        if (tags._coverBlob) tags.coverUrl = URL.createObjectURL(tags._coverBlob);
         tagCache.set(cacheKey, tags);
         return tags;
       }
@@ -1550,7 +1536,7 @@ if (S3Client) {
           album: hit.collectionName || '',
           year: hit.releaseDate ? hit.releaseDate.slice(0, 4) : '',
           genre: hit.primaryGenreName || '',
-          coverUrl: (hit.artworkUrl100 || '').replace('100x100', '256x256') || '',
+          coverUrl: (hit.artworkUrl100 || '').replace('100x100', '512x512') || '',
           durationMs: hit.trackTimeMillis || 0
         };
         itunesCache.set(key, out);
@@ -1586,12 +1572,6 @@ if (S3Client) {
             durationMs: hit.durationMs || 0,
             _fromItunes: true
           };
-          if (!tags.coverDataUrl && hit.coverUrl) {
-            try {
-              const small = await resizeImageToDataUrl(hit.coverUrl, 256);
-              if (small) tags.coverDataUrl = small;
-            } catch {}
-          }
         }
       }
       if (tags) {
@@ -1870,7 +1850,7 @@ if (S3Client) {
 
     rows.forEach(o => {
       const name = o.key.split('/').pop();
-      if (o.kind === 'file' && isAudio(name) && settings.readTags) ensureTags(o);
+      if (o.kind === 'file' && isAudio(name) && settings.readTags) enqueueEnsureTags(o);
     });
   }
 
@@ -1884,6 +1864,14 @@ if (S3Client) {
   let audioSortMode = 'name';
   let audioSortDir = 'asc';
   let localAudioSearch = '';
+
+  function updateAudioCurrentRow() {
+    const cur = player.currentKey && player.currentKey();
+    document.querySelectorAll('.audiorow').forEach(row => {
+      const isCur = row.dataset.key === cur;
+      row.classList.toggle('current', isCur);
+    });
+  }
 
   async function loadAudioLibrary(force = false) {
     if (!currentBucket) return;
@@ -2101,10 +2089,10 @@ if (S3Client) {
         const row = e.target;
         const key = row.dataset.key;
         const o = audioLibrary.find(x => x.key === key);
-        if (o) ensureTags(o);
+        if (o) enqueueEnsureTags(o);
         audioLibObserver.unobserve(row);
       }
-    }, {rootMargin: '200px'});
+    }, {rootMargin: '80px'});
     $('listing').querySelectorAll('.audiorow').forEach(r => audioLibObserver.observe(r));
   }
 
@@ -2200,6 +2188,8 @@ if (S3Client) {
     const ICON_PLAY = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8.5 5.5v13a1.5 1.5 0 0 0 2.3 1.25l9.5-6.5a1.5 1.5 0 0 0 0-2.5l-9.5-6.5A1.5 1.5 0 0 0 8.5 5.5Z"/></svg>';
     const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M9 6v12M15 6v12"/></svg>';
     const FADE_MS = 250;
+
+    let _placeholderArtCache = null;
 
     function setError(msg) { errEl.textContent = msg || ''; }
     function buzz(ms = 8) { if (navigator.vibrate) try { navigator.vibrate(ms); } catch {} }
@@ -2311,6 +2301,7 @@ if (S3Client) {
     }
 
     async function makePlaceholderArtwork() {
+      if (_placeholderArtCache) return _placeholderArtCache;
       const S = 512;
       const c = document.createElement('canvas');
       c.width = c.height = S;
@@ -2323,8 +2314,9 @@ if (S3Client) {
       const noteSize = S * 0.34;
       const offset = (S - noteSize) / 2;
       const s = v => offset + v / 24 * noteSize;
+      const r = v => v / 24 * noteSize;
       ctx.strokeStyle = '#7a7a7a';
-      ctx.lineWidth = Math.max(6, noteSize * 0.05);
+      ctx.lineWidth = Math.max(3, noteSize * 0.022);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -2333,9 +2325,10 @@ if (S3Client) {
       ctx.lineTo(s(21), s(3));
       ctx.lineTo(s(21), s(16));
       ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(s(6), s(18), s(3), s(3), 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(s(18), s(16), s(3), s(3), 0, 0, Math.PI * 2); ctx.stroke();
-      return c.toDataURL('image/png');
+      ctx.beginPath(); ctx.ellipse(s(6), s(18), r(3), r(2.4), 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(s(18), s(16), r(3), r(2.4), 0, 0, Math.PI * 2); ctx.stroke();
+      _placeholderArtCache = c.toDataURL('image/png');
+      return _placeholderArtCache;
     }
 
     function setMeta(o, tags) {
@@ -2364,19 +2357,17 @@ if (S3Client) {
         showPlaceholder();
         miniCover.innerHTML = svgIcon('audio');
       }
-      return {title, artist, album: tags?.album || '', coverUrl: tags?.coverUrl || '', coverDataUrl: tags?.coverDataUrl || ''};
+      return {title, artist, album: tags?.album || '', coverUrl: tags?.coverUrl || ''};
     }
 
     async function updateMediaSession(meta) {
       if (!('mediaSession' in navigator)) return;
       try {
         let artwork = [];
-        if (meta.coverDataUrl) {
-          artwork = [{src: meta.coverDataUrl, sizes: '256x256', type: 'image/png'}];
-        } else if (meta.coverUrl && /^https:\/\//i.test(meta.coverUrl)) {
-          artwork = [{src: meta.coverUrl, sizes: '256x256', type: 'image/jpeg'}];
+        if (meta.coverUrl && /^https:\/\//i.test(meta.coverUrl)) {
+          artwork = [{src: meta.coverUrl, sizes: '512x512', type: 'image/jpeg'}];
         } else if (meta.coverUrl && meta.coverUrl.startsWith('blob:')) {
-          artwork = [{src: meta.coverUrl, sizes: '256x256', type: 'image/jpeg'}];
+          artwork = [{src: meta.coverUrl, sizes: '512x512', type: 'image/jpeg'}];
         }
         if (!artwork.length) {
           const dataUrl = await makePlaceholderArtwork();
@@ -2526,12 +2517,6 @@ if (S3Client) {
             durationMs: hit.durationMs || 0,
             _fromItunes: true
           };
-          if (!tags.coverDataUrl && hit.coverUrl) {
-            try {
-              const small = await resizeImageToDataUrl(hit.coverUrl, 256);
-              if (small) tags.coverDataUrl = small;
-            } catch {}
-          }
         }
       }
       if (tags) tagCache.set(cacheKey, tags);
@@ -2569,7 +2554,7 @@ if (S3Client) {
       bindMediaSessionActions();
       if (!sameTrack) await load(o, null, true);
       else setPlayIcon(!audio.paused);
-      if (activeView === 'player') renderAudioLibrary();
+      if (activeView === 'player') updateAudioCurrentRow();
       renderQueue();
     }
 
@@ -2610,7 +2595,7 @@ if (S3Client) {
       if (n < 0) return;
       index = n;
       await load(queue[index], null, true);
-      if (activeView === 'player') renderAudioLibrary();
+      if (activeView === 'player') updateAudioCurrentRow();
     }
     async function prev() {
       if (!queue.length) return;
@@ -2619,7 +2604,7 @@ if (S3Client) {
       if (n < 0) return;
       index = n;
       await load(queue[index], null, true);
-      if (activeView === 'player') renderAudioLibrary();
+      if (activeView === 'player') updateAudioCurrentRow();
     }
 
     function updateBuffer() {
@@ -2702,7 +2687,7 @@ if (S3Client) {
       if (favorites.has(favKey)) favorites.delete(favKey); else favorites.add(favKey);
       lsSet('cloud-favorites', JSON.stringify([...favorites]));
       updateLike();
-      if (activeView === 'player') renderAudioLibrary();
+      if (activeView === 'player') updateAudioCurrentRow();
       buzz(8);
       toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
     }
@@ -2737,7 +2722,7 @@ if (S3Client) {
         ov.classList.remove('hidden');
         mini.classList.add('hidden');
         lock();
-        if (activeView === 'player') renderAudioLibrary();
+        if (activeView === 'player') updateAudioCurrentRow();
       }
     };
 
@@ -2896,7 +2881,7 @@ if (S3Client) {
         if (act === 'favorite') {
           favorites.has(favKey) ? favorites.delete(favKey) : favorites.add(favKey);
           lsSet('cloud-favorites', JSON.stringify([...favorites]));
-          if (activeView === 'player') renderAudioLibrary();
+          if (activeView === 'player') updateAudioCurrentRow();
           else renderObjects();
           toast(favorites.has(favKey) ? 'Добавлено в избранное' : 'Удалено из избранного');
         }
