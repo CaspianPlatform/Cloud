@@ -585,12 +585,15 @@ body[data-view="player"] .content,
 body[data-view="photos"] .content{padding-top:18px}
 
 @media(max-width:520px){
-  .photo-filters{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px;width:100%;max-width:100%;}
-  .photo-filters>*{min-width:0;max-width:100%;}
-  .photo-filters label,.photo-filters select,.photo-filters input[type="date"],.photo-filters input[type="number"]{width:100%;min-width:0;max-width:100%;}
-  .photo-filters input[type="date"]{display:block;font-size:12px;padding:7px 8px;}
-  .photo-filters .pf-toggle{justify-self:start;min-height:34px;}
-  .photo-filters #pfReset{margin-top:0;}
+  .photo-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:10px;width:100%;max-width:100%;min-width:0;overflow:visible;}
+  .photo-filters>*{box-sizing:border-box;min-width:0!important;max-width:100%!important;width:100%;}
+  .photo-filters label{display:flex;flex-direction:column;gap:4px;min-width:0!important;max-width:100%!important;width:100%;overflow:visible;}
+  .photo-filters select,.photo-filters input[type="date"],.photo-filters input[type="number"]{display:block;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:42px;min-height:42px;margin:0;padding:8px 10px;font-size:14px;}
+  .photo-filters input[type="date"]{appearance:none;-webkit-appearance:none;min-inline-size:0;inline-size:100%;}
+  .photo-filters input[type="date"]::-webkit-date-and-time-value{text-align:left;min-width:0;}
+  .photo-filters input[type="date"]::-webkit-calendar-picker-indicator{margin:0 0 0 4px;opacity:.8;}
+  .photo-filters .pf-toggle{display:flex;flex-direction:row;align-items:center;justify-self:start;min-height:36px;width:100%;white-space:normal;}
+  .photo-filters #pfReset{justify-self:start;width:auto;min-height:38px;margin-top:0;}
   .photo-bulkbar{gap:6px;padding:8px}
   .photo-bulk-count{width:100%}
   .photo-bulk-actions{flex:1 1 100%;justify-content:stretch}
@@ -702,26 +705,33 @@ main,.content,#listing{min-width:0;max-width:100%;}
   .table{display:block;width:100%;table-layout:auto;overflow:visible;border-radius:10px;}
   .table thead{display:none;}
   .table tbody{display:block;width:100%;}
-  .table tbody tr{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(82px,104px) 36px;align-items:center;gap:7px;width:100%;padding:8px 7px;border-bottom:1px solid var(--line);}
+  .table tbody tr{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(76px,92px) 42px;align-items:center;gap:8px;width:100%;padding:9px 8px;border-bottom:1px solid var(--line);}
   .table tbody tr:last-child{border-bottom:0;}
   .table tbody td{display:block;min-width:0;padding:7px 2px;border:0;overflow-wrap:normal;word-break:normal;}
   .table tbody td:nth-child(1){grid-column:1;}
   .table tbody td:nth-child(2){grid-column:2;}
   .table tbody td:nth-child(3){display:none;}
-  .table tbody td:nth-child(4){grid-column:3;font-size:11px;line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:normal;white-space:nowrap;}
+  .table tbody td:nth-child(4){grid-column:3;font-size:11px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:normal;white-space:nowrap;min-width:0;}
   .table tbody td.mobile-date span{display:block;}
-  .table tbody td:nth-child(5){grid-column:4;display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .table tbody td:nth-child(5){grid-column:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;padding:4px 0;}
   .table .name{gap:7px;}
   .table .fileico{width:22px;font-size:18px;}
   .table .filename{font-size:13px;line-height:1.35;overflow-wrap:anywhere;}
-  .table td.right .iconbtn{width:32px;height:32px;margin:0!important;}
+  .table td.right .iconbtn{width:38px;height:38px;min-width:38px;margin:0!important;border-radius:10px;}
   .content{padding-bottom:calc(94px + env(safe-area-inset-bottom));}
   body[data-view="player"] .content{padding-bottom:calc(104px + env(safe-area-inset-bottom));}
-  .photo-header{margin-bottom:10px;}
-  .photo-search{margin-bottom:10px;}
-  .photo-toolbar{margin-bottom:8px;}
+  .photo-header{margin-bottom:8px;}
+  .photo-search{margin-bottom:8px;}
+  .photo-toolbar{margin-bottom:7px;}
   .photo-grid{gap:7px;}
   .photo-tile{min-height:0;}
+  .content{padding-top:14px;}
+  .crumb{margin:9px 0 12px;}
+  .heading{gap:8px;}
+  .heading h1{line-height:1.25;}
+  .actions{gap:7px;margin-top:7px;}
+  .actions button{min-height:40px;padding:8px 10px;}
+  .toolbar{margin-bottom:9px;}
 
 }
 
@@ -2984,43 +2994,58 @@ if (S3Client) {
     async function makeVideoMiniThumb(o) {
       const key = currentBucket + '/' + o.key;
       if (photoThumbCache.has(key)) return photoThumbCache.get(key);
-      let objectUrl = '';
+      let video = null;
       try {
         const url = await getMediaUrl(o);
-        const video = document.createElement('video');
+        video = document.createElement('video');
         video.muted = true;
+        video.defaultMuted = true;
         video.playsInline = true;
-        video.preload = 'metadata';
+        video.preload = 'auto';
         video.crossOrigin = 'anonymous';
         video.src = url;
-        await new Promise((resolve, reject) => {
-          const timer = setTimeout(() => reject(new Error('video thumbnail timeout')), 9000);
-          video.addEventListener('loadeddata', () => { clearTimeout(timer); resolve(); }, {once:true});
-          video.addEventListener('error', () => { clearTimeout(timer); reject(new Error('video thumbnail unavailable')); }, {once:true});
-          video.load();
+        const waitFor = (eventName, timeout = 10000) => new Promise((resolve, reject) => {
+          if (eventName === 'loadeddata' && video.readyState >= 2) return resolve();
+          const timer = setTimeout(() => { cleanup(); reject(new Error('video thumbnail timeout')); }, timeout);
+          const done = () => { cleanup(); resolve(); };
+          const fail = () => { cleanup(); reject(new Error('video thumbnail unavailable')); };
+          const cleanup = () => {
+            clearTimeout(timer);
+            video.removeEventListener(eventName, done);
+            video.removeEventListener('error', fail);
+          };
+          video.addEventListener(eventName, done, {once:true});
+          video.addEventListener('error', fail, {once:true});
         });
-        try { video.currentTime = Math.min(0.5, Math.max(0, (video.duration || 1) * 0.08)); } catch {}
-        await new Promise(resolve => {
-          if (video.readyState >= 2 && video.currentTime > 0) return resolve();
-          video.addEventListener('seeked', resolve, {once:true});
-          setTimeout(resolve, 1200);
-        });
+        await waitFor('loadedmetadata');
+        const duration = Number.isFinite(video.duration) ? video.duration : 0;
+        const target = duration > 0.2 ? Math.min(1, duration * 0.12) : 0;
+        if (target > 0) {
+          const seeked = waitFor('seeked', 3500).catch(() => {});
+          try { video.currentTime = target; } catch {}
+          await seeked;
+        }
+        if (video.readyState < 2) await waitFor('loadeddata', 5000);
+        const width = video.videoWidth || 320;
+        const height = video.videoHeight || 180;
+        const maxEdge = 320;
+        const ratio = Math.min(1, maxEdge / Math.max(width, height));
         const canvas = document.createElement('canvas');
-        const ratio = Math.min(1, 180 / Math.max(video.videoWidth || 1, video.videoHeight || 1));
-        canvas.width = Math.max(1, Math.round((video.videoWidth || 160) * ratio));
-        canvas.height = Math.max(1, Math.round((video.videoHeight || 90) * ratio));
-        const ctx = canvas.getContext('2d');
+        canvas.width = Math.max(1, Math.round(width * ratio));
+        canvas.height = Math.max(1, Math.round(height * ratio));
+        const ctx = canvas.getContext('2d', {alpha:false});
+        if (!ctx) throw new Error('canvas unavailable');
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const data = canvas.toDataURL('image/jpeg', .82);
+        const data = canvas.toDataURL('image/jpeg', 0.88);
+        if (!data || data === 'data:,') throw new Error('empty video frame');
         photoThumbCache.set(key, data);
-        video.pause();
-        video.removeAttribute('src');
-        video.load();
         return data;
       } catch {
         return '';
       } finally {
-        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        if (video) {
+          try { video.pause(); video.removeAttribute('src'); video.load(); } catch {}
+        }
       }
     }
 
