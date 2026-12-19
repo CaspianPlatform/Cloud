@@ -450,7 +450,93 @@ html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
 .mini-btn.primary.is-play #miniPlayIcon path{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .mini-btn.primary.is-pause #miniPlayIcon path{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 
-/* Прячем лишнее во вкладке «Плеер» */
+/* ===== Photos (и видео) ===== */
+.photo-header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.photo-header h1{font-size:24px;font-weight:800;margin:0;color:var(--text)}
+.photo-header .sub{font-size:12px;color:var(--muted)}
+.photo-search{position:relative;margin:0 0 12px}
+.photo-search input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px 12px 42px;outline:none;font-size:14px}
+.photo-search input:focus{border-color:var(--blue)}
+.photo-search .ps-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;width:18px;height:18px}
+.photo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:0 2px}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.photo-tile{
+  position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;
+  background:linear-gradient(135deg,#2a2a2a,#1a1a1a);
+  cursor:pointer;border:0;padding:0;
+}
+html[data-theme="light"] .photo-tile{background:linear-gradient(135deg,#e5e7eb,#d1d5db)}
+.photo-tile img,.photo-tile video,.photo-tile .p-thumb{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  opacity:0;transition:opacity .2s;
+}
+.photo-tile img.loaded,.photo-tile video.loaded,.photo-tile .p-thumb.loaded{opacity:1}
+.photo-tile .p-fallback{
+  position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.4);
+}
+html[data-theme="light"] .photo-tile .p-fallback{color:rgba(0,0,0,.35)}
+.photo-tile .p-fallback .ui-icon{width:28px;height:28px}
+.photo-tile .p-check{
+  position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:6px;
+  background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.8);
+  display:grid;place-items:center;color:transparent;font-size:12px;z-index:2;
+}
+.photo-tile.selected .p-check{background:var(--blue);border-color:var(--blue);color:#fff}
+.photo-tile.selected::after{
+  content:"";position:absolute;inset:0;border:2px solid var(--blue);border-radius:8px;pointer-events:none;z-index:2;
+}
+.photo-tile .p-name{
+  position:absolute;left:0;right:0;bottom:0;padding:6px 8px;
+  background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));
+  color:#fff;font-size:11px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  opacity:0;transition:opacity .16s;z-index:2;
+}
+.photo-tile:hover .p-name{opacity:1}
+.photo-tile .p-video-badge{
+  position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;
+  background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;z-index:2;
+  pointer-events:none;
+}
+.photo-tile .p-video-badge .ui-icon{width:12px;height:12px;fill:currentColor;stroke:none}
+.photo-empty{text-align:center;padding:64px 20px;color:var(--muted)}
+.photo-empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}
+.photo-bulkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.photo-bulkbar .spacer{flex:1}
+
+/* Полноэкранный просмотрщик фото/видео */
+#photoViewer{
+  position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.96);
+  display:none;flex-direction:column;
+}
+html[data-theme="light"] #photoViewer{background:rgba(255,255,255,.98)}
+#photoViewer.show{display:flex}
+.pv-top{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;flex:none}
+html[data-theme="light"] .pv-top{color:#111}
+.pv-top .pv-title{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-top button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:0;color:inherit;display:grid;place-items:center;padding:0;flex:none}
+.pv-top button:hover{background:rgba(255,255,255,.2)}
+html[data-theme="light"] .pv-top button{background:rgba(0,0,0,.06)}
+html[data-theme="light"] .pv-top button:hover{background:rgba(0,0,0,.12)}
+.pv-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;touch-action:none}
+.pv-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;transition:transform .18s ease-out,opacity .2s}
+.pv-stage video{max-width:100%;max-height:100%;border-radius:8px;background:#000}
+.pv-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:#fff;display:grid;place-items:center;padding:0;z-index:2}
+html[data-theme="light"] .pv-nav{background:rgba(0,0,0,.06);color:#111}
+.pv-nav:hover{background:rgba(255,255,255,.25)}
+.pv-nav.prev{left:10px}
+.pv-nav.next{right:10px}
+.pv-nav[disabled]{opacity:.25;pointer-events:none}
+.pv-bottom{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;flex:none;color:#fff}
+html[data-theme="light"] .pv-bottom{color:#111}
+.pv-counter{font-size:12px;color:rgba(255,255,255,.7);min-width:60px;text-align:center}
+html[data-theme="light"] .pv-counter{color:rgba(0,0,0,.55)}
+.pv-bottom button{height:38px;padding:0 14px;border-radius:19px;border:0;background:rgba(255,255,255,.1);color:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.pv-bottom button:hover{background:rgba(255,255,255,.2)}
+html[data-theme="light"] .pv-bottom button{background:rgba(0,0,0,.06)}
+.pv-bottom button svg{width:16px;height:16px;margin:0}
+
+/* Прячем лишнее во вкладке «Плеер» и «Фото» */
 body[data-view="player"] .heading .actions,
 body[data-view="player"] .crumb,
 body[data-view="player"] #toolbar,
@@ -458,6 +544,8 @@ body[data-view="player"] #bulkbar,
 body[data-view="player"] .notice{display:none!important}
 body[data-view="player"] .heading{display:none}
 body[data-view="player"] .content{padding-top:18px}
+body[data-view="photos"] .heading{display:none}
+body[data-view="photos"] .content{padding-top:18px}
 
 @media(max-width:760px){
   .mini-player{left:8px;right:8px;bottom:calc(85px + env(safe-area-inset-bottom))}
@@ -490,10 +578,10 @@ body[data-view="player"] .content{padding-top:18px}
   .search{width:auto;flex:1;max-width:none}
   .search input{padding:9px 9px 9px 32px;font-size:13px}
   main{display:block;min-height:calc(100dvh - 58px)}
-  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
+  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
   html[data-theme="light"] aside{background:rgba(255,255,255,.97)}
-  .nav{min-width:0;width:100%;height:48px;margin:0;padding:5px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border:0;border-radius:8px;background:transparent;color:#92939d;font-size:10px;line-height:1.2;white-space:nowrap}
-  .nav .ico{width:auto;font-size:19px;line-height:1.1}
+  .nav{min-width:0;width:100%;height:48px;margin:0;padding:5px 2px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border:0;border-radius:8px;background:transparent;color:#92939d;font-size:9px;line-height:1.2;white-space:nowrap}
+  .nav .ico{width:auto;font-size:18px;line-height:1.1}
   .nav.active{background:rgba(74,158,255,.15);border-color:rgba(74,158,255,.25);color:var(--blue)}
   .nav:active{transform:scale(.97)}
   .sidebottom{display:none}
@@ -525,7 +613,7 @@ body[data-view="player"] .content{padding-top:18px}
 @media(max-width:380px){
   .brand{width:30px;height:30px}.brand-mark{width:28px;height:28px}
   .search input{font-size:12px}
-  .nav{font-size:9px}.nav .ico{font-size:18px}
+  .nav{font-size:8.5px}.nav .ico{font-size:17px}
   .content{padding-left:11px;padding-right:11px}
 }
 @media(max-height:700px){
@@ -580,6 +668,10 @@ body[data-view="player"] .content{padding-top:18px}
     <button class="nav" data-view="player">
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
       Плеер
+    </button>
+    <button class="nav" data-view="photos">
+      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>
+      Фото
     </button>
     <button class="nav" data-view="favorites">
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></span>
@@ -871,6 +963,36 @@ body[data-view="player"] .content{padding-top:18px}
   </button>
 </div>
 
+<div id="photoViewer" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <div class="pv-top">
+    <button id="pvClose" aria-label="Закрыть">
+      <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="pv-title" id="pvTitle">—</div>
+  </div>
+  <div class="pv-stage" id="pvStage">
+    <button class="pv-nav prev" id="pvPrev" aria-label="Предыдущее">
+      <svg class="ui-icon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+    </button>
+    <img id="pvImg" alt="">
+    <video id="pvVideo" playsinline controls preload="metadata" style="display:none;max-width:100%;max-height:100%;border-radius:8px"></video>
+    <button class="pv-nav next" id="pvNext" aria-label="Следующее">
+      <svg class="ui-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+  </div>
+  <div class="pv-bottom">
+    <button id="pvDownload">
+      <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4"/><path d="M5 20h14"/></svg>
+      Скачать
+    </button>
+    <button id="pvFav">
+      <svg class="ui-icon" viewBox="0 0 24 24" fill="none"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+      В избранное
+    </button>
+    <span class="pv-counter" id="pvCounter">—</span>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -882,7 +1004,8 @@ const unlock = () => {
   if ($('connectOverlay').classList.contains('hidden') &&
       $('modalOverlay').classList.contains('hidden') &&
       $('settingsOverlay').classList.contains('hidden') &&
-      $('playerOverlay').classList.contains('hidden'))
+      $('playerOverlay').classList.contains('hidden') &&
+      !$('photoViewer').classList.contains('show'))
     document.body.classList.remove('modal-open');
 };
 const setConnectOpen = open => {
@@ -1007,6 +1130,7 @@ $('cancelConnect').addEventListener('click', hideConnect);
 
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
+  if ($('photoViewer').classList.contains('show')) { try { photoViewer.close(); } catch {} return; }
   if (!$('playerOverlay').classList.contains('hidden') && typeof player !== 'undefined') { player.minimize(); return; }
   if (!$('settingsOverlay').classList.contains('hidden')) { $('settingsOverlay').classList.add('hidden'); unlock(); return; }
   if (!$('modalOverlay').classList.contains('hidden')) { const btn = $('modalX'); if (btn) btn.click(); return; }
@@ -1061,7 +1185,9 @@ try {
 if (S3Client) {
   const MAX_SINGLE_PUT = 5 * 1024 * 1024 * 1024;
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
-  const APP_VERSION = '2.3.0';
+  const PHOTO_EXT = ['jpg','jpeg','png','gif','webp','svg','avif','bmp','heic','heif'];
+  const VIDEO_EXT = ['mp4','webm','mov','m4v','mkv','ogv'];
+  const APP_VERSION = '2.4.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -1077,6 +1203,15 @@ if (S3Client) {
   let audioLibrary = [];
   let audioLibraryLoadedFor = '';
   let audioLibraryLoading = false;
+  let photoLibrary = [];
+  let photoLibraryLoadedFor = '';
+  let photoLibraryLoading = false;
+  let photoSelected = new Set();
+  let photoSortMode = 'name';
+  let photoSortDir = 'asc';
+  let localPhotoSearch = '';
+  const photoUrlCache = new Map();
+  let photoLibObserver = null;
 
   const itunesCache = new Map();
   const itunesQueue = [];
@@ -1086,6 +1221,7 @@ if (S3Client) {
   const tagQueue = [];
   let tagBusy = 0;
   const TAG_PARALLEL = 2;
+
   function enqueueEnsureTags(o) {
     tagQueue.push(o);
     drainTagQueue();
@@ -1296,15 +1432,18 @@ if (S3Client) {
   function fileIcon(n) {
     const x = n.split('.').pop().toLowerCase();
     let t = 'file';
-    if (['jpg','jpeg','png','gif','webp','svg','avif'].includes(x)) t = 'image';
+    if (PHOTO_EXT.includes(x)) t = 'image';
     else if (x === 'pdf') t = 'pdf';
     else if (['zip','rar','7z','tar','gz'].includes(x)) t = 'archive';
-    else if (['mp4','webm','mov','mkv'].includes(x)) t = 'video';
+    else if (VIDEO_EXT.includes(x)) t = 'video';
     else if (AUDIO_EXT.includes(x)) t = 'audio';
     else if (['json','js','html','css','xml','csv','md'].includes(x)) t = 'code';
     return svgIcon(t);
   }
   function isAudio(name) { return AUDIO_EXT.includes(name.split('.').pop().toLowerCase()); }
+  function isPhoto(name) { return PHOTO_EXT.includes(name.split('.').pop().toLowerCase()); }
+  function isVideo(name) { return VIDEO_EXT.includes(name.split('.').pop().toLowerCase()); }
+  function isMedia(name) { return isPhoto(name) || isVideo(name); }
   function formatSize(n) {
     if (n == null) return '—';
     if (n < 1024) return n + ' B';
@@ -1403,8 +1542,6 @@ if (S3Client) {
     try {
       const url = await signed(object, 300);
       let tags = null;
-
-      // 1) один Range 256 КБ
       try {
         const res = await fetch(url, {headers: {Range: 'bytes=0-262143'}});
         if (res.ok) {
@@ -1421,15 +1558,12 @@ if (S3Client) {
           }
         }
       } catch {}
-
-      // 2) маленький файл — целиком
       if (!tags && (object.Size || 0) < 15 * 1024 * 1024) {
         try {
           const res = await fetch(url);
           if (res.ok) tags = readID3FromBytes(new Uint8Array(await res.arrayBuffer()));
         } catch {}
       }
-
       if (tags) {
         if (tags._coverBlob) tags.coverUrl = URL.createObjectURL(tags._coverBlob);
         tagCache.set(cacheKey, tags);
@@ -1601,6 +1735,17 @@ if (S3Client) {
     document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === activeView));
     document.body.dataset.view = activeView;
     lsSet('cloud-last-view', activeView);
+    const isSpecial = activeView === 'player' || activeView === 'photos';
+    const heading = document.querySelector('.heading');
+    const crumb = $('crumb');
+    const toolbar = $('toolbar');
+    const bulkbar = $('bulkbar');
+    const notice = document.querySelector('.notice');
+    if (heading) heading.style.display = isSpecial ? 'none' : '';
+    if (crumb) crumb.style.display = isSpecial ? 'none' : '';
+    if (notice) notice.style.display = isSpecial ? 'none' : '';
+    if (toolbar) toolbar.style.display = isSpecial ? 'none' : '';
+    if (bulkbar) bulkbar.style.display = isSpecial ? 'none' : '';
   }
 
   function renderBuckets() {
@@ -1625,6 +1770,7 @@ if (S3Client) {
     const prevBucket = currentBucket, prevPrefix = prefix, prevView = activeView;
     currentBucket = name; prefix = ''; activeView = 'files'; selected.clear();
     audioLibraryLoadedFor = '';
+    photoLibraryLoadedFor = '';
     try { await refreshObjects(); setNav(); }
     catch (e) {
       currentBucket = prevBucket; prefix = prevPrefix; activeView = prevView;
@@ -1676,6 +1822,7 @@ if (S3Client) {
       setStatus('Подключено'); renderObjects();
     } catch (err) {
       setStatus('Ошибка'); logError('refreshObjects', err);
+      renderObjects();
       throw new Error(explainS3Error(err, 'Не удалось загрузить содержимое бакета'));
     }
   }
@@ -1703,6 +1850,7 @@ if (S3Client) {
 
   function renderObjects() {
     $('pageTitle').textContent = currentBucket || 'Мои файлы';
+    $('toolbar').classList.remove('hidden');
     const crumbParts = prefix ? prefix.split('/').filter(Boolean).map((p, i) =>
       `<button data-crumb="${esc(prefix.split('/').slice(0, i + 1).join('/') + '/')}">${esc(p)}</button>`).join(' / ') : '';
     $('crumb').innerHTML = `<button id="toRoot" title="В корень бакета">${esc(currentBucket)}</button>${crumbParts ? ' / ' + crumbParts : ''}`;
@@ -1715,7 +1863,6 @@ if (S3Client) {
       prefix = b.dataset.crumb; refreshObjects().catch(e => notify('Ошибка', e.message));
     });
 
-    $('toolbar').classList.remove('hidden');
     const rows = visibleRows();
     const visibleKeys = new Set(rows.map(o => o.key));
     [...selected].forEach(k => { if (!visibleKeys.has(k)) selected.delete(k); });
@@ -1859,7 +2006,7 @@ if (S3Client) {
     $('selectedCount').textContent = `Выбрано: ${selected.size}`;
   }
 
-  /* ---------- Audio Library (VK-style) ---------- */
+  /* ---------- Audio Library ---------- */
   let audioLibObserver = null;
   let audioSortMode = 'name';
   let audioSortDir = 'asc';
@@ -1874,7 +2021,7 @@ if (S3Client) {
   }
 
   async function loadAudioLibrary(force = false) {
-    if (!currentBucket) return;
+    if (!currentBucket) { renderAudioLibrary(); return; }
     if (audioLibraryLoading) return;
     if (!force && audioLibraryLoadedFor === currentBucket && audioLibrary.length) {
       renderAudioLibrary();
@@ -2096,6 +2243,462 @@ if (S3Client) {
     $('listing').querySelectorAll('.audiorow').forEach(r => audioLibObserver.observe(r));
   }
 
+  /* ---------- Photos & Videos Library ---------- */
+  function photoSortList() {
+    const dir = photoSortDir === 'desc' ? -1 : 1;
+    const q = (localPhotoSearch || '').toLowerCase().trim();
+    let a = photoLibrary.filter(o => {
+      if (!q) return true;
+      const name = o.key.split('/').pop().toLowerCase();
+      return name.includes(q) || o.key.toLowerCase().includes(q);
+    });
+    a.sort((x, y) => {
+      if (photoSortMode === 'size') return ((y.Size || 0) - (x.Size || 0)) * dir;
+      if (photoSortMode === 'date') return (new Date(y.LastModified || 0) - new Date(x.LastModified || 0)) * dir;
+      return x.key.localeCompare(y.key, undefined, {numeric: true, sensitivity: 'base'}) * dir;
+    });
+    return a;
+  }
+
+  async function getMediaUrl(o) {
+    const cacheKey = currentBucket + '/' + o.key;
+    const hit = photoUrlCache.get(cacheKey);
+    if (hit && hit.expires > Date.now() + 60000) return hit.url;
+    const url = await signed(o, 3600);
+    photoUrlCache.set(cacheKey, {url, expires: Date.now() + 3600 * 1000});
+    return url;
+  }
+
+  async function loadPhotoLibrary(force = false) {
+    if (!currentBucket) { renderPhotoLibrary(); return; }
+    if (photoLibraryLoading) return;
+    if (!force && photoLibraryLoadedFor === currentBucket && photoLibrary.length) {
+      renderPhotoLibrary();
+      return;
+    }
+    photoLibraryLoading = true;
+    setStatus('Сбор медиа…');
+    try {
+      let token, all = [];
+      do {
+        const r = await client.send(new ListObjectsV2Command({
+          Bucket: currentBucket,
+          ContinuationToken: token
+        }));
+        for (const x of (r.Contents || [])) {
+          if (typeof x?.Key !== 'string') continue;
+          if (x.Key.endsWith('/')) continue;
+          if (!isMedia(x.Key)) continue;
+          all.push({kind: 'file', key: x.Key, Size: x.Size, LastModified: x.LastModified});
+        }
+        token = r.IsTruncated ? r.NextContinuationToken : null;
+      } while (token);
+      photoLibrary = all;
+      photoLibraryLoadedFor = currentBucket;
+      photoSelected.clear();
+      setStatus('Подключено');
+      renderPhotoLibrary();
+    } catch (err) {
+      setStatus('Ошибка');
+      logError('loadPhotoLibrary', err);
+      throw new Error(explainS3Error(err, 'Не удалось собрать список медиа'));
+    } finally {
+      photoLibraryLoading = false;
+    }
+  }
+
+  async function loadPhotoThumb(tile, o) {
+    const name = o.key.split('/').pop();
+    try {
+      const url = await getMediaUrl(o);
+      if (isVideo(name)) {
+        const v = document.createElement('video');
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = 'metadata';
+        v.src = url + '#t=0.1';
+        v.className = 'p-thumb';
+        v.onloadeddata = () => {
+          tile.querySelector('.p-fallback')?.remove();
+          tile.insertBefore(v, tile.querySelector('.p-check'));
+          v.classList.add('loaded');
+        };
+        v.onerror = () => {};
+        const badge = document.createElement('span');
+        badge.className = 'p-video-badge';
+        badge.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+        tile.appendChild(badge);
+      } else {
+        const img = new Image();
+        img.alt = '';
+        img.decoding = 'async';
+        img.className = 'p-thumb';
+        img.onload = () => {
+          tile.querySelector('.p-fallback')?.remove();
+          tile.insertBefore(img, tile.querySelector('.p-check'));
+          img.classList.add('loaded');
+        };
+        img.onerror = () => {};
+        img.src = url;
+      }
+    } catch {}
+  }
+
+  function renderPhotoLibrary() {
+    $('pageTitle').textContent = 'Фото';
+    $('crumb').textContent = currentBucket ? `Фото и видео в бакете ${currentBucket}` : 'Откройте бакет';
+    $('toolbar').classList.add('hidden');
+    $('bulkbar').classList.add('hidden');
+
+    if (!currentBucket) {
+      $('listing').innerHTML = `<div class="photo-header"><h1>Фото</h1></div>
+        <div class="photo-empty"><b>Сначала откройте бакет</b>Перейдите во вкладку «Бакеты».</div>`;
+      return;
+    }
+    if (!photoLibrary.length) {
+      $('listing').innerHTML = `<div class="photo-header"><h1>Фото</h1><span class="sub">0 файлов</span></div>
+        <div class="photo-empty"><b>Медиа не найдено</b>В этом бакете нет изображений и видео.</div>`;
+      return;
+    }
+
+    const rows = photoSortList();
+    const selCount = photoSelected.size;
+
+    $('listing').innerHTML = `
+      <div class="photo-header">
+        <h1>Фото</h1>
+        <span class="sub">${photoLibrary.length} файлов</span>
+      </div>
+      <div class="photo-search">
+        <svg class="ui-icon ps-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="photoSearchInput" type="search" placeholder="Поиск по фото и видео" value="${esc(localPhotoSearch)}">
+      </div>
+      <div class="photo-toolbar">
+        <div class="pt-left">
+          <div class="pt-sort-wrap">
+            <button class="pt-btn" id="photoSortBtn">
+              <span>Сортировать</span>
+              <svg class="ui-icon caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="pt-sort-menu" id="photoSortMenu">
+              <button data-sort="name">По названию</button>
+              <button data-sort="date">По дате</button>
+              <button data-sort="size">По размеру</button>
+            </div>
+          </div>
+        </div>
+        <div class="pt-right">
+          <button class="pt-btn" id="photoSelectAll">${selCount ? 'Снять' : 'Выбрать все'}</button>
+        </div>
+      </div>
+      ${selCount ? `<div class="photo-bulkbar">
+        <span class="muted">Выбрано: ${selCount}</span>
+        <span class="spacer"></span>
+        <button class="ghost" id="photoBulkDownload">Скачать</button>
+        <button class="ghost" id="photoBulkFav">В избранное</button>
+        <button class="danger" id="photoBulkDelete">Удалить</button>
+        <button class="ghost" id="photoBulkClear">Снять</button>
+      </div>` : ''}
+      <div class="photo-grid" id="photoGrid">
+        ${rows.map((o, i) => {
+          const name = o.key.split('/').pop();
+          const checked = photoSelected.has(o.key);
+          return `<button class="photo-tile ${checked ? 'selected' : ''}" data-photo="${i}" data-key="${esc(o.key)}">
+            <span class="p-fallback">${svgIcon(isVideo(name) ? 'video' : 'image')}</span>
+            <span class="p-check">✓</span>
+            <span class="p-name">${esc(name)}</span>
+          </button>`;
+        }).join('')}
+      </div>`;
+
+    const input = $('photoSearchInput');
+    if (input) {
+      input.oninput = () => {
+        localPhotoSearch = input.value;
+        clearTimeout(renderPhotoLibrary._t);
+        renderPhotoLibrary._t = setTimeout(() => {
+          const pos = input.selectionStart;
+          renderPhotoLibrary();
+          const again = $('photoSearchInput');
+          if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch {} }
+        }, 150);
+      };
+    }
+
+    const sortMenu = $('photoSortMenu');
+    $('photoSortBtn').onclick = e => {
+      e.stopPropagation();
+      sortMenu.classList.toggle('show');
+      sortMenu.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === photoSortMode));
+    };
+    document.addEventListener('click', () => sortMenu.classList.remove('show'), {once: true});
+    sortMenu.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
+      const mode = b.dataset.sort;
+      if (photoSortMode === mode) photoSortDir = photoSortDir === 'asc' ? 'desc' : 'asc';
+      else { photoSortMode = mode; photoSortDir = 'asc'; }
+      sortMenu.classList.remove('show');
+      renderPhotoLibrary();
+    });
+
+    $('photoSelectAll').onclick = () => {
+      if (photoSelected.size) photoSelected.clear();
+      else rows.forEach(o => photoSelected.add(o.key));
+      renderPhotoLibrary();
+    };
+
+    if (selCount) {
+      $('photoBulkDownload').onclick = async () => {
+        if (photoSelected.size > 5) toast('Браузер может запросить разрешение на множественные загрузки');
+        for (const key of photoSelected) {
+          const o = photoLibrary.find(x => x.key === key);
+          if (o) { try { await downloadObject(o); } catch {} }
+        }
+      };
+      $('photoBulkFav').onclick = () => {
+        for (const key of photoSelected) favorites.add(currentBucket + '/' + key);
+        lsSet('cloud-favorites', JSON.stringify([...favorites]));
+        photoSelected.clear();
+        renderPhotoLibrary();
+        toast('Добавлено в избранное');
+      };
+      $('photoBulkDelete').onclick = async () => {
+        if (!await askDelete('Удалить выбранное?', `Будет удалено файлов: ${photoSelected.size}.`)) return;
+        try {
+          await deleteKeys([...photoSelected]);
+          photoSelected.clear();
+          photoLibraryLoadedFor = '';
+          await loadPhotoLibrary(true);
+        } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось удалить')); }
+      };
+      $('photoBulkClear').onclick = () => { photoSelected.clear(); renderPhotoLibrary(); };
+    }
+
+    $('listing').querySelectorAll('.photo-tile').forEach(tile => {
+      tile.onclick = e => {
+        const idx = +tile.dataset.photo;
+        const o = rows[idx];
+        if (!o) return;
+        if (photoSelected.size > 0) {
+          if (photoSelected.has(o.key)) photoSelected.delete(o.key); else photoSelected.add(o.key);
+          renderPhotoLibrary();
+        } else {
+          photoViewer.open(rows, idx);
+        }
+      };
+      tile.ondblclick = () => {
+        const idx = +tile.dataset.photo;
+        const o = rows[idx];
+        if (!o) return;
+        photoSelected.has(o.key) ? photoSelected.delete(o.key) : photoSelected.add(o.key);
+        renderPhotoLibrary();
+      };
+    });
+
+    if (photoLibObserver) photoLibObserver.disconnect();
+    photoLibObserver = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const tile = e.target;
+        const idx = +tile.dataset.photo;
+        const o = rows[idx];
+        if (o) loadPhotoThumb(tile, o);
+        photoLibObserver.unobserve(tile);
+      }
+    }, {rootMargin: '300px'});
+    $('listing').querySelectorAll('.photo-tile').forEach(t => photoLibObserver.observe(t));
+  }
+
+  /* ---------- Photo/Video Viewer ---------- */
+  const photoViewer = (() => {
+    const ov = $('photoViewer');
+    const img = $('pvImg');
+    const videoEl = $('pvVideo');
+    const titleEl = $('pvTitle');
+    const counterEl = $('pvCounter');
+    const prevBtn = $('pvPrev');
+    const nextBtn = $('pvNext');
+    const closeBtn = $('pvClose');
+    const downloadBtn = $('pvDownload');
+    const favBtn = $('pvFav');
+    const stage = $('pvStage');
+
+    let list = [], index = -1;
+    let scale = 1, panX = 0, panY = 0;
+    let pointer = null;
+
+    function resetZoom() {
+      scale = 1; panX = 0; panY = 0;
+      img.style.transform = '';
+      img.style.transition = '';
+    }
+    function applyTransform() {
+      img.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    }
+
+    function setActive(i) {
+      if (i < 0 || i >= list.length) return;
+      index = i;
+      resetZoom();
+      const o = list[i];
+      const name = o.key.split('/').pop();
+      titleEl.textContent = name;
+      counterEl.textContent = `${i + 1} / ${list.length}`;
+      prevBtn.disabled = i <= 0;
+      nextBtn.disabled = i >= list.length - 1;
+
+      const isV = isVideo(name);
+      if (isV) {
+        img.style.display = 'none';
+        img.src = '';
+        videoEl.style.display = '';
+        getMediaUrl(o).then(url => {
+          videoEl.src = url;
+          videoEl.load();
+          videoEl.play().catch(() => {});
+        }).catch(() => toast('Не удалось загрузить видео'));
+      } else {
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.load();
+        videoEl.style.display = 'none';
+        img.style.display = '';
+        img.style.opacity = '0';
+        getMediaUrl(o).then(url => {
+          img.onload = () => { img.style.opacity = '1'; };
+          img.onerror = () => { img.style.opacity = '1'; };
+          img.src = url;
+          img.alt = name;
+        }).catch(() => toast('Не удалось загрузить фото'));
+      }
+      updateFav();
+    }
+
+    function updateFav() {
+      const o = list[index];
+      if (!o) return;
+      const liked = favorites.has(currentBucket + '/' + o.key);
+      favBtn.dataset.liked = liked ? '1' : '';
+      favBtn.innerHTML = liked
+        ? `<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg> В избранном`
+        : `<svg class="ui-icon" viewBox="0 0 24 24" fill="none"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg> В избранное`;
+    }
+
+    function open(items, i) {
+      list = items.slice();
+      ov.classList.add('show');
+      lock();
+      setActive(i);
+    }
+    function close() {
+      ov.classList.remove('show');
+      img.src = '';
+      try { videoEl.pause(); } catch {}
+      videoEl.removeAttribute('src');
+      videoEl.load();
+      resetZoom();
+      list = []; index = -1;
+      unlock();
+    }
+    function prev() { if (index > 0) setActive(index - 1); }
+    function next() { if (index < list.length - 1) setActive(index + 1); }
+
+    closeBtn.onclick = close;
+    prevBtn.onclick = prev;
+    nextBtn.onclick = next;
+    ov.onclick = e => { if (e.target === ov) close(); };
+
+    downloadBtn.onclick = async () => {
+      const o = list[index];
+      if (!o) return;
+      try { await downloadObject(o); } catch { toast('Ошибка скачивания'); }
+    };
+    favBtn.onclick = () => {
+      const o = list[index];
+      if (!o) return;
+      const k = currentBucket + '/' + o.key;
+      if (favorites.has(k)) favorites.delete(k); else favorites.add(k);
+      lsSet('cloud-favorites', JSON.stringify([...favorites]));
+      updateFav();
+      toast(favorites.has(k) ? 'Добавлено в избранное' : 'Удалено из избранного');
+    };
+
+    stage.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      const cur = list[index];
+      if (cur && isVideo(cur.key.split('/').pop())) return;
+      pointer = {x: e.clientX, y: e.clientY, t: performance.now(), pan: scale > 1, px: panX, py: panY};
+      try { stage.setPointerCapture(e.pointerId); } catch {}
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!pointer) return;
+      if (scale > 1) {
+        panX = pointer.px + (e.clientX - pointer.x);
+        panY = pointer.py + (e.clientY - pointer.y);
+        img.style.transition = 'none';
+        applyTransform();
+      }
+    });
+    stage.addEventListener('pointerup', e => {
+      if (!pointer) return;
+      const dx = e.clientX - pointer.x;
+      const dy = e.clientY - pointer.y;
+      const dt = performance.now() - pointer.t;
+      const wasZoom = scale > 1;
+      pointer = null;
+      try { stage.releasePointerCapture(e.pointerId); } catch {}
+      if (wasZoom) return;
+      const fast = dt < 400;
+      if (fast && dx < -60) next();
+      else if (fast && dx > 60) prev();
+      else if (fast && dy > 90) close();
+    });
+    stage.addEventListener('pointercancel', () => { pointer = null; });
+
+    stage.addEventListener('wheel', e => {
+      const cur = list[index];
+      if (cur && isVideo(cur.key.split('/').pop())) return;
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 1.15 : 1/1.15;
+      const ns = Math.max(1, Math.min(4, scale * delta));
+      if (ns === 1) resetZoom();
+      else { scale = ns; img.style.transition = 'transform .12s'; applyTransform(); }
+    }, {passive: false});
+
+    stage.addEventListener('dblclick', e => {
+      if (e.target.closest('button')) return;
+      const cur = list[index];
+      if (cur && isVideo(cur.key.split('/').pop())) return;
+      if (scale === 1) {
+        scale = 2.2;
+        const rect = stage.getBoundingClientRect();
+        const cx = e.clientX - rect.left - rect.width/2;
+        const cy = e.clientY - rect.top - rect.height/2;
+        panX = -cx * (scale - 1);
+        panY = -cy * (scale - 1);
+        img.style.transition = 'transform .18s';
+        applyTransform();
+      } else resetZoom();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!ov.classList.contains('show')) return;
+      if (e.target.closest('input,textarea,select')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      else if (e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        const cur = list[index];
+        const isV = cur && isVideo(cur.key.split('/').pop());
+        if (isV) {
+          if (videoEl.paused) videoEl.play().catch(() => {}); else videoEl.pause();
+        } else next();
+      }
+    });
+
+    return {open, close};
+  })();
+
   /* ---------- Preview ---------- */
   async function preview(o) {
     try {
@@ -2103,8 +2706,8 @@ if (S3Client) {
       const name = o.key.split('/').pop();
       const ext = name.split('.').pop().toLowerCase();
       let body = '';
-      if (['png','jpg','jpeg','gif','webp','svg','avif'].includes(ext)) body = `<div class="previewbox"><img src="${url}" alt="${esc(name)}"></div>`;
-      else if (['mp4','webm','mov'].includes(ext)) body = `<div class="previewbox"><video src="${url}" controls autoplay playsinline></video></div>`;
+      if (PHOTO_EXT.includes(ext)) body = `<div class="previewbox"><img src="${url}" alt="${esc(name)}"></div>`;
+      else if (['mp4','webm','mov','m4v','mkv','ogv'].includes(ext)) body = `<div class="previewbox"><video src="${url}" controls autoplay playsinline></video></div>`;
       else if (AUDIO_EXT.includes(ext)) {
         let meta = '';
         try {
@@ -2188,7 +2791,6 @@ if (S3Client) {
     const ICON_PLAY = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M8.5 5.5v13a1.5 1.5 0 0 0 2.3 1.25l9.5-6.5a1.5 1.5 0 0 0 0-2.5l-9.5-6.5A1.5 1.5 0 0 0 8.5 5.5Z"/></svg>';
     const ICON_PAUSE = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M9 6v12M15 6v12"/></svg>';
     const FADE_MS = 250;
-
     let _placeholderArtCache = null;
 
     function setError(msg) { errEl.textContent = msg || ''; }
@@ -2960,6 +3562,7 @@ if (S3Client) {
       invalidateTag(o.key);
     }
     audioLibraryLoadedFor = '';
+    photoLibraryLoadedFor = '';
     await refreshObjects();
     toast('Перемещено');
   }
@@ -2996,6 +3599,7 @@ if (S3Client) {
       invalidateTag(o.key);
     }
     audioLibraryLoadedFor = '';
+    photoLibraryLoadedFor = '';
     await refreshObjects();
   }
   async function deleteKeys(keys) {
@@ -3021,6 +3625,7 @@ if (S3Client) {
       await deleteKeys(keys);
     } else await deleteKeys([o.key]);
     audioLibraryLoadedFor = '';
+    photoLibraryLoadedFor = '';
     await refreshObjects();
   }
   async function createFolder() {
@@ -3088,8 +3693,10 @@ if (S3Client) {
     }
     await Promise.all(workers);
     audioLibraryLoadedFor = '';
+    photoLibraryLoadedFor = '';
     await refreshObjects();
     if (activeView === 'player') loadAudioLibrary(true).catch(() => {});
+    if (activeView === 'photos') loadPhotoLibrary(true).catch(() => {});
   }
 
   /* ---------- Providers ---------- */
@@ -3187,8 +3794,9 @@ if (S3Client) {
 
       try {
         const lastView = lsGet('cloud-last-view', 'files');
-        if (lastView && ['files','buckets','player','favorites'].includes(lastView) && lastView !== activeView) {
+        if (lastView && ['files','buckets','player','photos','favorites'].includes(lastView) && lastView !== activeView) {
           if (lastView === 'player' && currentBucket) { activeView = 'player'; setNav(); await loadAudioLibrary(false); }
+          else if (lastView === 'photos' && currentBucket) { activeView = 'photos'; setNav(); await loadPhotoLibrary(false); }
           else if (lastView === 'favorites' && currentBucket) { activeView = 'favorites'; setNav(); renderObjects(); }
         }
       } catch {}
@@ -3401,6 +4009,7 @@ if (S3Client) {
       if (!await modal({title: 'Отключиться?', body: '<p>Параметры подключения будут сброшены. Ключи в LocalStorage останутся, если не нажать «Забыть ключи».</p>', confirmText: 'Отключиться', danger: true})) return;
       client = null; cfg = null; currentBucket = ''; prefix = ''; objects = [];
       audioLibrary = []; audioLibraryLoadedFor = '';
+      photoLibrary = []; photoLibraryLoadedFor = '';
       setStatus('Не подключено');
       $('settingsOverlay').classList.add('hidden'); unlock(); showConnect();
     };
@@ -3506,12 +4115,14 @@ if (S3Client) {
     searchTimer = setTimeout(() => {
       if (!currentBucket) return;
       if (activeView === 'player') renderAudioLibrary();
+      else if (activeView === 'photos') renderPhotoLibrary();
       else if (activeView !== 'buckets') renderObjects();
     }, 120);
   };
   $('sortSelect').onchange = () => {
     if (!currentBucket) return;
     if (activeView === 'player') renderAudioLibrary();
+    else if (activeView === 'photos') renderPhotoLibrary();
     else if (activeView !== 'buckets') renderObjects();
   };
 
@@ -3524,6 +4135,7 @@ if (S3Client) {
     updateSortDirLabel();
     if (!currentBucket) return;
     if (activeView === 'player') renderAudioLibrary();
+    else if (activeView === 'photos') renderPhotoLibrary();
     else if (activeView !== 'buckets') renderObjects();
   };
 
@@ -3536,7 +4148,7 @@ if (S3Client) {
     layout = layout === 'list' ? 'grid' : 'list';
     saveSettings({defaultLayout: layout});
     updateViewToggleLabel();
-    if (currentBucket && activeView !== 'buckets' && activeView !== 'player') renderObjects();
+    if (currentBucket && activeView !== 'buckets' && activeView !== 'player' && activeView !== 'photos') renderObjects();
   };
 
   $('bulkDownload').onclick = async () => {
@@ -3564,6 +4176,7 @@ if (S3Client) {
       }
       await deleteKeys([...new Set(keys)]);
       audioLibraryLoadedFor = '';
+      photoLibraryLoadedFor = '';
       await refreshObjects();
     } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось удалить выбранное')); }
   };
@@ -3576,11 +4189,16 @@ if (S3Client) {
       if (activeView === 'buckets') {
         await refreshBuckets();
       } else if (activeView === 'files') {
-        if (currentBucket) await refreshObjects();
-        else await refreshBuckets();
+        if (currentBucket) {
+          try { await refreshObjects(); }
+          catch (e) { logError('nav.files', e); renderObjects(); }
+        } else await refreshBuckets();
       } else if (activeView === 'player') {
         if (!currentBucket) await refreshBuckets();
         if (currentBucket) await loadAudioLibrary(false);
+      } else if (activeView === 'photos') {
+        if (!currentBucket) await refreshBuckets();
+        if (currentBucket) await loadPhotoLibrary(false);
       } else if (activeView === 'favorites') {
         if (!currentBucket) {
           await refreshBuckets();
@@ -3589,19 +4207,33 @@ if (S3Client) {
         activeView = 'favorites'; setNav(); renderObjects();
       }
       setupAutoRefresh();
-    } catch (e) { await notify('Ошибка', e.message); }
+    } catch (e) {
+      logError('nav', e);
+      await notify('Ошибка', e?.message || String(e));
+    }
   });
 
   document.addEventListener('keydown', e => {
-    if (activeView !== 'player') return;
+    if (activeView !== 'player' && activeView !== 'photos') return;
     if (!$('playerOverlay').classList.contains('hidden')) return;
+    if ($('photoViewer').classList.contains('show')) return;
     if (e.target.closest('input,textarea,select')) return;
     const k = e.key;
-    if (k === ' ' || k === 'Spacebar') { e.preventDefault(); player.toggle(); return; }
-    if (k === 'Enter') {
-      const cur = player.currentKey();
-      if (cur) { const o = audioLibrary.find(x => x.key === cur); if (o) player.open(o, audioLibrary); }
-      return;
+    if (activeView === 'player') {
+      if (k === ' ' || k === 'Spacebar') { e.preventDefault(); player.toggle(); return; }
+      if (k === 'Enter') {
+        const cur = player.currentKey();
+        if (cur) { const o = audioLibrary.find(x => x.key === cur); if (o) player.open(o, audioLibrary); }
+        return;
+      }
+    } else if (activeView === 'photos') {
+      if (k === 'Enter') {
+        const first = document.querySelector('.photo-tile');
+        if (first) first.click();
+      }
+      if (k === 'Delete' || k === 'Backspace') {
+        if (photoSelected.size) $('photoBulkDelete')?.click();
+      }
     }
   });
 
@@ -3610,7 +4242,8 @@ if (S3Client) {
     !$('modalOverlay').classList.contains('hidden') ||
     !$('connectOverlay').classList.contains('hidden') ||
     !$('settingsOverlay').classList.contains('hidden') ||
-    !$('playerOverlay').classList.contains('hidden');
+    !$('playerOverlay').classList.contains('hidden') ||
+    $('photoViewer').classList.contains('show');
 
   document.addEventListener('dragover', e => {
     e.preventDefault();
