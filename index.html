@@ -199,6 +199,8 @@ button.iconbtn .ui-icon{margin:0;width:19px;height:19px}
 .fileico .ui-icon{width:21px;height:21px}
 .bigico .ui-icon{width:32px;height:32px}
 .icon-dot{fill:currentColor;stroke:none}
+#pvInfoBtn .ui-icon,#pvSlideshow .ui-icon,#slideshowControls .ui-icon{width:18px;height:18px;margin:0}
+#slideshowControls button{display:grid;place-items:center}
 
 html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavior:none}
 #connectOverlay{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden;overscroll-behavior:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -261,7 +263,6 @@ html.connect-open,body.connect-open{overflow:hidden!important;overscroll-behavio
 #toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ===== Custom Audio Player ===== */
 #playerOverlay{position:fixed;inset:0;z-index:30;background:#070707;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow:hidden;overscroll-behavior:none}
 html[data-theme="light"] #playerOverlay{background:#ffffff}
 .player-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 28px);overflow:hidden;background:transparent;border:0;border-radius:0;padding:4px 6px 10px;display:flex;flex-direction:column;gap:14px;color:#fff;animation:playerIn .2s ease-out;transform:translateY(0);transition:transform .18s ease-out,opacity .18s ease-out;opacity:1;touch-action:none}
@@ -352,7 +353,6 @@ html[data-theme="light"] .player-btn{color:#111}
 #playerToast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);color:#fff;font-size:15px;font-weight:700;padding:12px 18px;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:5}
 #playerToast.show{opacity:1}
 
-/* Очередь */
 .queue-panel{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;display:none;flex-direction:column;background:rgba(10,10,10,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px;padding:10px 8px 8px;overflow:hidden}
 html[data-theme="light"] .queue-panel{background:rgba(255,255,255,.97)}
 .queue-panel.show{display:flex}
@@ -387,7 +387,6 @@ html[data-theme="light"] .queue-row .q-cover{background:linear-gradient(135deg,#
 .queue-empty b{color:var(--text);font-size:15px}
 .queue-empty span{font-size:12px;max-width:240px;line-height:1.4}
 
-/* ===== Audio Library ===== */
 .player-header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .player-header h1{font-size:24px;font-weight:800;margin:0;color:var(--text)}
 .player-header .sub{font-size:12px;color:var(--muted)}
@@ -431,7 +430,6 @@ html[data-theme="light"] .audiorow-cover{color:rgba(0,0,0,.55);background:linear
 .audiolist-empty{text-align:center;padding:64px 20px;color:var(--muted)}
 .audiolist-empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}
 
-/* Mini player — 87/85 */
 .mini-player{position:fixed;left:10px;right:10px;bottom:calc(87px + env(safe-area-inset-bottom));z-index:16;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:16px;background:rgba(22,22,22,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.5);overflow:hidden}
 html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
 .mini-cover{width:44px;height:44px;border-radius:10px;flex:none;overflow:hidden;background:var(--panel2);display:grid;place-items:center;color:var(--muted)}
@@ -450,7 +448,6 @@ html[data-theme="light"] .mini-player{background:rgba(255,255,255,.97)}
 .mini-btn.primary.is-play #miniPlayIcon path{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .mini-btn.primary.is-pause #miniPlayIcon path{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 
-/* ===== Photos (и видео) ===== */
 .photo-header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .photo-header h1{font-size:24px;font-weight:800;margin:0;color:var(--text)}
 .photo-header .sub{font-size:12px;color:var(--muted)}
@@ -476,12 +473,7 @@ html[data-theme="light"] .photo-tile{background:linear-gradient(135deg,#e5e7eb,#
 }
 html[data-theme="light"] .photo-tile .p-fallback{color:rgba(0,0,0,.35)}
 .photo-tile .p-fallback .ui-icon{width:28px;height:28px}
-.photo-tile .p-check{
-  position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:6px;
-  background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.8);
-  display:grid;place-items:center;color:transparent;font-size:12px;z-index:2;
-}
-.photo-tile.selected .p-check{background:var(--blue);border-color:var(--blue);color:#fff}
+.photo-tile .p-check{display:none!important}
 .photo-tile.selected::after{
   content:"";position:absolute;inset:0;border:2px solid var(--blue);border-radius:8px;pointer-events:none;z-index:2;
 }
@@ -494,21 +486,47 @@ html[data-theme="light"] .photo-tile .p-fallback{color:rgba(0,0,0,.35)}
 }
 .photo-tile:hover .p-name{opacity:1}
 .photo-tile .p-video-badge{
-  position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;
-  background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;z-index:2;
-  pointer-events:none;
+  position:absolute;top:6px;right:6px;width:22px;height:22px;
+  display:grid;place-items:center;background:none;color:#fff;
+  z-index:2;pointer-events:none;line-height:0;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));
 }
-.photo-tile .p-video-badge .ui-icon{width:12px;height:12px;fill:currentColor;stroke:none}
+.photo-tile .p-video-badge .ui-icon{width:16px;height:16px;display:block;margin:0;fill:currentColor;stroke:none}
+.photo-tile .p-dur{
+  position:absolute;bottom:22px;right:6px;z-index:2;pointer-events:none;
+  font-size:11px;font-weight:700;color:#fff;padding:1px 6px;border-radius:6px;
+  background:rgba(0,0,0,.55);font-variant-numeric:tabular-nums;
+}
 .photo-empty{text-align:center;padding:64px 20px;color:var(--muted)}
 .photo-empty b{display:block;color:var(--text);font-size:17px;margin-bottom:8px}
-.photo-bulkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
-.photo-bulkbar .spacer{flex:1}
+.photo-bulkbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.photo-bulk-count{font-size:12px;white-space:nowrap}
+.photo-bulk-actions{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.photo-bulk-clear{flex:none}
 
-/* Полноэкранный просмотрщик фото/видео */
-#photoViewer{
-  position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.96);
-  display:none;flex-direction:column;
-}
+.photo-section{margin:0 0 18px}
+.photo-section-head{position:sticky;top:0;z-index:3;padding:8px 4px;font-size:14px;font-weight:800;color:var(--text);background:linear-gradient(180deg,var(--bg) 70%,transparent)}
+.photo-lib-wrap{position:relative}
+.timeline{position:fixed;right:2px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:4px;padding:6px 2px;background:rgba(0,0,0,.25);border-radius:10px;max-height:60vh;overflow:auto;touch-action:pan-y}
+html[data-theme="light"] .timeline{background:rgba(255,255,255,.5)}
+.timeline button{background:none;border:0;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;cursor:pointer}
+.timeline button:hover{color:var(--blue);background:var(--panel2)}
+
+.photo-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.photo-filters label{display:flex;flex-direction:column;font-size:11px;color:var(--muted);gap:4px;flex:1 1 130px}
+.photo-filters select,.photo-filters input[type="date"],.photo-filters input[type="number"]{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;color:var(--text);font-size:12px;width:100%}
+.photo-filters .pf-toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text);align-self:flex-end;flex:none}
+.photo-filters .pf-toggle input{accent-color:var(--blue)}
+.photo-filter-btn{display:inline-flex;align-items:center;gap:6px}
+.photo-filter-btn .badge{background:var(--blue);color:#fff;border-radius:8px;font-size:10px;padding:0 5px;font-weight:800;line-height:1.6}
+
+.photo-tile.skeleton{background:linear-gradient(90deg,#1a1a1a 0%,#262626 50%,#1a1a1a 100%);background-size:200% 100%;animation:skel 1.2s infinite}
+@keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.list-progress{height:3px;background:transparent;overflow:hidden;margin:0 0 8px;border-radius:2px}
+.list-progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .15s}
+
+#photoViewer{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.96);display:none;flex-direction:column}
 html[data-theme="light"] #photoViewer{background:rgba(255,255,255,.98)}
 #photoViewer.show{display:flex}
 .pv-top{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;flex:none}
@@ -536,43 +554,53 @@ html[data-theme="light"] .pv-counter{color:rgba(0,0,0,.55)}
 html[data-theme="light"] .pv-bottom button{background:rgba(0,0,0,.06)}
 .pv-bottom button svg{width:16px;height:16px;margin:0}
 
-/* Прячем лишнее во вкладке «Плеер» и «Фото» */
-body[data-view="player"] .heading .actions,
+.pv-mini-strip{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;flex:none;scrollbar-width:thin;background:rgba(0,0,0,.35)}
+html[data-theme="light"] .pv-mini-strip{background:rgba(0,0,0,.06)}
+.pv-mini-strip img{width:46px;height:46px;object-fit:cover;border-radius:6px;flex:none;cursor:pointer;opacity:.55;border:2px solid transparent}
+.pv-mini-strip img.active{opacity:1;border-color:var(--blue)}
+.pv-info{position:absolute;top:58px;right:10px;z-index:4;background:rgba(0,0,0,.85);color:#fff;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.55;max-width:min(320px,80vw);display:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+html[data-theme="light"] .pv-info{background:rgba(255,255,255,.95);color:#111;border:1px solid var(--line)}
+.pv-info.show{display:block}
+.pv-zoom-presets{display:flex;gap:6px;padding:6px 10px;justify-content:center;flex:none}
+.pv-zoom-presets button{height:32px;padding:0 12px;border-radius:16px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:600}
+html[data-theme="light"] .pv-zoom-presets button{background:rgba(0,0,0,.06);color:#111}
+.pv-zoom-presets button.on{background:var(--blue);color:#fff}
+
+#slideshowOverlay{position:fixed;inset:0;z-index:40;background:#000;display:none;align-items:center;justify-content:center}
+#slideshowOverlay.show{display:flex}
+#slideshowOverlay img{max-width:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity .4s}
+#slideshowOverlay img.show{opacity:1}
+#slideshowControls{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
+#slideshowControls button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;border:0}
+
+.public-album-box{display:flex;flex-direction:column;gap:10px}
+.qr-wrap{display:flex;justify-content:center;padding:10px;background:#fff;border-radius:10px}
+.qr-wrap img{max-width:220px}
+
+body[data-view="player"] .heading,
 body[data-view="player"] .crumb,
 body[data-view="player"] #toolbar,
 body[data-view="player"] #bulkbar,
-body[data-view="player"] .notice{display:none!important}
-body[data-view="player"] .heading{display:none}
-body[data-view="player"] .content{padding-top:18px}
-body[data-view="photos"] .heading{display:none}
+body[data-view="player"] .notice,
+body[data-view="photos"] .heading,
+body[data-view="photos"] .crumb,
+body[data-view="photos"] #toolbar,
+body[data-view="photos"] #bulkbar,
+body[data-view="photos"] .notice{display:none!important}
+body[data-view="player"] .content,
 body[data-view="photos"] .content{padding-top:18px}
 
+@media(max-width:520px){
+  .photo-bulkbar{gap:6px;padding:8px}
+  .photo-bulk-count{width:100%}
+  .photo-bulk-actions{flex:1 1 100%;justify-content:stretch}
+  .photo-bulk-actions button{flex:1}
+  .photo-bulk-clear{flex:1 1 100%}
+}
 @media(max-width:760px){
   .mini-player{left:8px;right:8px;bottom:calc(85px + env(safe-area-inset-bottom))}
   .content{padding-bottom:calc(168px + env(safe-area-inset-bottom))}
   body[data-view="player"] .content{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
-}
-@media(min-width:761px){
-  .content{padding-bottom:96px}
-}
-
-@media(max-width:480px){
-  .player-card{gap:12px;padding:2px 4px 8px}
-  .player-title{font-size:19px}
-  .player-artist{font-size:13px}
-  .player-heart{width:42px;height:42px}
-  .player-btn{width:48px;height:48px}
-  .player-btn .ui-icon{width:26px;height:26px}
-  .player-btn svg{width:26px;height:26px}
-  .player-btn.primary{width:58px;height:58px}
-  .player-btn.primary .ui-icon{width:36px;height:36px}
-  .player-controls{gap:26px}
-  .chip-btn{padding:9px 13px;font-size:12px;border-radius:12px}
-  .player-mode{width:32px;height:32px}
-  .player-mode svg{width:17px;height:17px}
-}
-
-@media(max-width:760px){
   .top{height:58px;padding:10px 12px;gap:8px}
   .brand{width:32px;height:32px}.brand-mark{width:30px;height:30px}
   .search{width:auto;flex:1;max-width:none}
@@ -610,6 +638,21 @@ body[data-view="photos"] .content{padding-top:18px}
   #connectOverlay .notice{font-size:9px;line-height:1.35;margin-top:8px;padding-top:7px}
   #playerOverlay{padding:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))}
 }
+@media(max-width:480px){
+  .player-card{gap:12px;padding:2px 4px 8px}
+  .player-title{font-size:19px}
+  .player-artist{font-size:13px}
+  .player-heart{width:42px;height:42px}
+  .player-btn{width:48px;height:48px}
+  .player-btn .ui-icon{width:26px;height:26px}
+  .player-btn svg{width:26px;height:26px}
+  .player-btn.primary{width:58px;height:58px}
+  .player-btn.primary .ui-icon{width:36px;height:36px}
+  .player-controls{gap:26px}
+  .chip-btn{padding:9px 13px;font-size:12px;border-radius:12px}
+  .player-mode{width:32px;height:32px}
+  .player-mode svg{width:17px;height:17px}
+}
 @media(max-width:380px){
   .brand{width:30px;height:30px}.brand-mark{width:28px;height:28px}
   .search input{font-size:12px}
@@ -633,8 +676,12 @@ body[data-view="photos"] .content{padding-top:18px}
   #connectOverlay .notice{display:none}
   #connectOverlay .dialogfoot{margin-top:6px}
 }
+@media(min-width:761px){
+  .content{padding-bottom:96px}
+}
 </style>
 </head>
+
 <body>
 
 <header class="top">
@@ -674,7 +721,7 @@ body[data-view="photos"] .content{padding-top:18px}
       Фото
     </button>
     <button class="nav" data-view="favorites">
-      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg></span>
+      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg></span>
       Избранное
     </button>
     <div class="sidebottom">S3-compatible storage manager<br>Ваши данные остаются в вашем хранилище.</div>
@@ -969,6 +1016,9 @@ body[data-view="photos"] .content{padding-top:18px}
       <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
     <div class="pv-title" id="pvTitle">—</div>
+    <button id="pvInfoBtn" aria-label="Информация" title="Информация">
+      <svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+    </button>
   </div>
   <div class="pv-stage" id="pvStage">
     <button class="pv-nav prev" id="pvPrev" aria-label="Предыдущее">
@@ -979,18 +1029,40 @@ body[data-view="photos"] .content{padding-top:18px}
     <button class="pv-nav next" id="pvNext" aria-label="Следующее">
       <svg class="ui-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
     </button>
+    <div class="pv-info" id="pvInfo"></div>
   </div>
+  <div class="pv-zoom-presets" id="pvZoomPresets">
+    <button data-zoom="1">1×</button>
+    <button data-zoom="2">2×</button>
+    <button data-zoom="4">4×</button>
+  </div>
+  <div class="pv-mini-strip" id="pvMiniStrip"></div>
   <div class="pv-bottom">
     <button id="pvDownload">
       <svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4"/><path d="M5 20h14"/></svg>
       Скачать
     </button>
     <button id="pvFav">
-      <svg class="ui-icon" viewBox="0 0 24 24" fill="none"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+      <svg class="ui-icon" viewBox="0 0 24 24" fill="none"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg>
       В избранное
+    </button>
+    <button id="pvSlideshow" title="Слайдшоу" aria-label="Слайдшоу">
+      <svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>
     </button>
     <span class="pv-counter" id="pvCounter">—</span>
   </div>
+</div>
+
+<div id="slideshowOverlay" role="dialog" aria-modal="true" aria-label="Слайдшоу">
+  <div id="slideshowControls">
+    <button id="ssPause" title="Пауза" aria-label="Пауза">
+      <svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
+    </button>
+    <button id="ssClose" title="Закрыть" aria-label="Закрыть">
+      <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <img id="ssImg" alt="">
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1005,7 +1077,8 @@ const unlock = () => {
       $('modalOverlay').classList.contains('hidden') &&
       $('settingsOverlay').classList.contains('hidden') &&
       $('playerOverlay').classList.contains('hidden') &&
-      !$('photoViewer').classList.contains('show'))
+      !$('photoViewer').classList.contains('show') &&
+      !$('slideshowOverlay').classList.contains('show'))
     document.body.classList.remove('modal-open');
 };
 const setConnectOpen = open => {
@@ -1130,6 +1203,7 @@ $('cancelConnect').addEventListener('click', hideConnect);
 
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
+  if ($('slideshowOverlay').classList.contains('show')) { try { slideshow.close(); } catch {} return; }
   if ($('photoViewer').classList.contains('show')) { try { photoViewer.close(); } catch {} return; }
   if (!$('playerOverlay').classList.contains('hidden') && typeof player !== 'undefined') { player.minimize(); return; }
   if (!$('settingsOverlay').classList.contains('hidden')) { $('settingsOverlay').classList.add('hidden'); unlock(); return; }
@@ -1187,7 +1261,7 @@ if (S3Client) {
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
   const PHOTO_EXT = ['jpg','jpeg','png','gif','webp','svg','avif','bmp','heic','heif'];
   const VIDEO_EXT = ['mp4','webm','mov','m4v','mkv','ogv'];
-  const APP_VERSION = '2.4.0';
+  const APP_VERSION = '2.5.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -1213,6 +1287,13 @@ if (S3Client) {
   const photoUrlCache = new Map();
   let photoLibObserver = null;
 
+  const photoExifCache = new Map();
+  const photoDurCache  = new Map();
+  const photoThumbCache = new Map();
+  let photoFilter = {type:'all', orient:'all', fav:false, from:'', to:'', minSize:0, ext:''};
+  let photoGroupByDate = true;
+  let photoTimeline = null;
+
   const itunesCache = new Map();
   const itunesQueue = [];
   let itunesBusy = false;
@@ -1222,10 +1303,7 @@ if (S3Client) {
   let tagBusy = 0;
   const TAG_PARALLEL = 2;
 
-  function enqueueEnsureTags(o) {
-    tagQueue.push(o);
-    drainTagQueue();
-  }
+  function enqueueEnsureTags(o) { tagQueue.push(o); drainTagQueue(); }
   function drainTagQueue() {
     while (tagBusy < TAG_PARALLEL && tagQueue.length) {
       const o = tagQueue.shift();
@@ -1463,7 +1541,7 @@ if (S3Client) {
     return '-' + fmtTime(r);
   }
 
-  /* ---------- ID3 ---------- */
+  /* ===== ID3 ===== */
   function decodeTextFrame(frame, utf8, latin1) {
     const enc = frame[0];
     let text = frame.subarray(1);
@@ -1617,7 +1695,8 @@ if (S3Client) {
       });
     }
   }
-    /* ---------- iTunes fallback ---------- */
+
+  /* ===== iTunes fallback ===== */
   function itunesEnqueue(task) {
     return new Promise((resolve, reject) => {
       itunesQueue.push({task, resolve, reject});
@@ -1678,7 +1757,6 @@ if (S3Client) {
       } catch (e) { logError('itunes', e); return null; }
     });
   }
-
   async function ensureTags(o) {
     if (!settings.readTags) return;
     const name = o.key.split('/').pop();
@@ -1716,7 +1794,7 @@ if (S3Client) {
     finally { tagLoading.delete(cacheKey); }
   }
 
-  /* ---------- S3 ops ---------- */
+  /* ===== S3 ops ===== */
   function showNeedBucket(msg) {
     $('pageTitle').textContent = 'Нужен Bucket';
     $('crumb').textContent = 'Укажите имя бакета в настройках подключения.';
@@ -1735,17 +1813,6 @@ if (S3Client) {
     document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === activeView));
     document.body.dataset.view = activeView;
     lsSet('cloud-last-view', activeView);
-    const isSpecial = activeView === 'player' || activeView === 'photos';
-    const heading = document.querySelector('.heading');
-    const crumb = $('crumb');
-    const toolbar = $('toolbar');
-    const bulkbar = $('bulkbar');
-    const notice = document.querySelector('.notice');
-    if (heading) heading.style.display = isSpecial ? 'none' : '';
-    if (crumb) crumb.style.display = isSpecial ? 'none' : '';
-    if (notice) notice.style.display = isSpecial ? 'none' : '';
-    if (toolbar) toolbar.style.display = isSpecial ? 'none' : '';
-    if (bulkbar) bulkbar.style.display = isSpecial ? 'none' : '';
   }
 
   function renderBuckets() {
@@ -1801,7 +1868,6 @@ if (S3Client) {
     }
     setStatus('Подключено');
     activeView = 'buckets'; currentBucket = ''; prefix = '';
-    document.body.dataset.view = 'buckets';
     renderBuckets(); setNav();
   }
 
@@ -2006,7 +2072,7 @@ if (S3Client) {
     $('selectedCount').textContent = `Выбрано: ${selected.size}`;
   }
 
-  /* ---------- Audio Library ---------- */
+  /* ===== Audio Library ===== */
   let audioLibObserver = null;
   let audioSortMode = 'name';
   let audioSortDir = 'asc';
@@ -2185,13 +2251,13 @@ if (S3Client) {
       sortMenu.classList.toggle('show');
       sortMenu.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === audioSortMode));
     };
-    document.addEventListener('click', () => sortMenu.classList.remove('show'), {once: true});
-
+    const closeAudioSort = () => { sortMenu.classList.remove('show'); };
+    document.addEventListener('click', closeAudioSort);
     sortMenu.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
       const mode = b.dataset.sort;
       if (audioSortMode === mode) audioSortDir = audioSortDir === 'asc' ? 'desc' : 'asc';
       else { audioSortMode = mode; audioSortDir = 'asc'; }
-      sortMenu.classList.remove('show');
+      closeAudioSort();
       renderAudioLibrary();
     });
 
@@ -2243,18 +2309,215 @@ if (S3Client) {
     $('listing').querySelectorAll('.audiorow').forEach(r => audioLibObserver.observe(r));
   }
 
-  /* ---------- Photos & Videos Library ---------- */
+  /* ===== Photos & Videos Library ===== */
+  async function fetchExif(object) {
+    const name = object.key.split('/').pop();
+    if (!isPhoto(name)) return null;
+    const cacheKey = currentBucket + '/' + object.key;
+    if (photoExifCache.has(cacheKey)) return photoExifCache.get(cacheKey);
+    if (photoExifCache.get(cacheKey + '#loading')) return null;
+    photoExifCache.set(cacheKey + '#loading', true);
+    try {
+      const url = await signed(object, 300);
+      const res = await fetch(url, {headers: {Range: 'bytes=0-131071'}});
+      if (!res.ok) return null;
+      const buf = new Uint8Array(await res.arrayBuffer());
+      let exifStart = -1;
+      for (let i = 2; i < buf.length - 8; i++) {
+        if (buf[i] === 0xFF && buf[i+1] === 0xE1) {
+          if (buf[i+4] === 0x45 && buf[i+5] === 0x78 && buf[i+6] === 0x69 && buf[i+7] === 0x66) {
+            exifStart = i + 10;
+            break;
+          }
+        }
+      }
+      if (exifStart < 0 || exifStart + 16 > buf.length) { photoExifCache.set(cacheKey, null); return null; }
+      const dv = new DataView(buf.buffer, buf.byteOffset + exifStart);
+      const le = dv.getUint16(0) === 0x4949;
+      const read16 = o => dv.getUint16(o, le);
+      const read32 = o => dv.getUint32(o, le);
+      if (read16(2) !== 0x002A) { photoExifCache.set(cacheKey, null); return null; }
+      const ifd0 = read32(4);
+      const tags = {};
+      const readIFD = (off) => {
+        if (off + 2 > dv.byteLength) return;
+        const n = read16(off);
+        for (let i = 0; i < n; i++) {
+          const p = off + 2 + i * 12;
+          if (p + 12 > dv.byteLength) break;
+          const tag = read16(p), type = read16(p+2), count = read32(p+4);
+          const valOff = p + 8;
+          if (type === 2) {
+            const len = count;
+            const start = len > 4 ? read32(valOff) : valOff;
+            if (start + len <= dv.byteLength) {
+              let s = '';
+              for (let k = 0; k < len; k++) s += String.fromCharCode(dv.getUint8(start + k));
+              tags[tag] = s.replace(/\0+$/, '');
+            }
+          } else if (type === 3 || type === 8) {
+            if (count === 1) tags[tag] = read16(valOff);
+            else if (count === 2) tags[tag] = [read16(valOff), read16(valOff+2)];
+            else {
+              const start = read32(valOff);
+              const arr = [];
+              for (let k = 0; k < count; k++) arr.push(read16(start + k*2));
+              tags[tag] = arr;
+            }
+          } else if (type === 4) {
+            if (count === 1) tags[tag] = read32(valOff);
+            else { const start = read32(valOff); const arr=[]; for(let k=0;k<count;k++) arr.push(read32(start+k*4)); tags[tag]=arr; }
+          } else if (type === 5) {
+            const start = read32(valOff);
+            if (count === 1) {
+              const a = read32(start), b = read32(start+4);
+              tags[tag] = b ? a/b : 0;
+            }
+          }
+        }
+      };
+      readIFD(ifd0);
+      if (tags[0x8769]) readIFD(tags[0x8769]);
+      if (tags[0x8825]) readIFD(tags[0x8825]);
+      let shotDate = null;
+      const dts = tags[0x9003] || tags[0x0132];
+      if (dts) {
+        const m = /^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(dts);
+        if (m) shotDate = new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +m[6]).getTime();
+      }
+      let orient = tags[0x0112] || 1;
+      const make  = tags[0x010F] || '';
+      const model = tags[0x0110] || '';
+      const iso   = tags[0x8827] || 0;
+      let gps = null;
+      if (tags[0x0001] && tags[0x0002] && tags[0x0003] && tags[0x0004]) {
+        const toDeg = (arr, ref) => {
+          const d = arr[0], m = arr[1] || 0, s = arr[2] || 0;
+          let v = d + m/60 + s/3600;
+          if (ref === 'S' || ref === 'W') v = -v;
+          return v;
+        };
+        const lat = toDeg(tags[0x0002], tags[0x0001]);
+        const lon = toDeg(tags[0x0004], tags[0x0003]);
+        if (lat || lon) gps = {lat, lon};
+      }
+      const out = {date: shotDate, orient, make, model, iso, gps};
+      photoExifCache.set(cacheKey, out);
+      return out;
+    } catch (e) { logError('fetchExif', e); photoExifCache.set(cacheKey, null); return null; }
+    finally { photoExifCache.delete(cacheKey + '#loading'); }
+  }
+
+  let thumbDB = null;
+  function openThumbDB() {
+    if (thumbDB) return Promise.resolve(thumbDB);
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open('cloud-thumbs', 1);
+      req.onupgradeneeded = () => { req.result.createObjectStore('thumbs'); };
+      req.onsuccess = () => { thumbDB = req.result; resolve(thumbDB); };
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function thumbGet(key) {
+    try {
+      const db = await openThumbDB();
+      return await new Promise(res => {
+        const tx = db.transaction('thumbs', 'readonly').objectStore('thumbs').get(key);
+        tx.onsuccess = () => res(tx.result || null);
+        tx.onerror = () => res(null);
+      });
+    } catch { return null; }
+  }
+  async function thumbPut(key, blob) {
+    try {
+      const db = await openThumbDB();
+      await new Promise((res, rej) => {
+        const tx = db.transaction('thumbs', 'readwrite').objectStore('thumbs').put(blob, key);
+        tx.onsuccess = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    } catch {}
+  }
+  async function makeThumbFromBlob(blob, max = 256) {
+    return new Promise(resolve => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => resolve(b), 'image/jpeg', 0.8);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+
+  function photoDateLabel(ts) {
+    if (!ts) return 'Без даты';
+    const d = new Date(ts);
+    const now = new Date();
+    const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    const yesterday = new Date(now); yesterday.setDate(now.getDate() - 1);
+    if (sameDay(d, now)) return 'Сегодня';
+    if (sameDay(d, yesterday)) return 'Вчера';
+    const diff = (now - d) / 86400000;
+    if (diff < 7) return 'Эта неделя';
+    if (d.getFullYear() === now.getFullYear()) {
+      return d.toLocaleString('ru-RU', {month: 'long', year: 'numeric'});
+    }
+    return d.toLocaleString('ru-RU', {year: 'numeric'});
+  }
+
+  function groupPhotosByDate(rows) {
+    const groups = new Map();
+    for (const o of rows) {
+      const key = currentBucket + '/' + o.key;
+      const exif = photoExifCache.get(key);
+      const ts = exif?.date || (o.LastModified ? new Date(o.LastModified).getTime() : 0);
+      const label = photoGroupByDate ? photoDateLabel(ts) : '';
+      if (!groups.has(label)) groups.set(label, []);
+      groups.get(label).push(o);
+    }
+    return [...groups.entries()];
+  }
+
   function photoSortList() {
     const dir = photoSortDir === 'desc' ? -1 : 1;
     const q = (localPhotoSearch || '').toLowerCase().trim();
     let a = photoLibrary.filter(o => {
-      if (!q) return true;
       const name = o.key.split('/').pop().toLowerCase();
-      return name.includes(q) || o.key.toLowerCase().includes(q);
+      const key = currentBucket + '/' + o.key;
+      const exif = photoExifCache.get(key);
+      const isV = isVideo(name);
+      if (q && !name.includes(q) && !o.key.toLowerCase().includes(q)) return false;
+      if (photoFilter.type !== 'all') {
+        if (photoFilter.type === 'photo' && isV) return false;
+        if (photoFilter.type === 'video' && !isV) return false;
+      }
+      if (photoFilter.fav && !favorites.has(key)) return false;
+      if (photoFilter.ext) {
+        const ext = name.split('.').pop();
+        if (ext !== photoFilter.ext) return false;
+      }
+      if (photoFilter.minSize > 0 && (o.Size || 0) < photoFilter.minSize * 1024 * 1024) return false;
+      const dt = exif?.date || (o.LastModified ? new Date(o.LastModified).getTime() : 0);
+      if (photoFilter.from && dt < new Date(photoFilter.from).getTime()) return false;
+      if (photoFilter.to   && dt > new Date(photoFilter.to).getTime() + 86400000) return false;
+      return true;
     });
     a.sort((x, y) => {
+      const kx = currentBucket + '/' + x.key;
+      const ky = currentBucket + '/' + y.key;
+      const ex = photoExifCache.get(kx);
+      const ey = photoExifCache.get(ky);
       if (photoSortMode === 'size') return ((y.Size || 0) - (x.Size || 0)) * dir;
-      if (photoSortMode === 'date') return (new Date(y.LastModified || 0) - new Date(x.LastModified || 0)) * dir;
+      const dx = ex?.date || (x.LastModified ? new Date(x.LastModified).getTime() : 0);
+      const dy = ey?.date || (y.LastModified ? new Date(y.LastModified).getTime() : 0);
+      if (photoSortMode === 'date') return (dy - dx) * dir;
       return x.key.localeCompare(y.key, undefined, {numeric: true, sensitivity: 'base'}) * dir;
     });
     return a;
@@ -2309,19 +2572,52 @@ if (S3Client) {
 
   async function loadPhotoThumb(tile, o) {
     const name = o.key.split('/').pop();
+    const cacheKey = currentBucket + '/' + o.key;
+    const isV = isVideo(name);
     try {
-      const url = await getMediaUrl(o);
-      if (isVideo(name)) {
+      let thumbBlob = isV ? null : await thumbGet(cacheKey);
+      if (!thumbBlob && !isV) {
+        const url = await getMediaUrl(o);
+        const res = await fetch(url);
+        if (res.ok) {
+          const blob = await res.blob();
+          thumbBlob = await makeThumbFromBlob(blob, 256);
+          if (thumbBlob) thumbPut(cacheKey, thumbBlob);
+        }
+      }
+      if (thumbBlob && !isV) {
+        const turl = URL.createObjectURL(thumbBlob);
+        photoThumbCache.set(cacheKey, turl);
+        const img = new Image();
+        img.alt = ''; img.decoding = 'async'; img.className = 'p-thumb';
+        img.onload = async () => {
+          tile.querySelector('.p-fallback')?.remove();
+          tile.insertBefore(img, tile.querySelector('.p-name'));
+          img.classList.add('loaded');
+          const exif = await fetchExif(o);
+          if (exif?.orient) {
+            const rot = {3:180, 6:90, 8:-90}[exif.orient] || 0;
+            if (rot) img.style.transform = `rotate(${rot}deg)`;
+          }
+        };
+        img.src = turl;
+      } else if (isV) {
+        const url = await getMediaUrl(o);
         const v = document.createElement('video');
-        v.muted = true;
-        v.playsInline = true;
-        v.preload = 'metadata';
-        v.src = url + '#t=0.1';
+        v.muted = true; v.playsInline = true; v.preload = 'metadata';
+        v.src = url + '#t=0.5';
         v.className = 'p-thumb';
         v.onloadeddata = () => {
           tile.querySelector('.p-fallback')?.remove();
-          tile.insertBefore(v, tile.querySelector('.p-check'));
+          tile.insertBefore(v, tile.querySelector('.p-name'));
           v.classList.add('loaded');
+          if (v.duration && isFinite(v.duration)) {
+            photoDurCache.set(cacheKey, v.duration);
+            const dur = document.createElement('span');
+            dur.className = 'p-dur';
+            dur.textContent = fmtTime(Math.round(v.duration));
+            tile.appendChild(dur);
+          }
         };
         v.onerror = () => {};
         const badge = document.createElement('span');
@@ -2329,19 +2625,19 @@ if (S3Client) {
         badge.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
         tile.appendChild(badge);
       } else {
+        const url = await getMediaUrl(o);
         const img = new Image();
-        img.alt = '';
-        img.decoding = 'async';
-        img.className = 'p-thumb';
+        img.alt = ''; img.decoding = 'async'; img.className = 'p-thumb';
         img.onload = () => {
           tile.querySelector('.p-fallback')?.remove();
-          tile.insertBefore(img, tile.querySelector('.p-check'));
+          tile.insertBefore(img, tile.querySelector('.p-name'));
           img.classList.add('loaded');
         };
         img.onerror = () => {};
         img.src = url;
       }
     } catch {}
+    if (!isV) fetchExif(o).catch(() => {});
   }
 
   function renderPhotoLibrary() {
@@ -2363,11 +2659,15 @@ if (S3Client) {
 
     const rows = photoSortList();
     const selCount = photoSelected.size;
+    const filterActive = photoFilter.type !== 'all' || photoFilter.fav || photoFilter.from || photoFilter.to || photoFilter.minSize > 0 || photoFilter.ext;
+    const exts = [...new Set(photoLibrary.map(o => o.key.split('.').pop().toLowerCase()))].sort();
+
+    const groups = photoGroupByDate ? groupPhotosByDate(rows) : [['', rows]];
 
     $('listing').innerHTML = `
       <div class="photo-header">
         <h1>Фото</h1>
-        <span class="sub">${photoLibrary.length} файлов</span>
+        <span class="sub">${rows.length} ${filterActive ? 'из ' + photoLibrary.length : ''} файлов</span>
       </div>
       <div class="photo-search">
         <svg class="ui-icon ps-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
@@ -2375,6 +2675,7 @@ if (S3Client) {
       </div>
       <div class="photo-toolbar">
         <div class="pt-left">
+          <button class="pt-btn photo-filter-btn" id="photoFilterBtn">Фильтры${filterActive ? ' <span class="badge">!</span>' : ''}</button>
           <div class="pt-sort-wrap">
             <button class="pt-btn" id="photoSortBtn">
               <span>Сортировать</span>
@@ -2391,25 +2692,69 @@ if (S3Client) {
           <button class="pt-btn" id="photoSelectAll">${selCount ? 'Снять' : 'Выбрать все'}</button>
         </div>
       </div>
+      <div class="photo-filters" id="photoFilters" style="display:none">
+        <label>Тип
+          <select id="pfType">
+            <option value="all" ${photoFilter.type === 'all' ? 'selected' : ''}>Все</option>
+            <option value="photo" ${photoFilter.type === 'photo' ? 'selected' : ''}>Только фото</option>
+            <option value="video" ${photoFilter.type === 'video' ? 'selected' : ''}>Только видео</option>
+          </select>
+        </label>
+        <label>Расширение
+          <select id="pfExt">
+            <option value="">Любое</option>
+            ${exts.map(e => `<option value="${e}" ${photoFilter.ext === e ? 'selected' : ''}>${e.toUpperCase()}</option>`).join('')}
+          </select>
+        </label>
+        <label>С даты
+          <input type="date" id="pfFrom" value="${photoFilter.from || ''}">
+        </label>
+        <label>По дату
+          <input type="date" id="pfTo" value="${photoFilter.to || ''}">
+        </label>
+        <label>Мин. размер (МБ)
+          <input type="number" id="pfMinSize" min="0" step="1" value="${photoFilter.minSize || 0}">
+        </label>
+        <label class="pf-toggle"><input type="checkbox" id="pfFav" ${photoFilter.fav ? 'checked' : ''}> Только избранные</label>
+        <button class="ghost" id="pfReset" style="align-self:flex-end">Сбросить</button>
+      </div>
       ${selCount ? `<div class="photo-bulkbar">
-        <span class="muted">Выбрано: ${selCount}</span>
-        <span class="spacer"></span>
-        <button class="ghost" id="photoBulkDownload">Скачать</button>
-        <button class="ghost" id="photoBulkFav">В избранное</button>
-        <button class="danger" id="photoBulkDelete">Удалить</button>
-        <button class="ghost" id="photoBulkClear">Снять</button>
+        <span class="muted photo-bulk-count">Выбрано: ${selCount}</span>
+        <div class="photo-bulk-actions">
+          <button class="ghost" id="photoBulkDownload">Скачать</button>
+          <button class="ghost" id="photoBulkFav">В избранное</button>
+          <button class="danger" id="photoBulkDelete">Удалить</button>
+        </div>
+        <button class="ghost photo-bulk-clear" id="photoBulkClear">Снять</button>
       </div>` : ''}
-      <div class="photo-grid" id="photoGrid">
-        ${rows.map((o, i) => {
-          const name = o.key.split('/').pop();
-          const checked = photoSelected.has(o.key);
-          return `<button class="photo-tile ${checked ? 'selected' : ''}" data-photo="${i}" data-key="${esc(o.key)}">
-            <span class="p-fallback">${svgIcon(isVideo(name) ? 'video' : 'image')}</span>
-            <span class="p-check">✓</span>
-            <span class="p-name">${esc(name)}</span>
-          </button>`;
-        }).join('')}
+      <div class="photo-lib-wrap" id="photoLibWrap">
+        ${groups.map(([label, items]) => `
+          ${label ? `<div class="photo-section-head" data-sec="${esc(label)}">${esc(label)}</div>` : ''}
+          <div class="photo-grid" data-sec="${esc(label)}">
+            ${items.map((o) => {
+              const idx = rows.indexOf(o);
+              const name = o.key.split('/').pop();
+              const checked = photoSelected.has(o.key);
+              return `<button class="photo-tile ${checked ? 'selected' : ''}" data-photo="${idx}" data-key="${esc(o.key)}">
+                <span class="p-fallback">${svgIcon(isVideo(name) ? 'video' : 'image')}</span>
+                <span class="p-name">${esc(name)}</span>
+              </button>`;
+            }).join('')}
+          </div>`).join('')}
       </div>`;
+
+    if (photoTimeline) { photoTimeline.remove(); photoTimeline = null; }
+    if (photoGroupByDate && groups.length > 1) {
+      const tl = document.createElement('div');
+      tl.className = 'timeline';
+      tl.innerHTML = groups.map(([label]) => `<button data-tl="${esc(label)}">${esc(label)}</button>`).join('');
+      document.body.appendChild(tl);
+      photoTimeline = tl;
+      tl.querySelectorAll('[data-tl]').forEach(b => b.onclick = () => {
+        const sec = document.querySelector(`.photo-section-head[data-sec="${CSS.escape(b.dataset.tl)}"]`);
+        if (sec) sec.scrollIntoView({behavior: 'smooth', block: 'start'});
+      });
+    }
 
     const input = $('photoSearchInput');
     if (input) {
@@ -2431,14 +2776,28 @@ if (S3Client) {
       sortMenu.classList.toggle('show');
       sortMenu.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === photoSortMode));
     };
-    document.addEventListener('click', () => sortMenu.classList.remove('show'), {once: true});
+    const closePhotoSort = () => sortMenu.classList.remove('show');
+    document.addEventListener('click', closePhotoSort);
     sortMenu.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => {
       const mode = b.dataset.sort;
       if (photoSortMode === mode) photoSortDir = photoSortDir === 'asc' ? 'desc' : 'asc';
       else { photoSortMode = mode; photoSortDir = 'asc'; }
-      sortMenu.classList.remove('show');
+      closePhotoSort();
       renderPhotoLibrary();
     });
+
+    const filtersEl = $('photoFilters');
+    $('photoFilterBtn').onclick = () => {
+      filtersEl.style.display = filtersEl.style.display === 'none' ? 'flex' : 'none';
+    };
+    if (filterActive) filtersEl.style.display = 'flex';
+    $('pfType').onchange = e => { photoFilter.type = e.target.value; renderPhotoLibrary(); };
+    $('pfExt').onchange = e => { photoFilter.ext = e.target.value; renderPhotoLibrary(); };
+    $('pfFrom').onchange = e => { photoFilter.from = e.target.value; renderPhotoLibrary(); };
+    $('pfTo').onchange = e => { photoFilter.to = e.target.value; renderPhotoLibrary(); };
+    $('pfMinSize').onchange = e => { photoFilter.minSize = Number(e.target.value) || 0; renderPhotoLibrary(); };
+    $('pfFav').onchange = e => { photoFilter.fav = e.target.checked; renderPhotoLibrary(); };
+    $('pfReset').onclick = () => { photoFilter = {type:'all', orient:'all', fav:false, from:'', to:'', minSize:0, ext:''}; renderPhotoLibrary(); };
 
     $('photoSelectAll').onclick = () => {
       if (photoSelected.size) photoSelected.clear();
@@ -2508,7 +2867,7 @@ if (S3Client) {
     $('listing').querySelectorAll('.photo-tile').forEach(t => photoLibObserver.observe(t));
   }
 
-  /* ---------- Photo/Video Viewer ---------- */
+  /* ===== Photo/Video Viewer ===== */
   const photoViewer = (() => {
     const ov = $('photoViewer');
     const img = $('pvImg');
@@ -2521,6 +2880,10 @@ if (S3Client) {
     const downloadBtn = $('pvDownload');
     const favBtn = $('pvFav');
     const stage = $('pvStage');
+    const infoEl = $('pvInfo');
+    const infoBtn = $('pvInfoBtn');
+    const miniStrip = $('pvMiniStrip');
+    const slideshowBtn = $('pvSlideshow');
 
     let list = [], index = -1;
     let scale = 1, panX = 0, panY = 0;
@@ -2530,9 +2893,16 @@ if (S3Client) {
       scale = 1; panX = 0; panY = 0;
       img.style.transform = '';
       img.style.transition = '';
+      updateZoomPresets();
     }
     function applyTransform() {
       img.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      updateZoomPresets();
+    }
+    function updateZoomPresets() {
+      document.querySelectorAll('#pvZoomPresets button').forEach(b => {
+        b.classList.toggle('on', Math.abs(Number(b.dataset.zoom) - scale) < 0.05);
+      });
     }
 
     function setActive(i) {
@@ -2545,6 +2915,8 @@ if (S3Client) {
       counterEl.textContent = `${i + 1} / ${list.length}`;
       prevBtn.disabled = i <= 0;
       nextBtn.disabled = i >= list.length - 1;
+      renderMiniStrip();
+      updateInfo(name, o);
 
       const isV = isVideo(name);
       if (isV) {
@@ -2573,14 +2945,45 @@ if (S3Client) {
       updateFav();
     }
 
+    function renderMiniStrip() {
+      if (!miniStrip) return;
+      const start = Math.max(0, index - 20);
+      const end = Math.min(list.length, index + 20);
+      miniStrip.innerHTML = list.slice(start, end).map((o, k) => {
+        const i = start + k;
+        return `<img src="${esc(photoThumbCache.get(currentBucket + '/' + o.key) || '')}" data-mi="${i}" class="${i === index ? 'active' : ''}" alt="">`;
+      }).join('');
+      miniStrip.querySelectorAll('img').forEach(el => el.onclick = () => setActive(+el.dataset.mi));
+      const active = miniStrip.querySelector('img.active');
+      if (active) active.scrollIntoView({inline: 'center', block: 'nearest'});
+    }
+
+    function updateInfo(name, o) {
+      if (!infoEl) return;
+      const key = currentBucket + '/' + o.key;
+      const exif = photoExifCache.get(key);
+      const dur = photoDurCache.get(key);
+      const parts = [];
+      parts.push(`<b>${esc(name)}</b>`);
+      if (o.Size) parts.push(`Размер: ${formatSize(o.Size)}`);
+      if (o.LastModified) parts.push(`Изменён: ${new Date(o.LastModified).toLocaleString()}`);
+      if (exif?.date) parts.push(`Снято: ${new Date(exif.date).toLocaleString()}`);
+      if (exif?.make || exif?.model) parts.push(`Камера: ${esc([exif.make, exif.model].filter(Boolean).join(' '))}`);
+      if (exif?.iso) parts.push(`ISO: ${exif.iso}`);
+      if (exif?.gps) parts.push(`GPS: <a href="https://www.openstreetmap.org/?mlat=${exif.gps.lat}&mlon=${exif.gps.lon}#map=15/${exif.gps.lat}/${exif.gps.lon}" target="_blank" rel="noopener" style="color:var(--blue)">${exif.gps.lat.toFixed(5)}, ${exif.gps.lon.toFixed(5)}</a>`);
+      if (dur) parts.push(`Длительность: ${fmtTime(Math.round(dur))}`);
+      infoEl.innerHTML = parts.join('<br>');
+    }
+
+    infoBtn.onclick = () => infoEl.classList.toggle('show');
+
     function updateFav() {
       const o = list[index];
       if (!o) return;
       const liked = favorites.has(currentBucket + '/' + o.key);
-      favBtn.dataset.liked = liked ? '1' : '';
       favBtn.innerHTML = liked
-        ? `<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg> В избранном`
-        : `<svg class="ui-icon" viewBox="0 0 24 24" fill="none"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg> В избранное`;
+        ? `<svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg> В избранном`
+        : `<svg class="ui-icon" viewBox="0 0 24 24" fill="none"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg> В избранное`;
     }
 
     function open(items, i) {
@@ -2596,6 +2999,7 @@ if (S3Client) {
       videoEl.removeAttribute('src');
       videoEl.load();
       resetZoom();
+      infoEl.classList.remove('show');
       list = []; index = -1;
       unlock();
     }
@@ -2621,6 +3025,14 @@ if (S3Client) {
       updateFav();
       toast(favorites.has(k) ? 'Добавлено в избранное' : 'Удалено из избранного');
     };
+
+    document.querySelectorAll('#pvZoomPresets button').forEach(b => b.onclick = () => {
+      scale = Number(b.dataset.zoom);
+      if (scale === 1) resetZoom();
+      else { img.style.transition = 'transform .18s'; panX = 0; panY = 0; applyTransform(); }
+    });
+
+    slideshowBtn.onclick = () => { try { slideshow.open(list, index); } catch {} };
 
     stage.addEventListener('pointerdown', e => {
       if (e.target.closest('button')) return;
@@ -2694,12 +3106,81 @@ if (S3Client) {
           if (videoEl.paused) videoEl.play().catch(() => {}); else videoEl.pause();
         } else next();
       }
+      else if (e.key === 'i' || e.key === 'I') { infoBtn.click(); }
+      else if (e.key === '+' || e.key === '=') { scale = Math.min(4, scale * 1.2); applyTransform(); }
+      else if (e.key === '-') { scale = Math.max(1, scale / 1.2); if (scale === 1) resetZoom(); else applyTransform(); }
+      else if (e.key === '0') { resetZoom(); }
+      else if (e.key === 'f' || e.key === 'F') {
+        if (document.fullscreenElement) document.exitFullscreen(); else ov.requestFullscreen?.().catch(() => {});
+      }
     });
 
     return {open, close};
   })();
 
-  /* ---------- Preview ---------- */
+  /* ===== Slideshow ===== */
+  const slideshow = (() => {
+    const ov = $('slideshowOverlay');
+    const img = $('ssImg');
+    const pauseBtn = $('ssPause');
+    const closeBtn = $('ssClose');
+    let list = [], index = 0, timer = null, paused = false;
+    const INTERVAL = 3500;
+    const ICON_PAUSE_SS = '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>';
+    const ICON_PLAY_SS  = '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>';
+
+    function show(i) {
+      if (!list.length) return;
+      index = (i + list.length) % list.length;
+      const o = list[index];
+      getMediaUrl(o).then(url => {
+        img.classList.remove('show');
+        img.src = url;
+        img.onload = () => img.classList.add('show');
+        img.onerror = () => img.classList.add('show');
+      }).catch(() => {});
+    }
+    function tick() {
+      if (paused) return;
+      show(index + 1);
+    }
+    function open(items, start = 0) {
+      list = items.filter(o => !isVideo(o.key.split('/').pop()));
+      if (!list.length) { toast('Нет фото для слайдшоу'); return; }
+      index = Math.max(0, Math.min(list.length - 1, start));
+      ov.classList.add('show');
+      lock();
+      show(index);
+      timer = setInterval(tick, INTERVAL);
+      paused = false;
+      pauseBtn.innerHTML = ICON_PAUSE_SS;
+    }
+    function close() {
+      ov.classList.remove('show');
+      img.src = '';
+      img.classList.remove('show');
+      if (timer) { clearInterval(timer); timer = null; }
+      list = []; index = 0;
+      unlock();
+    }
+    pauseBtn.onclick = () => {
+      paused = !paused;
+      pauseBtn.innerHTML = paused ? ICON_PLAY_SS : ICON_PAUSE_SS;
+    };
+    closeBtn.onclick = close;
+    ov.onclick = e => { if (e.target === ov) close(); };
+    document.addEventListener('keydown', e => {
+      if (!ov.classList.contains('show')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') show(index + 1);
+      else if (e.key === 'ArrowLeft') show(index - 1);
+      else if (e.key === ' ') { e.preventDefault(); pauseBtn.click(); }
+    });
+
+    return {open, close};
+  })();
+
+  /* ===== Preview ===== */
   async function preview(o) {
     try {
       const url = await signed(o);
@@ -2738,7 +3219,7 @@ if (S3Client) {
     }
   }
 
-  /* ---------- Custom Audio Player ---------- */
+  /* ===== Custom Audio Player ===== */
   const player = (() => {
     const ov = $('playerOverlay');
     const audio = $('playerAudio');
@@ -3431,7 +3912,7 @@ if (S3Client) {
     };
   })();
 
-  /* ---------- Actions ---------- */
+  /* ===== Actions ===== */
   async function showActions(o) {
     if (!o) return;
     const key = o.key;
@@ -3699,7 +4180,7 @@ if (S3Client) {
     if (activeView === 'photos') loadPhotoLibrary(true).catch(() => {});
   }
 
-  /* ---------- Providers ---------- */
+  /* ===== Providers ===== */
   const PROVIDERS = {
     aws: {endpoint: '', region: 'us-east-1', hint: 'https://s3.<region>.amazonaws.com'},
     minio: {endpoint: 'http://localhost:9000', region: 'us-east-1'},
@@ -3717,7 +4198,7 @@ if (S3Client) {
     if (p.hint) $('endpoint').placeholder = p.hint;
   };
 
-  /* ---------- Connect ---------- */
+  /* ===== Connect ===== */
   function makeClient() {
     const endpoint = $('endpoint').value.trim();
     const region = $('region').value.trim();
@@ -3787,7 +4268,6 @@ if (S3Client) {
         }
         setStatus('Подключено');
         activeView = 'buckets'; currentBucket = ''; prefix = '';
-        document.body.dataset.view = 'buckets';
         renderBuckets(); setNav();
         hideConnect();
       }
@@ -3818,7 +4298,7 @@ if (S3Client) {
   $('connectSubmit').addEventListener('click', () => connectSubmit());
   $('connectForm').addEventListener('submit', e => { e.preventDefault(); connectSubmit(); });
 
-  /* ---------- Settings ---------- */
+  /* ===== Settings ===== */
   function renderSettings() {
     const panes = $('settingsPanes');
     const maskedKey = cfg?.accessKeyId ? cfg.accessKeyId.slice(0, 4) + '…' + cfg.accessKeyId.slice(-4) : '—';
@@ -4104,7 +4584,7 @@ if (S3Client) {
     applySettings(); renderSettings(); toast('Настройки сброшены');
   };
 
-  /* ---------- Top-level controls ---------- */
+  /* ===== Top-level controls ===== */
   $('uploadBtn').onclick = () => $('fileInput').click();
   $('fileInput').onchange = async e => { await uploadFiles([...e.target.files]); e.target.value = ''; };
   $('newFolder').onclick = () => createFolder().catch(e => notify('Ошибка', explainS3Error(e, 'Не удалось создать папку')));
@@ -4257,7 +4737,7 @@ if (S3Client) {
     if (e.dataTransfer?.files?.length) await uploadFiles([...e.dataTransfer.files]);
   });
 
-  /* ---------- Продолжить с последнего места ---------- */
+  /* ===== Продолжить с последнего места ===== */
   const LAST_KEY = 'cloud-last-track';
   function saveLastPlace() {
     const key = player.currentKey();
@@ -4268,19 +4748,6 @@ if (S3Client) {
   }
   setInterval(saveLastPlace, 5000);
   window.addEventListener('beforeunload', saveLastPlace);
-
-  async function resumeLastPlace() {
-    try {
-      const x = JSON.parse(lsGet(LAST_KEY, 'null'));
-      if (!x || !x.key || x.bucket !== currentBucket) { toast('Нет сохранённого трека'); return; }
-      if (Date.now() - (x.ts || 0) > 7 * 24 * 3600 * 1000) { toast('Слишком старая запись'); return; }
-      const o = audioLibrary.find(t => t.key === x.key);
-      if (!o) { toast('Трек не найден в библиотеке'); return; }
-      await player.open(o, audioLibrary);
-      const a = $('playerAudio');
-      if (x.time > 0 && a.duration > x.time) a.currentTime = x.time;
-    } catch { toast('Не удалось восстановить'); }
-  }
 
   applySettings();
   $('sortSelect').value = settings.defaultSortBy;
