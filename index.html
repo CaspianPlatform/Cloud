@@ -714,6 +714,22 @@ body[data-view="photos"] .content{padding-top:18px}
   body[data-view="player"] .content{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
 }
 @media(max-width:390px){.photo-filters{grid-template-columns:minmax(0,1fr)}.photo-filters .pf-toggle{grid-column:1}.nav{font-size:8px}}
+@media(max-width:760px){
+  main,.content,#listing{min-width:0;max-width:100%;}
+  .heading{width:100%;min-width:0;}
+  .heading h1{flex:1 1 100%;width:100%;}
+  .heading .status{flex:0 1 auto;min-width:0;}
+  .heading .actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .heading .actions button{min-width:0;width:100%;}
+  .gridfiles{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .filecard{min-width:0;max-width:100%;}
+  .filecard .bigico{max-width:100%;}
+  .filecard .fname,.filecard .meta{min-width:0;overflow-wrap:anywhere;}
+  .toolbar>*{min-width:0;max-width:100%;}
+  .table{min-width:0;}
+}
+@media(max-width:390px){.gridfiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.filecard{padding-left:9px;padding-right:9px}}
+
 
 
 .trash-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 12px;color:var(--muted);font-size:13px}
@@ -4403,7 +4419,10 @@ if (S3Client) {
       setStatus('Ошибка');
       if (silent) {
         showConnect();
-        setError(err?.message || err?.name || String(err));
+        setError(explainS3Error(err, 'Не удалось восстановить подключение'));
+        $('pageTitle').textContent = 'Подключение к S3';
+        $('crumb').textContent = 'Проверьте параметры подключения и сообщение об ошибке.';
+        $('listing').innerHTML = '<div class="empty"><b>Не удалось восстановить подключение</b>Сохранённые параметры оставлены без изменений. Откройте настройки подключения и проверьте сообщение об ошибке.</div>';
       } else {
         setError(err?.message || err?.name || String(err));
       }
@@ -4887,7 +4906,19 @@ if (S3Client) {
 
   if (window.__autoConnect) {
     window.__autoConnect = false;
-    setTimeout(() => { try { connectSubmit({silent: true}); } catch {} }, 0);
+    // Restore the saved S3 session only after the SDK and every UI handler are ready.
+    // A previous view must not prevent the saved bucket from being loaded.
+    activeView = 'files';
+    setNav();
+    setStatus('Восстановление подключения…');
+    try {
+      await connectSubmit({silent: true});
+    } catch (err) {
+      logError('startup.autoConnect', err);
+      setStatus('Не подключено');
+      showConnect();
+      setError(explainS3Error(err, 'Не удалось восстановить подключение'));
+    }
   }
 }
 </script>
