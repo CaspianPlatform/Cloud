@@ -83,7 +83,15 @@ button.iconbtn{width:36px;height:36px;padding:0;display:inline-grid;place-items:
 main{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 60px);background:var(--bg)}
 aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12px}
 .nav{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid transparent;border-radius:8px;padding:11px 12px;color:var(--muted);font-weight:550;margin:2px 0;background:transparent}
-.nav.active{background:rgba(74,158,255,.13);border-color:rgba(74,158,255,.32);color:var(--blue)}
+ .nav.active{background:rgba(74,158,255,.13);border-color:rgba(74,158,255,.32);color:var(--blue)}
+.more-wrap{display:none;position:relative;min-width:0}
+.more-trigger{width:100%;height:48px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;color:#92939d;font-size:9px;line-height:1.2;border:1px solid transparent}
+.more-trigger .ico{font-size:18px;line-height:1.1}
+.more-trigger.active{background:rgba(74,158,255,.15);border-color:rgba(74,158,255,.25);color:var(--blue)}
+.more-menu{position:absolute;right:0;bottom:calc(100% + 12px);width:min(220px,calc(100vw - 24px));padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 36px rgba(0,0,0,.35);z-index:30}
+.more-item{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:12px;border-radius:9px;background:transparent;color:var(--text);border:0}
+.more-item:hover,.more-item.active{background:rgba(74,158,255,.13);color:var(--blue)}
+.more-item .ico{width:20px;display:inline-flex;justify-content:center}
 .nav .ico{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .sidebottom{margin-top:24px;padding:12px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
 
@@ -606,12 +614,14 @@ body[data-view="photos"] .content{padding-top:18px}
   .search{width:auto;flex:1;max-width:none}
   .search input{padding:9px 9px 9px 32px;font-size:13px}
   main{display:block;min-height:calc(100dvh - 58px)}
-  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
+  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
   html[data-theme="light"] aside{background:rgba(255,255,255,.97)}
   .nav{min-width:0;width:100%;height:48px;margin:0;padding:5px 2px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border:0;border-radius:8px;background:transparent;color:#92939d;font-size:9px;line-height:1.2;white-space:nowrap}
   .nav .ico{width:auto;font-size:18px;line-height:1.1}
   .nav.active{background:rgba(74,158,255,.15);border-color:rgba(74,158,255,.25);color:var(--blue)}
   .nav:active{transform:scale(.97)}
+  aside > .nav[data-view="buckets"],aside > .nav[data-view="favorites"],aside > .nav[data-view="trash"]{display:none}
+  .more-wrap{display:block}
   .sidebottom{display:none}
   .content{padding:18px 13px calc(168px + env(safe-area-inset-bottom))}
   .heading h1{font-size:19px}
@@ -738,10 +748,6 @@ body[data-view="photos"] .content{padding-top:18px}
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
       Файлы
     </button>
-    <button class="nav" data-view="buckets">
-      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 8.5h18M8 13h8"/></svg></span>
-      Бакеты
-    </button>
     <button class="nav" data-view="player">
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
       Плеер
@@ -750,14 +756,17 @@ body[data-view="photos"] .content{padding-top:18px}
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>
       Фото
     </button>
-    <button class="nav" data-view="favorites">
-      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg></span>
-      Избранное
-    </button>
-    <button class="nav" data-view="trash">
-      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></span>
-      Корзина
-    </button>
+    <div class="more-wrap" id="moreWrap">
+      <button class="more-trigger" id="moreTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">
+        <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span>
+        Ещё
+      </button>
+      <div class="more-menu hidden" id="moreMenu" role="menu" aria-label="Дополнительные разделы">
+        <button class="more-item" data-view="favorites" type="button" role="menuitem"><span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg></span>Избранное</button>
+        <button class="more-item" data-view="trash" type="button" role="menuitem"><span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></span>Корзина</button>
+        <button class="more-item" data-view="buckets" type="button" role="menuitem"><span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 8.5h18M8 13h8"/></svg></span>Бакеты</button>
+      </div>
+    </div>
     <div class="sidebottom">S3-compatible storage manager<br>Ваши данные остаются в вашем хранилище.</div>
   </aside>
 
@@ -1835,6 +1844,8 @@ if (S3Client) {
     $('newFolder')?.classList.toggle('hidden', !['files'].includes(activeView));
     $('uploadBtn')?.classList.toggle('hidden', !['files'].includes(activeView));
     document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === activeView));
+    document.querySelectorAll('.more-item').forEach(b => b.classList.toggle('active', b.dataset.view === activeView));
+    $('moreTrigger')?.classList.toggle('active', ['buckets','favorites','trash'].includes(activeView));
     document.body.dataset.view = activeView;
     lsSet('cloud-last-view', activeView);
   }
@@ -1863,7 +1874,24 @@ if (S3Client) {
     currentBucket = name; prefix = ''; activeView = 'files'; selected.clear();
     audioLibraryLoadedFor = '';
     photoLibraryLoadedFor = '';
-    try { await refreshObjects(); setNav(); }
+    try {
+      await refreshObjects();
+      // Remember the last explicitly selected bucket when connection settings
+      // are already being persisted. This lets auto-connect reopen that bucket
+      // after a page reload, including accounts without ListAllMyBuckets access.
+      const savedConfig = lsGet('tw-s3-config');
+      if (savedConfig) {
+        try {
+          const saved = JSON.parse(savedConfig);
+          if (saved && typeof saved === 'object') {
+            saved.bucket = name;
+            lsSet('tw-s3-config', JSON.stringify(saved));
+          }
+        } catch (e) { logError('persistSelectedBucket', e); }
+      }
+      if (cfg) cfg.bucket = name;
+      setNav();
+    }
     catch (e) {
       currentBucket = prevBucket; prefix = prevPrefix; activeView = prevView;
       throw e;
@@ -4739,7 +4767,27 @@ if (S3Client) {
   };
   $('clearSelection').onclick = () => { selected.clear(); renderObjects(); };
 
-  document.querySelectorAll('.nav').forEach(b => b.onclick = async () => {
+  $('moreTrigger')?.addEventListener('click', e => {
+    e.stopPropagation();
+    const menu = $('moreMenu'); if (!menu) return;
+    const opening = menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', !opening);
+    $('moreTrigger').setAttribute('aria-expanded', String(opening));
+  });
+  document.addEventListener('click', e => {
+    if (!$('moreWrap')?.contains(e.target)) {
+      $('moreMenu')?.classList.add('hidden');
+      $('moreTrigger')?.setAttribute('aria-expanded','false');
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !$('moreMenu')?.classList.contains('hidden')) {
+      $('moreMenu').classList.add('hidden'); $('moreTrigger')?.setAttribute('aria-expanded','false'); $('moreTrigger')?.focus();
+    }
+  });
+
+  document.querySelectorAll('.nav, .more-item').forEach(b => b.onclick = async () => {
+    $('moreMenu')?.classList.add('hidden'); $('moreTrigger')?.setAttribute('aria-expanded','false');
     if (!client) return showConnect();
     const requestId = ++navRequestId;
     activeView = b.dataset.view; setNav();
