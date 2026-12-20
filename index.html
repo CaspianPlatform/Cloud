@@ -134,8 +134,8 @@ aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 12
 .filecard .tag-line{font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .filecard .pick{position:absolute;top:10px;right:10px}
 .filecard.selected{background:rgba(74,158,255,.10);border-color:var(--blue)}
-.filecard .card-actions{position:absolute;bottom:10px;right:10px;display:flex;gap:8px;align-items:center;justify-content:center;z-index:2}
-.filecard .menu-btn,.filecard .play-btn{position:static;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:10px;display:grid;place-items:center;padding:0;flex:none}
+.filecard .card-actions{position:absolute;bottom:10px;right:10px;display:flex;gap:6px;align-items:center;z-index:2}
+.filecard .menu-btn,.filecard .play-btn{position:static;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;padding:0;flex:none}
 .filecard .play-btn{background:var(--blue);border:1px solid var(--blue);color:#fff}
 .filecard .play-btn:hover{background:#3b8edb}
 .filecard .menu-btn{background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff}
@@ -539,7 +539,7 @@ html[data-theme="light"] .pv-top button:hover{background:rgba(0,0,0,.12)}
 .pv-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;touch-action:none}
 .pv-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;transition:transform .18s ease-out,opacity .2s}
 .pv-stage video{max-width:100%;max-height:100%;border-radius:8px;background:#000}
-.pv-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:#fff;display:grid;place-items:center;padding:0;z-index:2}
+.pv-nav{display:none!important;position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);border:0;color:#fff;display:grid;place-items:center;padding:0;z-index:2}
 html[data-theme="light"] .pv-nav{background:rgba(0,0,0,.06);color:#111}
 .pv-nav:hover{background:rgba(255,255,255,.25)}
 .pv-nav.prev{left:10px}
@@ -561,7 +561,7 @@ html[data-theme="light"] .pv-mini-strip{background:rgba(0,0,0,.06)}
 .pv-info{position:absolute;top:58px;right:10px;z-index:4;background:rgba(0,0,0,.85);color:#fff;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.55;max-width:min(320px,80vw);display:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 html[data-theme="light"] .pv-info{background:rgba(255,255,255,.95);color:#111;border:1px solid var(--line)}
 .pv-info.show{display:block}
-.pv-zoom-presets{display:flex;gap:6px;padding:6px 10px;justify-content:center;flex:none}
+.pv-zoom-presets{display:none!important;display:flex;gap:6px;padding:6px 10px;justify-content:center;flex:none}
 .pv-zoom-presets button{height:32px;padding:0 12px;border-radius:16px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:600}
 html[data-theme="light"] .pv-zoom-presets button{background:rgba(0,0,0,.06);color:#111}
 .pv-zoom-presets button.on{background:var(--blue);color:#fff}
@@ -606,7 +606,7 @@ body[data-view="photos"] .content{padding-top:18px}
   .search{width:auto;flex:1;max-width:none}
   .search input{padding:9px 9px 9px 32px;font-size:13px}
   main{display:block;min-height:calc(100dvh - 58px)}
-  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
+  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
   html[data-theme="light"] aside{background:rgba(255,255,255,.97)}
   .nav{min-width:0;width:100%;height:48px;margin:0;padding:5px 2px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border:0;border-radius:8px;background:transparent;color:#92939d;font-size:9px;line-height:1.2;white-space:nowrap}
   .nav .ico{width:auto;font-size:18px;line-height:1.1}
@@ -622,8 +622,8 @@ body[data-view="photos"] .content{padding-top:18px}
   .dialog{padding:17px;border-radius:14px;max-height:calc(100dvh - 18px)}
   .overlay{padding:9px;align-items:flex-start}
   .gridfiles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
-  .filecard{padding:11px 11px 64px;min-height:176px}
-  .filecard .play-btn,.filecard .menu-btn{width:44px;height:44px;min-width:44px;min-height:44px}
+  .filecard{padding:11px 11px 48px;min-height:160px}
+  .filecard .play-btn,.filecard .menu-btn{width:44px;height:44px}.filecard .play-btn{margin-right:8px}
   .table td.right .iconbtn{width:32px;height:32px}
   .toolbar select{max-width:130px}
   #connectOverlay{padding:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));align-items:center}
@@ -680,12 +680,34 @@ body[data-view="photos"] .content{padding-top:18px}
   .content{padding-bottom:96px}
 }
 
-/* Touch-friendly file actions; keeps action controls clear of card text. */
-.filecard{padding-bottom:64px}
-.filecard .card-actions{min-height:44px}
-@media(min-width:761px){
-  .filecard{padding-bottom:64px}
+/* Responsive refinements */
+@media(max-width:760px){
+  .photo-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}
+  .photo-filters label{min-width:0;width:100%;flex:none}
+  .photo-filters .pf-toggle{grid-column:1/-1;align-self:center;min-height:34px}
+  .heading{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .heading h1{min-width:0;flex:1 1 100%;overflow-wrap:anywhere}
+  .heading .status{max-width:100%;font-size:11px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+  .toolbar{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+  .toolbar .spacer{display:none}
+  .toolbar select{min-width:0;max-width:none;flex:1 1 100px}
+  #listing{min-width:0;width:100%;overflow-x:auto}
+  .table{table-layout:fixed;width:100%;font-size:12px}
+  .table th,.table td{padding:9px 6px;overflow-wrap:anywhere}
+  .table td:first-child{width:auto}
+  .table td.right{width:92px;white-space:nowrap}
+  .table td.right .iconbtn{width:40px;height:40px;margin:0 3px!important}
+  .filecard .play-btn,.filecard .menu-btn{width:44px;height:44px}
+  .filecard .card-actions{display:flex;flex-direction:column;gap:8px;right:8px;top:8px}
+  .content{padding-top:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  body[data-view="player"] .content{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
 }
+@media(max-width:390px){.photo-filters{grid-template-columns:minmax(0,1fr)}.photo-filters .pf-toggle{grid-column:1}.nav{font-size:8px}}
+
+
+.trash-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 12px;color:var(--muted);font-size:13px}
+.trash-list{display:flex;flex-direction:column;gap:8px}.trash-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}.trash-main{display:flex;flex-direction:column;gap:4px;min-width:0}.trash-main b{overflow-wrap:anywhere}.trash-main span,.trash-main small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.trash-actions{display:flex;gap:7px;flex:none}.trash-actions button{min-height:38px}.danger{color:#fff!important;background:#b83232!important;border-color:#b83232!important}@media(max-width:560px){.trash-row{align-items:stretch;flex-direction:column}.trash-actions{display:grid;grid-template-columns:1fr 1fr}.trash-actions button{min-width:0;padding:8px 5px;font-size:12px}}
 
 </style>
 </head>
@@ -732,6 +754,10 @@ body[data-view="photos"] .content{padding-top:18px}
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg></span>
       Избранное
     </button>
+    <button class="nav" data-view="trash">
+      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></span>
+      Корзина
+    </button>
     <div class="sidebottom">S3-compatible storage manager<br>Ваши данные остаются в вашем хранилище.</div>
   </aside>
 
@@ -775,7 +801,6 @@ body[data-view="photos"] .content{padding-top:18px}
     <div id="bulkbar" class="toolbar hidden">
       <span id="selectedCount" class="muted"></span>
       <span class="spacer"></span>
-      <button id="bulkDownload">Скачать</button>
       <button id="bulkDelete" class="danger">Удалить</button>
       <button id="clearSelection" class="ghost">Снять выделение</button>
     </div>
@@ -1029,20 +1054,9 @@ body[data-view="photos"] .content{padding-top:18px}
     </button>
   </div>
   <div class="pv-stage" id="pvStage">
-    <button class="pv-nav prev" id="pvPrev" aria-label="Предыдущее">
-      <svg class="ui-icon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
-    </button>
     <img id="pvImg" alt="">
     <video id="pvVideo" playsinline controls preload="metadata" style="display:none;max-width:100%;max-height:100%;border-radius:8px"></video>
-    <button class="pv-nav next" id="pvNext" aria-label="Следующее">
-      <svg class="ui-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
-    </button>
     <div class="pv-info" id="pvInfo"></div>
-  </div>
-  <div class="pv-zoom-presets" id="pvZoomPresets">
-    <button data-zoom="1">1×</button>
-    <button data-zoom="2">2×</button>
-    <button data-zoom="4">4×</button>
   </div>
   <div class="pv-mini-strip" id="pvMiniStrip"></div>
   <div class="pv-bottom">
@@ -1053,9 +1067,6 @@ body[data-view="photos"] .content{padding-top:18px}
     <button id="pvFav">
       <svg class="ui-icon" viewBox="0 0 24 24" fill="none"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg>
       В избранное
-    </button>
-    <button id="pvSlideshow" title="Слайдшоу" aria-label="Слайдшоу">
-      <svg class="ui-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>
     </button>
     <span class="pv-counter" id="pvCounter">—</span>
   </div>
@@ -1269,10 +1280,12 @@ if (S3Client) {
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
   const PHOTO_EXT = ['jpg','jpeg','png','gif','webp','svg','avif','bmp','heic','heif'];
   const VIDEO_EXT = ['mp4','webm','mov','m4v','mkv','ogv'];
-  const APP_VERSION = '2.5.0';
+  const APP_VERSION = '2.6.0';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
+  let navRequestId = 0;
+  const TRASH_PREFIX = '.cloud-trash/';
   let favorites = new Set((() => {
     try { const v = JSON.parse(lsGet('cloud-favorites', '[]')); return Array.isArray(v) ? v : []; }
     catch { return []; }
@@ -1818,12 +1831,16 @@ if (S3Client) {
   }
 
   function setNav() {
+    $('dropzone')?.classList.toggle('hidden', activeView !== 'files');
+    $('newFolder')?.classList.toggle('hidden', !['files'].includes(activeView));
+    $('uploadBtn')?.classList.toggle('hidden', !['files'].includes(activeView));
     document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === activeView));
     document.body.dataset.view = activeView;
     lsSet('cloud-last-view', activeView);
   }
 
   function renderBuckets() {
+    if (activeView !== 'buckets') return;
     $('pageTitle').textContent = 'Бакеты';
     $('crumb').textContent = 'Все доступные бакеты';
     $('toolbar').classList.add('hidden');
@@ -1887,11 +1904,12 @@ if (S3Client) {
       do {
         const r = await client.send(new ListObjectsV2Command({Bucket: currentBucket, Prefix: prefix, Delimiter: '/', ContinuationToken: token}));
         rows.push(
-          ...(r.CommonPrefixes || []).filter(x => typeof x?.Prefix === 'string' && x.Prefix.length).map(x => ({kind: 'folder', key: x.Prefix})),
-          ...(r.Contents || []).filter(x => typeof x?.Key === 'string' && x.Key !== prefix).map(x => ({kind: 'file', ...x, key: x.Key}))
+          ...(r.CommonPrefixes || []).filter(x => typeof x?.Prefix === 'string' && x.Prefix.length && !x.Prefix.startsWith(TRASH_PREFIX)).map(x => ({kind: 'folder', key: x.Prefix})),
+          ...(r.Contents || []).filter(x => typeof x?.Key === 'string' && x.Key !== prefix && !x.Key.startsWith(TRASH_PREFIX)).map(x => ({kind: 'file', ...x, key: x.Key}))
         );
         token = r.IsTruncated ? r.NextContinuationToken : null;
       } while (token);
+      if (activeView !== 'files' && activeView !== 'favorites') return;
       objects = rows; selected.clear();
       setStatus('Подключено'); renderObjects();
     } catch (err) {
@@ -1923,6 +1941,7 @@ if (S3Client) {
   const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
 
   function renderObjects() {
+    if (activeView !== 'files' && activeView !== 'favorites') return;
     $('pageTitle').textContent = currentBucket || 'Мои файлы';
     $('toolbar').classList.remove('hidden');
     const crumbParts = prefix ? prefix.split('/').filter(Boolean).map((p, i) =>
@@ -2163,6 +2182,7 @@ if (S3Client) {
   }
 
   function renderAudioLibrary() {
+    if (activeView !== 'player') return;
     $('pageTitle').textContent = 'Плеер';
     $('crumb').textContent = currentBucket ? `Аудио в бакете ${currentBucket}` : 'Откройте бакет';
     $('toolbar').classList.add('hidden');
@@ -2446,7 +2466,7 @@ if (S3Client) {
       });
     } catch {}
   }
-  async function makeThumbFromBlob(blob, max = 256) {
+  async function makeThumbFromBlob(blob, max = 768) {
     return new Promise(resolve => {
       const url = URL.createObjectURL(blob);
       const img = new Image();
@@ -2589,7 +2609,7 @@ if (S3Client) {
         const res = await fetch(url);
         if (res.ok) {
           const blob = await res.blob();
-          thumbBlob = await makeThumbFromBlob(blob, 256);
+          thumbBlob = await makeThumbFromBlob(blob, Math.min(1024, Math.max(512, Math.round(384 * (window.devicePixelRatio || 1)))));
           if (thumbBlob) thumbPut(cacheKey, thumbBlob);
         }
       }
@@ -2649,6 +2669,7 @@ if (S3Client) {
   }
 
   function renderPhotoLibrary() {
+    if (activeView !== 'photos') return;
     $('pageTitle').textContent = 'Фото';
     $('crumb').textContent = currentBucket ? `Фото и видео в бакете ${currentBucket}` : 'Откройте бакет';
     $('toolbar').classList.add('hidden');
@@ -2729,7 +2750,6 @@ if (S3Client) {
       ${selCount ? `<div class="photo-bulkbar">
         <span class="muted photo-bulk-count">Выбрано: ${selCount}</span>
         <div class="photo-bulk-actions">
-          <button class="ghost" id="photoBulkDownload">Скачать</button>
           <button class="ghost" id="photoBulkFav">В избранное</button>
           <button class="danger" id="photoBulkDelete">Удалить</button>
         </div>
@@ -2814,13 +2834,6 @@ if (S3Client) {
     };
 
     if (selCount) {
-      $('photoBulkDownload').onclick = async () => {
-        if (photoSelected.size > 5) toast('Браузер может запросить разрешение на множественные загрузки');
-        for (const key of photoSelected) {
-          const o = photoLibrary.find(x => x.key === key);
-          if (o) { try { await downloadObject(o); } catch {} }
-        }
-      };
       $('photoBulkFav').onclick = () => {
         for (const key of photoSelected) favorites.add(currentBucket + '/' + key);
         lsSet('cloud-favorites', JSON.stringify([...favorites]));
@@ -2829,9 +2842,9 @@ if (S3Client) {
         toast('Добавлено в избранное');
       };
       $('photoBulkDelete').onclick = async () => {
-        if (!await askDelete('Удалить выбранное?', `Будет удалено файлов: ${photoSelected.size}.`)) return;
+        if (!await askDelete('Переместить в корзину?', `Будет перемещено файлов: ${photoSelected.size}.`)) return;
         try {
-          await deleteKeys([...photoSelected]);
+          for (const key of [...photoSelected]) { const o=photoLibrary.find(x=>x.key===key); if(o) await moveToTrash({...o,kind:'file'}); }
           photoSelected.clear();
           photoLibraryLoadedFor = '';
           await loadPhotoLibrary(true);
@@ -2921,8 +2934,8 @@ if (S3Client) {
       const name = o.key.split('/').pop();
       titleEl.textContent = name;
       counterEl.textContent = `${i + 1} / ${list.length}`;
-      prevBtn.disabled = i <= 0;
-      nextBtn.disabled = i >= list.length - 1;
+      if (prevBtn) prevBtn.disabled = i <= 0;
+      if (nextBtn) nextBtn.disabled = i >= list.length - 1;
       renderMiniStrip();
       updateInfo(name, o);
 
@@ -3015,8 +3028,8 @@ if (S3Client) {
     function next() { if (index < list.length - 1) setActive(index + 1); }
 
     closeBtn.onclick = close;
-    prevBtn.onclick = prev;
-    nextBtn.onclick = next;
+    if (prevBtn) prevBtn.onclick = prev;
+    if (nextBtn) nextBtn.onclick = next;
     ov.onclick = e => { if (e.target === ov) close(); };
 
     downloadBtn.onclick = async () => {
@@ -3040,7 +3053,7 @@ if (S3Client) {
       else { img.style.transition = 'transform .18s'; panX = 0; panY = 0; applyTransform(); }
     });
 
-    slideshowBtn.onclick = () => { try { slideshow.open(list, index); } catch {} };
+    if (slideshowBtn) slideshowBtn.onclick = () => { try { slideshow.open(list, index); } catch {} };
 
     stage.addEventListener('pointerdown', e => {
       if (e.target.closest('button')) return;
@@ -4102,20 +4115,88 @@ if (S3Client) {
     }
     clean.forEach(invalidateTag);
   }
+  async function listAllKeys(rootKey) {
+    let token, out = [];
+    do {
+      const r = await client.send(new ListObjectsV2Command({Bucket:currentBucket,Prefix:rootKey,ContinuationToken:token}));
+      out.push(...(r.Contents || []).filter(x => x?.Key).map(x => ({Key:x.Key,Size:x.Size || 0,ETag:x.ETag || ''})));
+      token = r.IsTruncated ? r.NextContinuationToken : null;
+    } while (token);
+    return out;
+  }
+  function trashId(){ return (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)); }
+  async function copyAndVerify(sourceKey, targetKey, expected) {
+    await client.send(new CopyObjectCommand({Bucket:currentBucket,Key:targetKey,CopySource:encodeURIComponent(currentBucket+'/'+sourceKey).replace(/%2F/g,'/')}));
+    const h = await client.send(new HeadObjectCommand({Bucket:currentBucket,Key:targetKey}));
+    if (expected && Number(expected.Size || 0) !== Number(h.ContentLength || 0)) throw new Error(`Проверка копии не пройдена: ${sourceKey}`);
+    if (expected?.ETag && h.ETag && expected.ETag.replaceAll('"','') !== h.ETag.replaceAll('"','')) throw new Error(`ETag копии не совпадает: ${sourceKey}`);
+  }
+  async function moveToTrash(o) {
+    const id = trashId(), root = TRASH_PREFIX + id + '/', dataPrefix = root + 'data/';
+    const originals = o.kind === 'folder' ? await listAllKeys(o.key) : [{Key:o.key,Size:o.Size || 0,ETag:o.ETag || ''}];
+    if (!originals.length && o.kind === 'folder') originals.push({Key:o.key,Size:0,ETag:''});
+    const copied = []; let metadataWritten = false;
+    try {
+      for (const item of originals) {
+        const rel = item.Key.startsWith(o.key) ? item.Key.slice(o.key.length) : item.Key.split('/').pop();
+        const dest = dataPrefix + (o.kind === 'folder' ? rel : (rel || o.key.split('/').pop()));
+        await copyAndVerify(item.Key, dest, item); copied.push(dest);
+      }
+      const meta = {id,kind:o.kind,originalKey:o.key,originalName:o.key.split('/').filter(Boolean).pop() || o.key,originalPrefix:prefix,deletedAt:new Date().toISOString(),bucket:currentBucket,totalSize:originals.reduce((n,x)=>n+(Number(x.Size)||0),0),objects:originals.map((x,i)=>({key:x.Key,trashKey:copied[i],size:x.Size||0,etag:x.ETag||''}))};
+      await client.send(new PutObjectCommand({Bucket:currentBucket,Key:root+'metadata.json',Body:JSON.stringify(meta),ContentType:'application/json'}));
+      metadataWritten = true;
+      // The verified trash copy and metadata are durable before originals are removed. If deletion partially fails, both copies remain recoverable.
+      await deleteKeys(originals.map(x=>x.Key));
+      invalidateTagsWithPrefix(o.key);
+    } catch (err) {
+      // Before metadata is committed, remove incomplete staging copies. After commit, preserve them for recovery if source deletion was partial.
+      if (!metadataWritten && copied.length) { try { await deleteKeys(copied); } catch (cleanupErr) { logError('trash.stagingCleanup', cleanupErr); } }
+      throw err;
+    }
+  }
+  async function readTrashMeta(key) {
+    const r = await client.send(new GetObjectCommand({Bucket:currentBucket,Key:key}));
+    const body = await r.Body.transformToString(); return JSON.parse(body);
+  }
+  async function loadTrash() {
+    const all = await listAllKeys(TRASH_PREFIX);
+    const metas = all.filter(x=>x.Key.endsWith('/metadata.json'));
+    const out=[]; for (const m of metas) { try { out.push(await readTrashMeta(m.Key)); } catch(e) { logError('trash.metadata',e); } }
+    return out.sort((a,b)=>new Date(b.deletedAt)-new Date(a.deletedAt));
+  }
+  async function removeTrashRecord(meta) {
+    const root=TRASH_PREFIX+meta.id+'/'; const items=await listAllKeys(root); await deleteKeys(items.map(x=>x.Key));
+  }
+  async function restoreTrash(meta) {
+    const targets=meta.objects || [];
+    let destination=meta.originalKey;
+    const exists=async key=>{try{await client.send(new HeadObjectCommand({Bucket:currentBucket,Key:key}));return true;}catch(e){if(e?.$metadata?.httpStatusCode===404||e?.name==='NotFound'||e?.Code==='NotFound'){if(meta.kind==='folder')return (await listAllKeys(key)).length>0;return false;}throw e;}};
+    if (await exists(destination)) {
+      const replace=confirm(`Путь «${destination}» уже занят.
+ОК — заменить существующий объект (или папку), Отмена — восстановить под новым именем.`);
+      if (!replace) { const base=destination.replace(/\/$/,''); const slash=base.lastIndexOf('/'); const parent=slash>=0?base.slice(0,slash+1):''; const leaf=slash>=0?base.slice(slash+1):base; const next=prompt('Новое имя для восстановления:',leaf+' (восстановлено)'); if(!next)return; destination=parent+next+(meta.kind==='folder'?'/':''); if(await exists(destination)) throw new Error('Указанное имя тоже занято.'); }
+      else { const old=meta.kind==='folder'?await listAllKeys(destination):[{Key:destination}]; await deleteKeys(old.map(x=>x.Key)); }
+    }
+    const restored=[];
+    for (const item of targets) { const rel=item.key.startsWith(meta.originalKey)?item.key.slice(meta.originalKey.length):''; const target=meta.kind==='folder'?destination+rel:destination; await copyAndVerify(item.trashKey,target,{Size:item.size,ETag:item.etag}); restored.push(target); }
+    await removeTrashRecord(meta);
+    audioLibraryLoadedFor=''; photoLibraryLoadedFor='';
+  }
   async function deleteObject(o) {
-    if (!await askDelete('Удалить объект?', o.kind === 'folder' ? 'Будут удалены все объекты внутри папки. Это действие необратимо.' : 'Файл будет безвозвратно удалён.')) return;
-    if (o.kind === 'folder') {
-      let token, keys = [];
-      do {
-        const r = await client.send(new ListObjectsV2Command({Bucket: currentBucket, Prefix: o.key, ContinuationToken: token}));
-        keys.push(...(r.Contents || []).map(x => x?.Key).filter(k => typeof k === 'string' && k));
-        token = r.IsTruncated ? r.NextContinuationToken : null;
-      } while (token);
-      await deleteKeys(keys);
-    } else await deleteKeys([o.key]);
-    audioLibraryLoadedFor = '';
-    photoLibraryLoadedFor = '';
-    await refreshObjects();
+    if (!await askDelete('Переместить в корзину?', o.kind==='folder'?'Папка вместе со всем содержимым будет перемещена в корзину одним элементом.':'Файл будет перемещён в корзину.')) return;
+    await moveToTrash(o); audioLibraryLoadedFor=''; photoLibraryLoadedFor=''; await refreshObjects();
+  }
+  async function renderTrash() {
+    $('pageTitle').textContent='Корзина'; $('crumb').textContent=`Корзина бакета ${currentBucket} · хранение бессрочное`;
+    $('toolbar').classList.add('hidden'); $('bulkbar').classList.add('hidden'); $('dropzone').classList.add('hidden');
+    $('listing').innerHTML='<div class="empty">Загрузка корзины…</div>';
+    const items=await loadTrash();
+    if(activeView!=='trash') return;
+    if(!items.length){$('listing').innerHTML='<div class="empty"><b>Корзина пуста</b>Удалённые файлы и папки будут храниться здесь без автоматического удаления.</div>';return;}
+    $('listing').innerHTML=`<div class="trash-head"><span>${items.length} элементов</span><button class="danger" id="emptyTrash">Очистить корзину</button></div><div class="trash-list">${items.map(m=>`<div class="trash-row"><div class="trash-main"><b>${esc(m.originalName)}</b><span>${m.kind==='folder'?'Папка':'Файл'} · ${esc(m.originalKey)}</span><small>Удалено: ${new Date(m.deletedAt).toLocaleString()} · ${formatSize(m.totalSize||0)}</small></div><div class="trash-actions"><button data-restore="${esc(m.id)}">Восстановить</button><button class="danger" data-purge="${esc(m.id)}">Удалить навсегда</button></div></div>`).join('')}</div>`;
+    $('listing').querySelectorAll('[data-restore]').forEach(b=>b.onclick=async()=>{const m=items.find(x=>x.id===b.dataset.restore);try{b.disabled=true;await restoreTrash(m);await renderTrash();}catch(e){b.disabled=false;notify('Ошибка восстановления',e.message);}});
+    $('listing').querySelectorAll('[data-purge]').forEach(b=>b.onclick=async()=>{const m=items.find(x=>x.id===b.dataset.purge);if(!await askDelete('Удалить навсегда?',`Элемент «${m.originalName}» и все его данные будут удалены без возможности восстановления.`))return;try{b.disabled=true;await removeTrashRecord(m);await renderTrash();}catch(e){b.disabled=false;notify('Ошибка удаления',e.message);}});
+    $('emptyTrash').onclick=async()=>{if(!await askDelete('Очистить корзину?',`Будут навсегда удалены все ${items.length} элементов.`))return;try{for(const m of items)await removeTrashRecord(m);await renderTrash();}catch(e){notify('Ошибка очистки',e.message);}};
   }
   async function createFolder() {
     if (!currentBucket) return notify('Нет бакета', 'Сначала откройте бакет.');
@@ -4282,10 +4363,11 @@ if (S3Client) {
 
       try {
         const lastView = lsGet('cloud-last-view', 'files');
-        if (lastView && ['files','buckets','player','photos','favorites'].includes(lastView) && lastView !== activeView) {
+        if (lastView && ['files','buckets','player','photos','favorites','trash'].includes(lastView) && lastView !== activeView) {
           if (lastView === 'player' && currentBucket) { activeView = 'player'; setNav(); await loadAudioLibrary(false); }
           else if (lastView === 'photos' && currentBucket) { activeView = 'photos'; setNav(); await loadPhotoLibrary(false); }
           else if (lastView === 'favorites' && currentBucket) { activeView = 'favorites'; setNav(); renderObjects(); }
+          else if (lastView === 'trash' && currentBucket) { activeView = 'trash'; setNav(); await renderTrash(); }
         }
       } catch {}
     } catch (err) {
@@ -4648,30 +4730,18 @@ if (S3Client) {
   };
   $('bulkDelete').onclick = async () => {
     if (!selected.size) return;
-    if (!await askDelete('Удалить выбранное?', `Будет удалено объектов: ${selected.size}. Папки удаляются вместе с содержимым.`)) return;
-    try {
-      let keys = [];
-      for (const k of selected) {
-        const o = objects.find(x => x.key === k);
-        if (o?.kind === 'folder') {
-          let token;
-          do {
-            const r = await client.send(new ListObjectsV2Command({Bucket: currentBucket, Prefix: k, ContinuationToken: token}));
-            keys.push(...(r.Contents || []).map(x => x?.Key).filter(k => typeof k === 'string' && k));
-            token = r.IsTruncated ? r.NextContinuationToken : null;
-          } while (token);
-        } else keys.push(k);
-      }
-      await deleteKeys([...new Set(keys)]);
-      audioLibraryLoadedFor = '';
-      photoLibraryLoadedFor = '';
-      await refreshObjects();
-    } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось удалить выбранное')); }
+    const chosen = [...selected].map(k => objects.find(x => x.key === k)).filter(Boolean);
+    if (!await askDelete('Переместить в корзину?', `Будет перемещено элементов: ${chosen.length}. Папки сохраняются целиком со структурой и содержимым.`)) return;
+    try { for (const o of chosen) await moveToTrash(o);
+      audioLibraryLoadedFor = ''; photoLibraryLoadedFor = ''; selected.clear(); await refreshObjects();
+      notify('Корзина', 'Выбранные элементы перемещены в корзину.');
+    } catch (e) { await notify('Ошибка перемещения', explainS3Error(e, 'Не удалось переместить выбранное в корзину')); }
   };
   $('clearSelection').onclick = () => { selected.clear(); renderObjects(); };
 
   document.querySelectorAll('.nav').forEach(b => b.onclick = async () => {
     if (!client) return showConnect();
+    const requestId = ++navRequestId;
     activeView = b.dataset.view; setNav();
     try {
       if (activeView === 'buckets') {
@@ -4687,6 +4757,9 @@ if (S3Client) {
       } else if (activeView === 'photos') {
         if (!currentBucket) await refreshBuckets();
         if (currentBucket) await loadPhotoLibrary(false);
+      } else if (activeView === 'trash') {
+        if (!currentBucket) { await refreshBuckets(); if (!currentBucket) return; }
+        if (requestId === navRequestId) await renderTrash();
       } else if (activeView === 'favorites') {
         if (!currentBucket) {
           await refreshBuckets();
@@ -4694,8 +4767,10 @@ if (S3Client) {
         }
         activeView = 'favorites'; setNav(); renderObjects();
       }
+      if (requestId !== navRequestId || activeView !== b.dataset.view) return;
       setupAutoRefresh();
     } catch (e) {
+      if (requestId !== navRequestId) return;
       logError('nav', e);
       await notify('Ошибка', e?.message || String(e));
     }
