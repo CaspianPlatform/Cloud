@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a" id="themeColorMeta">
-<title>Cloud — S3 File Manager</title>
+<title>Cloud: S3</title>
 <style>
 :root{
   color-scheme:dark;
@@ -580,9 +580,15 @@ body[data-view="photos"] .heading,
 body[data-view="photos"] .crumb,
 body[data-view="photos"] #toolbar,
 body[data-view="photos"] #bulkbar,
-body[data-view="photos"] .notice{display:none!important}
+body[data-view="photos"] .notice,
+body[data-view="trash"] .heading,
+body[data-view="trash"] .crumb,
+body[data-view="trash"] #toolbar,
+body[data-view="trash"] #bulkbar,
+body[data-view="trash"] .notice{display:none!important}
 body[data-view="player"] .content,
-body[data-view="photos"] .content{padding-top:18px}
+body[data-view="photos"] .content,
+body[data-view="trash"] .content{padding-top:18px}
 
 @media(max-width:520px){
   .photo-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:10px;width:100%;max-width:100%;min-width:0;overflow:visible;}
@@ -609,7 +615,7 @@ body[data-view="photos"] .content{padding-top:18px}
   .search{width:auto;flex:1;max-width:none}
   .search input{padding:9px 9px 9px 32px;font-size:13px}
   main{display:block;min-height:calc(100dvh - 58px)}
-  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
+  aside{position:fixed;z-index:10;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible;border:0;border-top:1px solid var(--line);background:rgba(20,20,20,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(0,0,0,.24)}
   html[data-theme="light"] aside{background:rgba(255,255,255,.97)}
   .nav{min-width:0;width:100%;height:48px;margin:0;padding:5px 2px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border:0;border-radius:8px;background:transparent;color:#92939d;font-size:9px;line-height:1.2;white-space:nowrap}
   .nav .ico{width:auto;font-size:18px;line-height:1.1}
@@ -683,7 +689,7 @@ body[data-view="photos"] .content{padding-top:18px}
   .content{padding-bottom:96px}
 }
 
-/* Mobile layout containment: prevent intrinsic table/content widths from shifting the page. */
+/* Mobile layout containment */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 main,.content,#listing{min-width:0;max-width:100%;}
 .photo-header,.photo-search,.photo-toolbar,.photo-filters,.photo-lib-wrap{min-width:0;max-width:100%;}
@@ -732,9 +738,25 @@ main,.content,#listing{min-width:0;max-width:100%;}
   .actions{gap:7px;margin-top:7px;}
   .actions button{min-height:40px;padding:8px 10px;}
   .toolbar{margin-bottom:9px;}
-
 }
 
+/* ===== Fullscreen More menu ===== */
+#moreOverlay{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;align-items:stretch;justify-content:stretch;z-index:50}
+.more-screen{width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--text);padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));animation:moreIn .18s ease-out}
+@keyframes moreIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.more-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 4px 14px;flex:none}
+.more-head h2{margin:0;font-size:22px;font-weight:800;color:var(--text)}
+.more-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0;-webkit-overflow-scrolling:touch}
+.more-item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 14px;color:var(--text);font-weight:600;transition:background .16s,border-color .16s,transform .1s}
+.more-item:hover{background:var(--panel2);border-color:var(--blue)}
+.more-item:active{transform:scale(.985)}
+.more-ico{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--blue)}
+.more-ico .ui-icon{width:22px;height:22px;margin:0}
+.more-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.more-text b{font-size:15px;font-weight:700;color:var(--text)}
+.more-text span{font-size:12px;color:var(--muted);font-weight:500}
+.more-arrow{flex:none;color:var(--muted);display:grid;place-items:center}
+.more-arrow .ui-icon{width:18px;height:18px;margin:0}
 </style>
 </head>
 
@@ -764,10 +786,6 @@ main,.content,#listing{min-width:0;max-width:100%;}
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
       Файлы
     </button>
-    <button class="nav" data-view="buckets">
-      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 8.5h18M8 13h8"/></svg></span>
-      Бакеты
-    </button>
     <button class="nav" data-view="player">
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
       Плеер
@@ -776,9 +794,9 @@ main,.content,#listing{min-width:0;max-width:100%;}
       <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>
       Фото
     </button>
-    <button class="nav" data-view="favorites">
-      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg></span>
-      Избранное
+    <button class="nav" data-view="more">
+      <span class="ico"><svg class="ui-icon" viewBox="0 0 24 24"><circle class="icon-dot" cx="5" cy="12" r="1.6"/><circle class="icon-dot" cx="12" cy="12" r="1.6"/><circle class="icon-dot" cx="19" cy="12" r="1.6"/></svg></span>
+      Ещё
     </button>
     <div class="sidebottom">S3-compatible storage manager<br>Ваши данные остаются в вашем хранилище.</div>
   </aside>
@@ -1106,9 +1124,38 @@ main,.content,#listing{min-width:0;max-width:100%;}
   <img id="ssImg" alt="">
 </div>
 
+<div class="overlay hidden" id="moreOverlay" role="dialog" aria-modal="true" aria-label="Ещё">
+  <div class="more-screen" id="moreScreen">
+    <div class="more-head">
+      <h2>Ещё</h2>
+      <button class="iconbtn ghost" id="moreClose" aria-label="Закрыть">
+        <svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="more-list" id="moreList">
+      <button class="more-item" data-more="buckets">
+        <span class="more-ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 8.5h18M8 13h8"/></svg></span>
+        <span class="more-text"><b>Бакеты</b><span>Все доступные бакеты</span></span>
+        <span class="more-arrow"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button class="more-item" data-more="favorites">
+        <span class="more-ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 20.8 4.7 13.9a5.2 5.2 0 0 1 7.3-7.4 5.2 5.2 0 0 1 7.3 7.4Z"/></svg></span>
+        <span class="more-text"><b>Избранное</b><span>Отмеченные файлы</span></span>
+        <span class="more-arrow"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button class="more-item" data-more="trash">
+        <span class="more-ico"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></span>
+        <span class="more-text"><b>Корзина</b><span>Удалённые файлы</span></span>
+        <span class="more-arrow"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1118,6 +1165,7 @@ const unlock = () => {
       $('modalOverlay').classList.contains('hidden') &&
       $('settingsOverlay').classList.contains('hidden') &&
       $('playerOverlay').classList.contains('hidden') &&
+      $('moreOverlay').classList.contains('hidden') &&
       !$('photoViewer').classList.contains('show') &&
       !$('slideshowOverlay').classList.contains('show'))
     document.body.classList.remove('modal-open');
@@ -1244,6 +1292,7 @@ $('cancelConnect').addEventListener('click', hideConnect);
 
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
+  if (!$('moreOverlay').classList.contains('hidden')) { closeMore(); return; }
   if ($('slideshowOverlay').classList.contains('show')) { try { slideshow.close(); } catch {} return; }
   if ($('photoViewer').classList.contains('show')) { try { photoViewer.close(); } catch {} return; }
   if (!$('playerOverlay').classList.contains('hidden') && typeof player !== 'undefined') { player.minimize(); return; }
@@ -1302,7 +1351,8 @@ if (S3Client) {
   const AUDIO_EXT = ['mp3','wav','ogg','m4a','flac','aac','opus'];
   const PHOTO_EXT = ['jpg','jpeg','png','gif','webp','svg','avif','bmp','heic','heif'];
   const VIDEO_EXT = ['mp4','webm','mov','m4v','mkv','ogv'];
-  const APP_VERSION = '2.5.0';
+  const APP_VERSION = '2.6.0';
+  const TRASH_PREFIX = '.trash/';
 
   let client = null, cfg = null, currentBucket = '', prefix = '', objects = [], allBuckets = [];
   let activeView = 'files', layout = 'list', selected = new Set();
@@ -1538,7 +1588,8 @@ if (S3Client) {
       prev: '<path d="M6 5v14M19 5 9 12l10 7z"/>',
       heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>',
       download: '<path d="M12 4v11m-4-4 4 4 4-4"/><path d="M5 20h14"/>',
-      queue: '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>'
+      queue: '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
+      restore: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>'
     };
     return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[type] || paths.file}</svg>`;
   }
@@ -1851,7 +1902,12 @@ if (S3Client) {
   }
 
   function setNav() {
-    document.querySelectorAll('.nav').forEach(b => b.classList.toggle('active', b.dataset.view === activeView));
+    const moreViews = ['buckets', 'favorites', 'trash'];
+    document.querySelectorAll('.nav').forEach(b => {
+      const v = b.dataset.view;
+      const active = v === 'more' ? moreViews.includes(activeView) : v === activeView;
+      b.classList.toggle('active', active);
+    });
     document.body.dataset.view = activeView;
     lsSet('cloud-last-view', activeView);
   }
@@ -1925,7 +1981,8 @@ if (S3Client) {
         );
         token = r.IsTruncated ? r.NextContinuationToken : null;
       } while (token);
-      objects = rows; selected.clear();
+      objects = rows.filter(o => !(o.kind === 'folder' && o.key === TRASH_PREFIX) && !(o.kind === 'file' && o.key.startsWith(TRASH_PREFIX)));
+      selected.clear();
       setStatus('Подключено'); renderObjects();
     } catch (err) {
       setStatus('Ошибка'); logError('refreshObjects', err);
@@ -2146,6 +2203,7 @@ if (S3Client) {
         for (const x of (r.Contents || [])) {
           if (typeof x?.Key !== 'string') continue;
           if (x.Key.endsWith('/')) continue;
+          if (x.Key.startsWith(TRASH_PREFIX)) continue;
           if (!isAudio(x.Key)) continue;
           all.push({kind: 'file', key: x.Key, Size: x.Size, LastModified: x.LastModified});
         }
@@ -2203,7 +2261,7 @@ if (S3Client) {
 
     if (!currentBucket) {
       $('listing').innerHTML = `<div class="player-header"><h1>Плеер</h1></div>
-        <div class="audiolist-empty"><b>Сначала откройте бакет</b>Перейдите во вкладку «Бакеты».</div>`;
+        <div class="audiolist-empty"><b>Сначала откройте бакет</b>Перейдите в «Ещё» → «Бакеты».</div>`;
       return;
     }
     if (!audioLibrary.length) {
@@ -2594,6 +2652,7 @@ if (S3Client) {
         for (const x of (r.Contents || [])) {
           if (typeof x?.Key !== 'string') continue;
           if (x.Key.endsWith('/')) continue;
+          if (x.Key.startsWith(TRASH_PREFIX)) continue;
           if (!isMedia(x.Key)) continue;
           all.push({kind: 'file', key: x.Key, Size: x.Size, LastModified: x.LastModified});
         }
@@ -2684,7 +2743,6 @@ if (S3Client) {
     if (!isV) fetchExif(o).catch(() => {});
   }
 
-
   function placeSortMenu(menu, button) {
     if (!menu || !button) return;
     const r = button.getBoundingClientRect();
@@ -2713,7 +2771,7 @@ if (S3Client) {
 
     if (!currentBucket) {
       $('listing').innerHTML = `<div class="photo-header"><h1>Фото</h1></div>
-        <div class="photo-empty"><b>Сначала откройте бакет</b>Перейдите во вкладку «Бакеты».</div>`;
+        <div class="photo-empty"><b>Сначала откройте бакет</b>Перейдите в «Ещё» → «Бакеты».</div>`;
       return;
     }
     if (!photoLibrary.length) {
@@ -2787,7 +2845,7 @@ if (S3Client) {
         <span class="muted photo-bulk-count">Выбрано: ${selCount}</span>
         <div class="photo-bulk-actions">
           <button class="ghost" id="photoBulkFav">В избранное</button>
-          <button class="danger" id="photoBulkDelete">Удалить</button>
+          <button class="danger" id="photoBulkDelete">В корзину</button>
         </div>
         <button class="ghost photo-bulk-clear" id="photoBulkClear">Снять</button>
       </div>` : ''}
@@ -2880,13 +2938,13 @@ if (S3Client) {
         toast('Добавлено в избранное');
       };
       $('photoBulkDelete').onclick = async () => {
-        if (!await askDelete('Удалить выбранное?', `Будет удалено файлов: ${photoSelected.size}.`)) return;
+        if (!await askDelete('Переместить в корзину?', `Объектов: ${photoSelected.size}. Их можно восстановить из корзины.`)) return;
         try {
-          await deleteKeys([...photoSelected]);
+          await softDeleteKeys([...photoSelected]);
           photoSelected.clear();
           photoLibraryLoadedFor = '';
           await loadPhotoLibrary(true);
-        } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось удалить')); }
+        } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось переместить в корзину')); }
       };
       $('photoBulkClear').onclick = () => { photoSelected.clear(); renderPhotoLibrary(); };
     }
@@ -2925,8 +2983,7 @@ if (S3Client) {
     }, {rootMargin: '300px'});
     $('listing').querySelectorAll('.photo-tile').forEach(t => photoLibObserver.observe(t));
   }
-
-  /* ===== Photo/Video Viewer ===== */
+    /* ===== Photo/Video Viewer ===== */
   const photoViewer = (() => {
     const ov = $('photoViewer');
     const img = $('pvImg');
@@ -3964,8 +4021,7 @@ if (S3Client) {
     });
     card.addEventListener('pointercancel', () => {
       if (!swipe) return;
-      card.classList.remove('dragging'); card.style.transform = ''; swipe = null;
-    });
+      card.classList.remove('dragging'); card.style.transform = ''; swipe = null; });
 
     function isPlayerOpen() { return !ov.classList.contains('hidden'); }
     document.addEventListener('keydown', e => {
@@ -4056,7 +4112,7 @@ if (S3Client) {
         ${audio ? `<button data-action="playNext">Играть следующим</button><button data-action="queueEnd">В конец очереди</button>` : ''}
         <button data-action="acl">Сделать публичной</button>
         ${audio ? `<button data-action="refreshTags">Обновить теги</button>` : ''}
-        <button class="danger" data-action="delete">Удалить</button>
+        <button class="danger" data-action="delete">В корзину</button>
       </div>`;
     $('modalFoot').innerHTML = '<button type="button" class="ghost" id="actionDone">Закрыть</button>';
     ov.classList.remove('hidden'); lock();
@@ -4124,10 +4180,8 @@ if (S3Client) {
     }
   }
   async function makePublic(o) {
-    try {
-      await client.send(new PutObjectAclCommand({Bucket: currentBucket, Key: o.key, ACL: 'public-read'}));
-      toast('Объект сделан публичным');
-    } catch (e) { throw new Error(explainS3Error(e, 'Не удалось изменить ACL')); }
+    await client.send(new PutObjectAclCommand({Bucket: currentBucket, Key: o.key, ACL: 'public-read'}));
+    toast('Объект сделан публичным');
   }
   async function moveObject(o) {
     const v = await modal({
@@ -4212,8 +4266,35 @@ if (S3Client) {
     }
     clean.forEach(invalidateTag);
   }
+
+  /* ===== Trash (soft delete) ===== */
+  async function softDeleteKeys(keys) {
+    const clean = [...new Set(keys.filter(k => typeof k === 'string' && k.length))];
+    for (const k of clean) {
+      if (k.startsWith(TRASH_PREFIX)) continue;
+      const dest = TRASH_PREFIX + k;
+      try {
+        await client.send(new CopyObjectCommand({
+          Bucket: currentBucket, Key: dest,
+          CopySource: encodeURIComponent(currentBucket + '/' + k).replace(/%2F/g, '/')
+        }));
+        await client.send(new DeleteObjectCommand({Bucket: currentBucket, Key: k}));
+        invalidateTag(k);
+      } catch (e) { logError('softDelete', e); throw e; }
+    }
+  }
+  async function restoreFromTrash(trashKey) {
+    const originalKey = trashKey.slice(TRASH_PREFIX.length);
+    await client.send(new CopyObjectCommand({
+      Bucket: currentBucket, Key: originalKey,
+      CopySource: encodeURIComponent(currentBucket + '/' + trashKey).replace(/%2F/g, '/')
+    }));
+    await client.send(new DeleteObjectCommand({Bucket: currentBucket, Key: trashKey}));
+    invalidateTag(trashKey);
+    invalidateTag(originalKey);
+  }
   async function deleteObject(o) {
-    if (!await askDelete('Удалить объект?', o.kind === 'folder' ? 'Будут удалены все объекты внутри папки. Это действие необратимо.' : 'Файл будет безвозвратно удалён.')) return;
+    if (!await askDelete('Переместить в корзину?', o.kind === 'folder' ? 'Все объекты внутри папки будут перемещены в корзину.' : 'Файл будет перемещён в корзину. Его можно восстановить.')) return;
     if (o.kind === 'folder') {
       let token, keys = [];
       do {
@@ -4221,8 +4302,8 @@ if (S3Client) {
         keys.push(...(r.Contents || []).map(x => x?.Key).filter(k => typeof k === 'string' && k));
         token = r.IsTruncated ? r.NextContinuationToken : null;
       } while (token);
-      await deleteKeys(keys);
-    } else await deleteKeys([o.key]);
+      await softDeleteKeys(keys);
+    } else await softDeleteKeys([o.key]);
     audioLibraryLoadedFor = '';
     photoLibraryLoadedFor = '';
     await refreshObjects();
@@ -4265,8 +4346,8 @@ if (S3Client) {
             continue;
           }
           const update = progressItem(safeName);
-          const xhrRef = {x: null};
-          update._setCancel(() => { if (xhrRef.x) xhrRef.x.abort(); update(0, 'Отменено'); update._cleanup(); });
+          const xhrRef = {x: null, cancelled: false};
+          update._setCancel(() => { xhrRef.cancelled = true; if (xhrRef.x) xhrRef.x.abort(); update(0, 'Отменено'); update._cleanup(); });
           try {
             const contentType = f.type || 'application/octet-stream';
             const cmd = new PutObjectCommand({Bucket: currentBucket, Key: prefix + safeName, ContentType: contentType});
@@ -4285,7 +4366,9 @@ if (S3Client) {
               xhr.send(f);
             });
             update(100, 'Готово');
-          } catch (e) { logError('upload', e); update(0, 'Ошибка: ' + (e.message || e)); }
+          } catch (e) {
+            if (!xhrRef.cancelled) { logError('upload', e); update(0, 'Ошибка: ' + (e.message || e)); }
+          }
           finally { update._cleanup(); }
         }
       })());
@@ -4392,10 +4475,11 @@ if (S3Client) {
 
       try {
         const lastView = lsGet('cloud-last-view', 'files');
-        if (lastView && ['files','buckets','player','photos','favorites'].includes(lastView) && lastView !== activeView) {
+        if (lastView && ['files','buckets','player','photos','favorites','trash'].includes(lastView) && lastView !== activeView) {
           if (lastView === 'player' && currentBucket) { activeView = 'player'; setNav(); await loadAudioLibrary(false); }
           else if (lastView === 'photos' && currentBucket) { activeView = 'photos'; setNav(); await loadPhotoLibrary(false); }
           else if (lastView === 'favorites' && currentBucket) { activeView = 'favorites'; setNav(); renderObjects(); }
+          else if (lastView === 'trash' && currentBucket) { activeView = 'trash'; setNav(); await renderTrash(); }
         }
       } catch {}
     } catch (err) {
@@ -4702,6 +4786,102 @@ if (S3Client) {
     applySettings(); renderSettings(); toast('Настройки сброшены');
   };
 
+  /* ===== Fullscreen More menu ===== */
+  function openMore() {
+    $('moreOverlay').classList.remove('hidden');
+    lock();
+  }
+  function closeMore() {
+    $('moreOverlay').classList.add('hidden');
+    unlock();
+  }
+  $('moreClose').onclick = closeMore;
+  $('moreOverlay').onclick = e => { if (e.target === $('moreOverlay')) closeMore(); };
+  document.querySelectorAll('.more-item').forEach(b => b.onclick = async () => {
+    const target = b.dataset.more;
+    closeMore();
+    if (!client) return showConnect();
+    try {
+      if (target === 'buckets') {
+        activeView = 'buckets'; setNav(); await refreshBuckets();
+      } else if (target === 'favorites') {
+        if (!currentBucket) { await refreshBuckets(); if (!currentBucket) return; }
+        activeView = 'favorites'; setNav(); renderObjects();
+      } else if (target === 'trash') {
+        if (!currentBucket) { await refreshBuckets(); if (!currentBucket) return; }
+        activeView = 'trash'; setNav(); await renderTrash();
+      }
+    } catch (e) { logError('more.' + target, e); await notify('Ошибка', e?.message || String(e)); }
+  });
+
+  /* ===== Trash rendering ===== */
+  async function renderTrash() {
+    $('pageTitle').textContent = 'Корзина';
+    $('crumb').textContent = currentBucket ? `Удалённые файлы в ${currentBucket}` : 'Откройте бакет';
+    $('toolbar').classList.add('hidden');
+    $('bulkbar').classList.add('hidden');
+    if (!currentBucket) {
+      $('listing').innerHTML = `<div class="empty"><b>Сначала откройте бакет</b>Перейдите в «Ещё» → «Бакеты».</div>`;
+      return;
+    }
+    $('listing').innerHTML = `<div class="empty">Загрузка корзины…</div>`;
+    try {
+      let token, rows = [];
+      do {
+        const r = await client.send(new ListObjectsV2Command({Bucket: currentBucket, Prefix: TRASH_PREFIX, ContinuationToken: token}));
+        rows.push(...(r.Contents || []).filter(x => typeof x?.Key === 'string' && x.Key !== TRASH_PREFIX && x.Key.length > TRASH_PREFIX.length).map(x => ({kind: 'file', ...x, key: x.Key})));
+        token = r.IsTruncated ? r.NextContinuationToken : null;
+      } while (token);
+      if (!rows.length) {
+        $('listing').innerHTML = `<div class="empty"><b>Корзина пуста</b>Удалённые файлы появятся здесь.</div>`;
+        return;
+      }
+      $('listing').innerHTML = `<table class="table">
+        <thead><tr><th>Имя</th><th>Размер</th><th>Удалён</th><th></th></tr></thead>
+        <tbody>${rows.map(o => {
+          const original = o.key.slice(TRASH_PREFIX.length);
+          return `<tr data-trash="${esc(o.key)}">
+            <td><div class="name"><span class="fileico">${fileIcon(original)}</span><div class="name-wrap"><div class="filename" title="${esc(original)}">${esc(original)}</div></div></div></td>
+            <td class="muted">${formatSize(o.Size)}</td>
+            <td class="muted">${o.LastModified ? new Date(o.LastModified).toLocaleString('ru-RU') : '—'}</td>
+            <td class="right">
+              <button class="iconbtn ghost" data-restore="${esc(o.key)}" title="Восстановить" aria-label="Восстановить">${svgIcon('restore')}</button>
+              <button class="iconbtn ghost" data-purge="${esc(o.key)}" title="Удалить навсегда" aria-label="Удалить навсегда">${svgIcon('x')}</button>
+            </td>
+          </tr>`;
+        }).join('')}</tbody></table>
+        <div class="toolbar" style="margin-top:12px"><span class="spacer"></span><button class="danger" id="trashPurgeAll">Очистить корзину</button></div>`;
+      $('listing').querySelectorAll('[data-restore]').forEach(b => b.onclick = async () => {
+        try {
+          await restoreFromTrash(b.dataset.restore);
+          toast('Восстановлено');
+          audioLibraryLoadedFor = ''; photoLibraryLoadedFor = '';
+          await renderTrash();
+        } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось восстановить')); }
+      });
+      $('listing').querySelectorAll('[data-purge]').forEach(b => b.onclick = async () => {
+        if (!await modal({title: 'Удалить навсегда?', body: '<p>Файл будет удалён из S3 без возможности восстановления.</p>', confirmText: 'Удалить', danger: true})) return;
+        try {
+          await client.send(new DeleteObjectCommand({Bucket: currentBucket, Key: b.dataset.purge}));
+          invalidateTag(b.dataset.purge);
+          toast('Удалено навсегда');
+          await renderTrash();
+        } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось удалить')); }
+      });
+      $('trashPurgeAll').onclick = async () => {
+        if (!await modal({title: 'Очистить корзину?', body: `<p>Будет удалено файлов: ${rows.length}. Это действие необратимо.</p>`, confirmText: 'Очистить', danger: true})) return;
+        try {
+          await deleteKeys(rows.map(r => r.key));
+          toast('Корзина очищена');
+          await renderTrash();
+        } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось очистить корзину')); }
+      };
+    } catch (e) {
+      logError('renderTrash', e);
+      $('listing').innerHTML = `<div class="empty"><b>Ошибка загрузки корзины</b>${esc(explainS3Error(e, 'Не удалось загрузить корзину'))}</div>`;
+    }
+  }
+
   /* ===== Top-level controls ===== */
   $('uploadBtn').onclick = () => $('fileInput').click();
   $('fileInput').onchange = async e => { await uploadFiles([...e.target.files]); e.target.value = ''; };
@@ -4711,17 +4891,20 @@ if (S3Client) {
   $('search').oninput = () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
+      const q = $('search').value;
+      if (activeView === 'player') localAudioSearch = q;
+      if (activeView === 'photos') localPhotoSearch = q;
       if (!currentBucket) return;
       if (activeView === 'player') renderAudioLibrary();
       else if (activeView === 'photos') renderPhotoLibrary();
-      else if (activeView !== 'buckets') renderObjects();
+      else if (activeView !== 'buckets' && activeView !== 'trash') renderObjects();
     }, 120);
   };
   $('sortSelect').onchange = () => {
     if (!currentBucket) return;
     if (activeView === 'player') renderAudioLibrary();
     else if (activeView === 'photos') renderPhotoLibrary();
-    else if (activeView !== 'buckets') renderObjects();
+    else if (activeView !== 'buckets' && activeView !== 'trash') renderObjects();
   };
 
   function updateSortDirLabel() {
@@ -4734,7 +4917,7 @@ if (S3Client) {
     if (!currentBucket) return;
     if (activeView === 'player') renderAudioLibrary();
     else if (activeView === 'photos') renderPhotoLibrary();
-    else if (activeView !== 'buckets') renderObjects();
+    else if (activeView !== 'buckets' && activeView !== 'trash') renderObjects();
   };
 
   function updateViewToggleLabel() {
@@ -4746,12 +4929,12 @@ if (S3Client) {
     layout = layout === 'list' ? 'grid' : 'list';
     saveSettings({defaultLayout: layout});
     updateViewToggleLabel();
-    if (currentBucket && activeView !== 'buckets' && activeView !== 'player' && activeView !== 'photos') renderObjects();
+    if (currentBucket && activeView !== 'buckets' && activeView !== 'player' && activeView !== 'photos' && activeView !== 'trash') renderObjects();
   };
 
   $('bulkDelete').onclick = async () => {
     if (!selected.size) return;
-    if (!await askDelete('Удалить выбранное?', `Будет удалено объектов: ${selected.size}. Папки удаляются вместе с содержимым.`)) return;
+    if (!await askDelete('Переместить выбранное в корзину?', `Объектов: ${selected.size}. Папки — вместе с содержимым.`)) return;
     try {
       let keys = [];
       for (const k of selected) {
@@ -4765,21 +4948,21 @@ if (S3Client) {
           } while (token);
         } else keys.push(k);
       }
-      await deleteKeys([...new Set(keys)]);
+      await softDeleteKeys([...new Set(keys)]);
       audioLibraryLoadedFor = '';
       photoLibraryLoadedFor = '';
       await refreshObjects();
-    } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось удалить выбранное')); }
+    } catch (e) { await notify('Ошибка', explainS3Error(e, 'Не удалось переместить в корзину')); }
   };
   $('clearSelection').onclick = () => { selected.clear(); renderObjects(); };
 
   document.querySelectorAll('.nav').forEach(b => b.onclick = async () => {
+    const view = b.dataset.view;
+    if (view === 'more') { openMore(); return; }
     if (!client) return showConnect();
-    activeView = b.dataset.view; setNav();
+    activeView = view; setNav();
     try {
-      if (activeView === 'buckets') {
-        await refreshBuckets();
-      } else if (activeView === 'files') {
+      if (activeView === 'files') {
         if (currentBucket) {
           try { await refreshObjects(); }
           catch (e) { logError('nav.files', e); renderObjects(); }
@@ -4790,12 +4973,6 @@ if (S3Client) {
       } else if (activeView === 'photos') {
         if (!currentBucket) await refreshBuckets();
         if (currentBucket) await loadPhotoLibrary(false);
-      } else if (activeView === 'favorites') {
-        if (!currentBucket) {
-          await refreshBuckets();
-          if (!currentBucket) return;
-        }
-        activeView = 'favorites'; setNav(); renderObjects();
       }
       setupAutoRefresh();
     } catch (e) {
@@ -4834,6 +5011,7 @@ if (S3Client) {
     !$('connectOverlay').classList.contains('hidden') ||
     !$('settingsOverlay').classList.contains('hidden') ||
     !$('playerOverlay').classList.contains('hidden') ||
+    !$('moreOverlay').classList.contains('hidden') ||
     $('photoViewer').classList.contains('show');
 
   document.addEventListener('dragover', e => {
@@ -4857,6 +5035,25 @@ if (S3Client) {
     if (!t || t < 1) return;
     lsSet(LAST_KEY, JSON.stringify({bucket: currentBucket, key, time: t, ts: Date.now()}));
   }
+  async function restoreLastPlace() {
+    let data = null;
+    try { data = JSON.parse(lsGet(LAST_KEY, 'null')); } catch {}
+    if (!data || !data.key || !data.time || !client || !currentBucket) return;
+    if (data.bucket !== currentBucket) return;
+    if (Date.now() - (data.ts || 0) > 7 * 24 * 3600 * 1000) return;
+    try {
+      const o = {kind: 'file', key: data.key};
+      if (!isAudio(data.key.split('/').pop())) return;
+      await player.open(o, audioLibrary.length ? audioLibrary : [o]);
+      const audio = $('playerAudio');
+      const applySeek = () => {
+        try { audio.currentTime = Math.max(0, data.time || 0); } catch {}
+        audio.removeEventListener('loadedmetadata', applySeek);
+      };
+      if (audio.readyState >= 1) applySeek();
+      else audio.addEventListener('loadedmetadata', applySeek);
+    } catch (e) { logError('restoreLastPlace', e); }
+  }
   setInterval(saveLastPlace, 5000);
   window.addEventListener('beforeunload', saveLastPlace);
 
@@ -4869,6 +5066,7 @@ if (S3Client) {
     window.__autoConnect = false;
     setTimeout(() => { try { connectSubmit({silent: true}); } catch {} }, 0);
   }
+  setTimeout(() => { if (client && currentBucket) restoreLastPlace().catch(() => {}); }, 1500);
 }
 </script>
 </body>
