@@ -1236,7 +1236,7 @@ function lsRemove(key) {
 
 const corsGuide = `[
   {
-    "AllowedOrigins": ["https://CaspianPlatform.github.io"],
+    "AllowedOrigins": ["https://ConsultantCloud.github.io"],
     "AllowedMethods": ["GET", "HEAD", "PUT", "POST", "DELETE"],
     "AllowedHeaders": ["*"],
     "ExposeHeaders": ["ETag", "x-amz-request-id", "Content-Length", "Accept-Ranges", "Content-Range"],
@@ -1268,7 +1268,7 @@ async function openGuide() {
         <li>Введите Access Key ID и Secret Access Key, затем нажмите «Подключиться».</li>
       </ol></div>
       <div class="guide-section"><h3>3. Настройте CORS на стороне S3</h3>
-        <p>Откройте настройки CORS именно у бакета и добавьте правило ниже. Origin должен быть <code>https://CaspianPlatform.github.io</code> — без пути и без завершающего слеша.</p>
+        <p>Откройте настройки CORS именно у бакета и добавьте правило ниже. Origin должен быть <code>https://ConsultantCloud.github.io</code> — без пути и без завершающего слеша.</p>
         <pre class="guide-code" id="corsGuideCode">${esc(corsGuide)}</pre>
         <button type="button" class="ghost guide-copy" id="copyCorsGuide">Копировать CORS JSON</button>
         <p class="guide-warning">Если используете собственный домен, замените AllowedOrigins на точный Origin вашего сайта.</p>
@@ -1519,7 +1519,7 @@ if (S3Client) {
     if (isNet) {
       return context + ':\n' +
         '• Браузер не смог получить ответ от S3 Endpoint (CORS или сеть).\n' +
-        '• В CORS бакета: AllowedOrigins ["https://CaspianPlatform.github.io"] (без / в конце).\n' +
+        '• В CORS бакета: AllowedOrigins ["https://ConsultantCloud.github.io"] (без / в конце).\n' +
         '• AllowedMethods: ["GET","HEAD","PUT","POST","DELETE"].\n' +
         '• AllowedHeaders: ["*"] (или явно x-amz-*, authorization, content-type, range).\n' +
         '• Endpoint должен быть HTTPS; самоподписанный сертификат Safari отклоняет.\n' +
